@@ -8,6 +8,22 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
+   <script>
+(function(){
+  var PASS = "Dnevnik2025!";
+  var entered = null;
+  try { entered = localStorage.getItem("dp_unlock"); } catch(e) {}
+  if (entered !== "1") {
+    var p = prompt("Введите пароль для входа в дневник:");
+    if (p !== PASS) {
+      document.body.innerHTML = '<div style="font-family:sans-serif;color:#fff;background:#000;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:18px">Доступ запрещён.<br>Обновите страницу и введите пароль.</div>';
+      document.body.style.background = '#000';
+      throw new Error("access denied");
+    }
+    try { localStorage.setItem("dp_unlock", "1"); } catch(e) {}
+  }
+})();
+</script>
     margin: 0; background: #000; color: #fff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     padding: 16px 16px 130px;
