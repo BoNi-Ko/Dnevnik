@@ -2078,7 +2078,6 @@ if ("serviceWorker" in navigator) {
 (function(){
   document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
   document.addEventListener("selectstart", function(e){ e.preventDefault(); });
-  document.addEventListener("copy", function(e){ e.preventDefault(); });
   document.addEventListener("keydown", function(e){
     var k = (e.key || "").toLowerCase();
     if (e.key === "F12") { e.preventDefault(); return; }
