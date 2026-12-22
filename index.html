@@ -12,19 +12,20 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .wrap{max-width:520px;margin:0 auto}
 .session-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .session-tabs::-webkit-scrollbar{display:none}
-.stab{flex-shrink:0;background:#111;color:#888;border:1px solid #222;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.stab{flex-shrink:0;background:#111;color:#888;border:1px solid #222;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
 .stab.active{background:#222;color:#fff;border-color:#444}
 .stab.add{background:#0d1f33;color:#58a6ff;border:1px dashed #2f4a6b}
+.stab.archive{background:#151515;color:#9a9a9a;border:1px dashed #3a3a3a}
 .header{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .title{font-size:20px;font-weight:700;letter-spacing:-.3px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .header-actions{display:flex;gap:6px;flex-shrink:0}
 .icon-btn{background:#151515;color:#9a9a9a;border:1px solid #233a57;padding:6px 10px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;line-height:1;min-width:34px;min-height:30px;display:inline-flex;align-items:center;justify-content:center}
 .icon-btn.danger{color:#ff7b72;border-color:#4c1d1d;background:#2a1215}
-.meta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.meta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .field-label{color:#cfcfcf;font-size:13px;margin-bottom:5px;display:block;line-height:1.35}
 .input{width:100%;background:#080808;border:1px solid #2e2e2e;color:#fff;font-size:16px;padding:11px 14px;border-radius:24px;outline:none}
 .input:focus{border-color:#4da3ff}
-.warmup-block{background:transparent;border:none;padding:0;margin-bottom:16px}
+.warmup-block{background:transparent;border:none;padding:0;margin-bottom:14px}
 .warmup-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;cursor:pointer;user-select:none}
 .warmup-title{font-size:15px;font-weight:700;color:#f0f6fc}
 .warmup-count{font-size:11.5px;font-weight:600;color:#7ee787;background:#0c2414;border:1px solid #1e4d2b;padding:3px 9px;border-radius:10px}
@@ -38,36 +39,40 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .warmup-item.done .warmup-text{color:#a7e8b6;text-decoration:line-through}
 .warmup-block.collapsed .warmup-sub,.warmup-block.collapsed .warmup-item{display:none}
 .warmup-edit-btn{background:#151515;color:#4da3ff;border:1px solid #233a57;padding:4px 8px;border-radius:10px;font-size:11px;font-weight:600;cursor:pointer;margin-left:6px}
-.ex{margin-bottom:22px}
+.ex{margin-bottom:20px}
 .ex.collapsed{margin-bottom:10px}
-.ex-head{display:flex;align-items:flex-start;gap:8px}
+.ex-head{display:flex;align-items:flex-start;gap:6px}
 .ex-head-text{flex:1;min-width:0;cursor:pointer;padding:4px 0;user-select:none}
-.ex-title{font-size:19px;font-weight:700;margin-bottom:3px;line-height:1.25;word-break:break-word}
+.ex-title{font-size:19px;font-weight:700;margin-bottom:3px;line-height:1.25;word-break:break-word;display:flex;align-items:center;gap:6px}
 .ex-sub{color:#999;font-size:13px;margin-bottom:10px}
 .ex.collapsed .ex-title{margin-bottom:0}
 .ex.collapsed .ex-sub{margin-bottom:0}
 .ex-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0}
 .tech-btn{background:#151515;color:#4da3ff;border:1px solid #233a57;padding:6px 9px;border-radius:12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .del-btn{background:#2a1215;color:#ff7b72;border:1px solid #4c1d1d;padding:6px 9px;border-radius:12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ex-edit-name-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:3px 7px;border-radius:9px;font-size:11px;font-weight:600;cursor:pointer;line-height:1}
+.ex-done-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2ea043;color:#fff;font-size:11px;font-weight:800;flex-shrink:0}
 .ex-bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
 .ex-bottom-actions .btns{display:flex;gap:6px}
 .ex-collapse-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:7px 11px;border-radius:13px;font-size:12.5px;font-weight:600;cursor:pointer}
 .ex-copy-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:7px 11px;border-radius:13px;font-size:12.5px;font-weight:600;cursor:pointer}
-.add-ex-btn{width:100%;background:#0d1f33;color:#58a6ff;border:1px dashed #2f4a6b;padding:12px;border-radius:16px;font-size:14px;font-weight:700;cursor:pointer;margin:2px 0 8px}
+.add-ex-row{display:flex;gap:8px;margin:2px 0 8px}
+.add-ex-btn{flex:1;background:#0d1f33;color:#58a6ff;border:1px dashed #2f4a6b;padding:12px;border-radius:16px;font-size:14px;font-weight:700;cursor:pointer}
+.add-list-btn{flex:1;background:#0d1f33;color:#58a6ff;border:1px dashed #2f4a6b;padding:12px;border-radius:16px;font-size:14px;font-weight:700;cursor:pointer}
 .empty-list{color:#8b949e;text-align:center;padding:18px 10px;border:1px dashed #2e2e2e;border-radius:16px;margin-bottom:10px;font-size:13.5px}
-.section-title{font-size:16px;font-weight:700;margin:14px 0 8px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.question{font-size:15px;font-weight:700;margin:14px 0 8px}
-.radio-list{display:flex;flex-direction:column;gap:9px}
+.section-title{font-size:15px;font-weight:700;margin:12px 0 8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:9px}
+.question{font-size:14px;font-weight:700;margin:12px 0 7px}
+.radio-list{display:flex;flex-direction:column;gap:8px}
 .radio-inline{display:flex;gap:24px;align-items:center;margin-top:6px}
-.radio-item{display:flex;align-items:center;gap:10px;font-size:15px;color:#f0f0f0;cursor:pointer;user-select:none}
-.radio-item input[type="radio"]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;border:2px solid #3a3a3a;background:transparent;margin:0;position:relative;flex-shrink:0;cursor:pointer}
+.radio-item{display:flex;align-items:center;gap:10px;font-size:14px;color:#f0f0f0;cursor:pointer;user-select:none}
+.radio-item input[type="radio"]{appearance:none;-webkit-appearance:none;width:21px;height:21px;border-radius:50%;border:2px solid #3a3a3a;background:transparent;margin:0;position:relative;flex-shrink:0;cursor:pointer}
 .radio-item input[type="radio"]:checked{background:#fff;border-color:#fff}
 .radio-item input[type="radio"]:checked::after{content:"";position:absolute;width:9px;height:9px;background:#000;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
 .add-set-btn{background:#151515;color:#4da3ff;border:1px dashed #2f4a6b;padding:8px 12px;border-radius:17px;font-size:12.5px;font-weight:600;margin-top:2px;cursor:pointer}
 .pain-note{margin-top:8px;display:none}
 .pain-note.show{display:block}
-.rest-widget{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;margin:9px 0 4px;border:1px solid #2e2e2e;background:#0b0f14;font-size:14px;font-weight:600;cursor:pointer;user-select:none;position:relative;overflow:hidden}
+.rest-widget{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:16px;margin:9px 0 4px;border:1px solid #2e2e2e;background:#0b0f14;font-size:14px;font-weight:600;cursor:pointer;user-select:none;position:relative;overflow:hidden;transition:background .2s,border-color .2s,color .2s}
 .rest-widget.idle{color:#8b949e}
 .rest-widget.ok{color:#7ee787;background:#0c2414;border-color:#1e4d2b}
 .rest-widget.over{color:#ff7b72;background:#2a1215;border-color:#4c1d1d}
@@ -76,17 +81,18 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .rest-widget.ok .rest-dot{background:#2ea043;box-shadow:0 0 8px #2ea043}
 .rest-widget.over .rest-dot{background:#ff3b4e;box-shadow:0 0 8px #ff3b4e;animation:pulse-red 1s infinite}
 @keyframes pulse-red{0%,100%{opacity:1}50%{opacity:.35}}
-.rest-text{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1}
+.rest-text{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1;height:18px}
 .rest-reset{background:rgba(255,255,255,.15);color:#fff;width:26px;height:26px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;line-height:1}
 .rest-widget.running .rest-reset,.rest-widget.paused .rest-reset{display:inline-flex}
-hr{border:none;border-top:1px solid #1c1c1c;margin:20px 0}
+hr{border:none;border-top:1px solid #1c1c1c;margin:18px 0}
 .bottom-bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,#000 80%,rgba(0,0,0,0));padding:12px 16px 20px;z-index:10}
 .bottom-inner{max-width:520px;margin:0 auto}
 .btn-main{width:100%;background:#1f6feb;color:#fff;border:none;padding:15px;border-radius:26px;font-size:15.5px;font-weight:700;cursor:pointer}
 .saved-hint{text-align:center;color:#4caf50;font-size:11.5px;margin-top:5px;height:14px;opacity:0;transition:opacity .3s}
 .saved-hint.show{opacity:1}
-.tiny-links{display:flex;justify-content:center;gap:16px;margin-top:14px;flex-wrap:wrap}
-.tiny-links button{background:none;border:none;color:#666;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px}
+.tiny-links{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:nowrap;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.tiny-links::-webkit-scrollbar{display:none}
+.tiny-links button{background:none;border:none;color:#666;font-size:12px;text-decoration:underline;cursor:pointer;padding:4px;white-space:nowrap;flex-shrink:0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:10px;z-index:50}
 .modal.open{display:flex}
 .modal-box{background:#0d1117;border:1px solid #21262d;border-radius:20px;width:100%;max-width:520px;padding:14px;max-height:92vh;display:flex;flex-direction:column}
@@ -120,7 +126,7 @@ hr{border:none;border-top:1px solid #1c1c1c;margin:20px 0}
 .form-group label{display:block;color:#cfcfcf;font-size:12.5px;margin-bottom:4px}
 .textarea{width:100%;background:#080808;border:1px solid #2e2e2e;color:#fff;font-size:14px;padding:10px 12px;border-radius:14px;outline:none;font-family:inherit;resize:vertical;min-height:70px}
 select.input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
-.set-block{margin-bottom:12px}
+.set-block{margin-bottom:11px}
 .set-block .row{margin-bottom:7px}
 .set-block .rest-widget{margin-top:3px}
 </style>
@@ -155,7 +161,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   <div class="meta-row">
     <div>
       <label class="field-label">Дата тренировки</label>
-      <input class="input" id="dateInput" type="text" placeholder="13.12" oninput="saveStateDebounced()">
+      <input class="input" id="dateInput" type="text" placeholder="13-12" oninput="saveStateDebounced()">
     </div>
     <div>
       <label class="field-label">Сон перед залом, ч</label>
@@ -182,10 +188,10 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   <label class="field-label">Заметки / что не получилось</label>
   <input class="input" id="notesInput" type="text" placeholder="Техника, самочувствие, вопросы..." oninput="saveStateDebounced()">
   <div class="tiny-links">
-    <button onclick="clearCurrentSessionData()">Очистить значения</button>
-    <button onclick="restoreDefaultExercises()">Вернуть стандарт</button>
     <button onclick="exportBackup()">Экспорт копии</button>
     <button onclick="document.getElementById('importFile').click()">Импорт копии</button>
+    <button onclick="clearCurrentSessionData()">Очистить значения</button>
+    <button onclick="restoreDefaultExercises()">Вернуть стандарт</button>
     <input id="importFile" type="file" accept="application/json,.json" hidden onchange="importBackup(event)">
   </div>
 </div>
@@ -243,6 +249,16 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     <div class="modal-actions"><button class="btn-sec" onclick="closeModal('editWarmupModal')">Отмена</button><button class="btn-primary" onclick="saveWarmupEdit()">Сохранить</button></div>
   </div>
 </div>
+<div class="modal" id="addListModal">
+  <div class="modal-box scrollable">
+    <div class="modal-title">Добавить список упражнений</div>
+    <div class="form-group">
+      <label>Внеси список, каждое упражнение с новой строки</label>
+      <textarea class="textarea" id="exListTextarea" style="min-height:220px" placeholder="Жим лёжа&#10;Жим ногами&#10;Тяга блока"></textarea>
+    </div>
+    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('addListModal')">Отмена</button><button class="btn-primary" onclick="saveExercisesList()">Добавить</button></div>
+  </div>
+</div>
 <script>
 const DEFAULT_WORKOUTS={
 A:[
@@ -259,6 +275,7 @@ A:[
 ]
 };
 const DEFAULT_WARMUP=["5–7 минут кардио (дорожка или велотренажёр) — до лёгкого тепла и учащённого пульса","Круги плечами вперёд и назад — по 10 раз","Вращения локтями и кистями — по 10 раз","Наклоны корпуса в стороны — 8–10 раз","Вращения тазом — по 10 раз в каждую сторону","Круги коленями — 8–10 раз","Вращения стопами — по 10 раз в каждую сторону","Лёгкий разминочный подход первого упражнения (пустой гриф / минимальный вес) — 1–2 подхода по 10–12 повторений"];
+const EXERCISE_DICT={"жим лёжа":"barbell bench press","жим лежа":"barbell bench press","приседания":"barbell squat","присед":"barbell squat","становая":"barbell deadlift","румынская тяга":"romanian deadlift","жим ногами":"leg press","тяга верхнего блока":"lat pulldown","тяга блока":"lat pulldown","жим гантелей":"dumbbell bench press","разведение гантелей":"dumbbell fly","сгибание рук":"barbell curl","разгибание рук":"triceps pushdown","подъём на носки":"calf raise","скручивания":"crunch","планка":"plank"};
 const TECH_TEXTS={
 a1:`<h4>Подготовка и настройка</h4><ul><li>Ляг на скамью так, чтобы глаза были под грифом.</li><li>Стопы широко упри в пол — опора.</li><li>Сведи и опусти лопатки. Грудь раскрыта, поясница с небольшим естественным прогибом.</li><li>Хват чуть шире плеч (примерно в 1,5 раза). Гриф на основании ладони, большой палец обхватывает, кисти не заваливай назад.</li></ul><h4>Пошаговое выполнение</h4><ol><li><span class="tech-step">Сними штангу со стоек</span>, выведи над грудью.</li><li><span class="tech-step">Вдох.</span> Опускай штангу 2–3 секунды к низу груди. Локти — в комфортном угле, предплечья примерно вертикальны в нижней точке.</li><li>Опускай гриф до контролируемой, безболезненной глубины; не отбивай.</li><li><span class="tech-step">Выдох.</span> Выжимай вверх по лёгкой дуге. Вверху руки почти прямые, без жёсткого замка.</li></ol><h4 class="tech-warn">Частые ошибки</h4><ul><li>Не фиксируй локти строго под одним углом; избегай положения, вызывающего боль.</li><li>Отрыв таза, сильный прогиб мостом.</li><li>Отбив штанги от груди.</li><li>Кисти завалены назад.</li></ul><div class="tech-muscle"><b>Целевые мышцы:</b> грудь, передние дельты, трицепс.</div><div class="tech-note"><b>Темп:</b> вниз 2–3 сек, вверх 1–2 сек. <b>Отдых:</b> 90–120 сек. <b>Новичку:</b> первые разы — только с лёгким весом, лучше в Смите или со страховкой.</div>`,
 a2:`<h4>Подготовка и настройка</h4><ul><li>Сядь в тренажёр; спина и таз опираются на спинку, стопы устойчивы.</li><li>Стопы на платформе на ширине плеч или чуть шире, носки наружу на 15–30°.</li><li>Пятки прижаты, вес на всю стопу.</li><li>Колени направлены по линии носков.</li></ul><h4>Пошаговое выполнение</h4><ol><li>Сними платформу с фиксаторов, ноги почти прямые (не в замок).</li><li><span class="tech-step">Вдох.</span> Опускай платформу настолько глубоко, насколько сохраняются устойчивое положение стоп и контакт таза и спины со спинкой. Угол 90° не обязателен.</li><li>Пауза 0,5 сек внизу.</li><li><span class="tech-step">Выдох.</span> Равномерно дави всей стопой, не отрывая пятки.</li><li>Вверху колени чуть согнуты.</li></ol><h4 class="tech-warn">Частые ошибки</h4><ul><li>Колени внутрь.</li><li>Отрыв пяток.</li><li>Отрыв таза от спинки внизу — опасно.</li><li>Резкое распрямление коленей.</li></ul><div class="tech-muscle"><b>Целевые мышцы:</b> квадрицепс, ягодицы.</div><div class="tech-note"><b>Отдых:</b> 90–120 сек. <b>Контроль:</b> болят только колени — уменьши глубину или проверь постановку стоп.</div>`,
@@ -273,7 +290,7 @@ a10:`<h4>Подготовка и настройка</h4><ul><li>Ляг на ко
 };
 const REST_BY_ID={};for(const ex of DEFAULT_WORKOUTS.A)REST_BY_ID[ex.id]=ex.restSec;
 const STORAGE_KEY="fitness_diary_ru_v5";
-let state={activeSessionId:null,sessions:[],collapsedEx:{}};
+let state={activeSessionId:null,sessions:[],collapsedEx:{},templates:[]};
 const restTimers={};let currentTechExId=null,currentTechTab="how";
 function makeSessionId(){return"s_"+Date.now()+"_"+Math.random().toString(36).slice(2,6)}
 function ensureSessionShape(s){
@@ -290,12 +307,13 @@ function ensureSessionShape(s){
   if(!s.restLog||typeof s.restLog!=="object")s.restLog={};
   if(!Array.isArray(s.warmupDone))s.warmupDone=[];
   if(!Array.isArray(s.warmupItems))s.warmupItems=DEFAULT_WARMUP.slice();
+  if(typeof s.finished!=="boolean")s.finished=false;
   s.exercises.forEach(e=>{if(e.warmup===undefined)e.warmup=true});
 }
 function getSessionById(id){return state.sessions.find(s=>s.id===id)||null}
 function getActiveSession(){return getSessionById(state.activeSessionId)||state.sessions[0]||null}
 function seedOneSession(){
-  const s1={id:"s_draft",title:"Тренировка 1 · 13.12",type:"A",date:"13.12",sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:DEFAULT_WORKOUTS.A.map(e=>({...e})),data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice()};
+  const s1={id:"s_draft",title:"Тренировка 1",type:"A",date:"13-12",sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:DEFAULT_WORKOUTS.A.map(e=>({...e})),data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false};
   state.sessions=[s1];state.activeSessionId=s1.id;
 }
 function loadState(){
@@ -306,13 +324,14 @@ function loadState(){
       if(parsed&&Array.isArray(parsed.sessions)&&parsed.sessions.length>0){
         state=parsed;
         state.sessions.forEach(ensureSessionShape);
-        if(!state.activeSessionId||!state.sessions.find(s=>s.id===state.activeSessionId))state.activeSessionId=state.sessions[0].id;
+        if(!Array.isArray(state.templates))state.templates=[];
         if(!state.collapsedEx||typeof state.collapsedEx!=="object")state.collapsedEx={};
+        if(!state.activeSessionId||!state.sessions.find(s=>s.id===state.activeSessionId))state.activeSessionId=state.sessions[0].id;
         return;
       }
     }
   }catch(e){console.error("Ошибка чтения:",e)}
-  state={activeSessionId:null,sessions:[],collapsedEx:{}};
+  state={activeSessionId:null,sessions:[],collapsedEx:{},templates:[]};
   seedOneSession();persist();
 }
 function persist(){
@@ -521,10 +540,11 @@ function stopRestTimersForSession(sessionId){
 function renderSessionTabs(){
   const container=document.getElementById("sessionTabs");if(!container)return;
   container.innerHTML="";
-  state.sessions.forEach((s,idx)=>{
+  const visible=state.sessions.filter(s=>!s.finished);
+  visible.forEach(s=>{
     const tab=document.createElement("button");
     tab.className="stab"+(s.id===state.activeSessionId?" active":"");
-    const label=`${idx+1}. ${s.title}${s.date?" · "+s.date:""}`;
+    const label=`${s.title}${s.date?" · "+s.date:""}`;
     tab.textContent=label;tab.title=label;
     tab.onclick=()=>switchSession(s.id);
     container.appendChild(tab);
@@ -532,17 +552,27 @@ function renderSessionTabs(){
   const add=document.createElement("button");
   add.className="stab add";add.textContent="+ Создать";add.onclick=openNewSessionModal;
   container.appendChild(add);
+  const arch=document.createElement("button");
+  arch.className="stab archive";arch.textContent="📁 Прошедшие";arch.onclick=openArchiveModal;
+  container.appendChild(arch);
 }
 function switchSession(id){
   if(!getSessionById(id))return;
   saveStateFieldsOnly();state.activeSessionId=id;persist();renderAll();
 }
 function openNewSessionModal(){
-  const name=prompt("Название новой тренировки:","Тренировка "+(state.sessions.length+1));
-  if(name===null)return;
-  const date=prompt("Дата (необязательно):","");
-  if(date===null)return;
-  const s={id:makeSessionId(),title:(name.trim()||"Тренировка"),type:"A",date:date.trim(),sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:DEFAULT_WORKOUTS.A.map(e=>({...e})),data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice()};
+  const input=prompt("Введите название и дату через дефис (напр. Тренировка 2-15.12):","Тренировка "+(state.sessions.filter(s=>!s.finished).length+1)+"-"+new Date().toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"}));
+  if(input===null)return;
+  const raw=input.trim();
+  if(!raw)return;
+  const parts=raw.split("-");
+  let title=raw,date="";
+  if(parts.length>=2){
+    const datePart=parts.pop();
+    date=datePart.trim();
+    title=parts.join("-").trim()||"Тренировка";
+  }
+  const s={id:makeSessionId(),title:title,type:"A",date:date,sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:DEFAULT_WORKOUTS.A.map(e=>({...e})),data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false};
   state.sessions.push(s);state.activeSessionId=s.id;
   persist();renderAll();
 }
@@ -552,7 +582,7 @@ function duplicateSession(){
   const copy=JSON.parse(JSON.stringify(s));
   copy.id=makeSessionId();
   copy.title=s.title+" (копия)";
-  copy.date="";copy.sleep="";copy.energyAfter="";copy.notes="";copy.protein="Да";
+  copy.date="";copy.sleep="";copy.energyAfter="";copy.notes="";copy.protein="Да";copy.finished=false;
   copy.data={};copy.restLog={};copy.warmupDone=[];
   state.sessions.push(copy);state.activeSessionId=copy.id;
   persist();renderAll();
@@ -571,7 +601,7 @@ function renderAll(){
   const s=getActiveSession();
   renderSessionTabs();
   if(!s){document.getElementById("sessionTitle").textContent="Нет тренировки";document.getElementById("warmupBlock").innerHTML="";document.getElementById("exercisesContainer").innerHTML="";return}
-  document.getElementById("sessionTitle").textContent=s.title;
+  document.getElementById("sessionTitle").textContent=s.title+(s.date?" · "+s.date:"");
   document.getElementById("dateInput").value=s.date||"";
   document.getElementById("sleepInput").value=s.sleep||"";
   document.getElementById("energyAfter").value=s.energyAfter||"";
@@ -584,6 +614,13 @@ function makeRestWidgetHTML(sessionId,ex,exId,target){
   const safeEx=safeIdPart(exId);const safeT=safeIdPart(target);
   return `<div class="${st.cls}" id="restW_${safeEx}_${safeT}" onclick="handleRestTap('${esc(exId)}','${esc(target)}')"><span class="rest-dot"></span><span class="rest-text" id="restT_${safeEx}_${safeT}">${st.text}</span><span class="rest-reset" onclick="event.stopPropagation(); resetRest('${esc(sessionId)}','${esc(exId)}','${esc(target)}')">✕</span></div>`;
 }
+function isExerciseFilled(exState,ex){
+  if(!exState)return false;
+  const hasWarm=!ex.warmup||(exState.wW&&exState.wR);
+  const hasSets=exState.sets&&exState.sets.length>0&&exState.sets.every(s=>s.w&&s.r);
+  const hasFeel=!!exState.feel;
+  return !!(hasWarm&&hasSets&&hasFeel);
+}
 function renderExercises(){
   const s=getActiveSession();
   const container=document.getElementById("exercisesContainer");container.innerHTML="";
@@ -593,9 +630,10 @@ function renderExercises(){
     const exState=getExState(s.id,ex.id,ex.sets||2);
     const isCollapsed=isExCollapsed(s.id,ex.id);
     const safeEx=safeIdPart(ex.id);
+    const filled=isExerciseFilled(exState,ex);
     let html=`<div class="ex${isCollapsed?" collapsed":""}" data-ex="${esc(ex.id)}">`;
     html+=`<div class="ex-head">`;
-    html+=`<div class="ex-head-text" onclick="toggleEx('${esc(ex.id)}')"><div class="ex-title">${esc(ex.name)}</div><div class="ex-sub">${esc(ex.sub||"")}</div></div>`;
+    html+=`<div class="ex-head-text" onclick="toggleEx('${esc(ex.id)}')"><div class="ex-title">${filled?'<span class="ex-done-mark">✓</span>':''}${esc(ex.name)}<span class="ex-edit-name-btn" onclick="event.stopPropagation(); renameExercise('${esc(ex.id)}')">✎</span></div><div class="ex-sub">${esc(ex.sub||"")}</div></div>`;
     if(!isCollapsed){html+=`<div class="ex-actions"><button class="tech-btn" onclick="event.stopPropagation(); openTech('${esc(ex.id)}')">📖 Как делать?</button><button class="del-btn" onclick="event.stopPropagation(); deleteExercise('${esc(ex.id)}')">🗑 Удалить</button></div>`}
     html+=`</div>`;
     if(!isCollapsed){
@@ -628,7 +666,7 @@ function renderExercises(){
     html+=`</div>`;
     container.insertAdjacentHTML("beforeend",html);
   });
-  container.insertAdjacentHTML("beforeend",`<button class="add-ex-btn" onclick="openAddExModal()">+ Добавить упражнение</button>`);
+  container.insertAdjacentHTML("beforeend",`<div class="add-ex-row"><button class="add-ex-btn" onclick="openAddExModal()">+ Добавить 1 упражнение</button><button class="add-list-btn" onclick="openAddListModal()">📋 Добавить список упражнений</button></div>`);
 }
 function validNumericInput(field,val){
   if(val==="")return true;
@@ -650,6 +688,7 @@ function updateSet(exId,idx,field,val){
   const st=getExState(s.id,exId,2);if(!st)return;
   if(!st.sets[idx])st.sets[idx]={w:"",r:""};
   st.sets[idx][field]=val;saveStateDebounced();
+  if(field==="r"&&val&&Number(val)>0){const ex=s.exercises.find(e=>e.id===exId);if(ex){const key=restKey(s.id,exId,"s"+idx);if(!restTimers[key]){startNewRest(s.id,exId,"s"+idx)}}}
 }
 function addSet(exId){
   const s=getActiveSession();if(!s)return;
@@ -662,6 +701,7 @@ function updateRadio(exId,field,val){
   const st=getExState(s.id,exId,2);if(!st)return;
   st[field]=val;saveStateDebounced();
   if(field==="pain"){const box=document.getElementById("painnote_"+safeIdPart(exId));if(box)box.classList.toggle("show",val==="Да")}
+  if(field==="feel"){renderExercises()}
 }
 function copyExercise(exId){
   const s=getActiveSession();if(!s)return;
@@ -673,6 +713,14 @@ function copyExercise(exId){
   const cnt=orig.sets||2;const setsArr=[];for(let i=0;i<cnt;i++)setsArr.push({w:"",r:""});
   s.data[id]={wW:"",wR:"",sets:setsArr,feel:"Нормально",pain:"Нет",painNote:""};
   saveState(false);renderExercises();
+}
+function renameExercise(exId){
+  const s=getActiveSession();if(!s)return;
+  const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;
+  const newName=prompt("Новое название упражнения:",ex.name);
+  if(newName===null)return;
+  const t=newName.trim();if(!t)return;
+  ex.name=t;saveState(false);renderExercises();
 }
 function openAddExModal(){
   document.getElementById("newExName").value="";
@@ -701,6 +749,25 @@ function confirmAddExercise(){
   const setsArr=[];for(let i=0;i<setsCount;i++)setsArr.push({w:"",r:""});
   s.data[id]={wW:"",wR:"",sets:setsArr,feel:"Нормально",pain:"Нет",painNote:""};
   saveState(false);closeModal("addExModal");renderExercises();
+  if(!tech)fetchExerciseGuide(name,id);
+}
+function openAddListModal(){
+  document.getElementById("exListTextarea").value="";
+  document.getElementById("addListModal").classList.add("open");
+}
+function saveExercisesList(){
+  const s=getActiveSession();if(!s)return;
+  const raw=document.getElementById("exListTextarea").value;
+  const lines=raw.split("\n").map(x=>x.trim()).filter(x=>x.length>0);
+  if(lines.length===0){alert("Список пустой.");return}
+  lines.forEach((name,idx)=>{
+    const id="list_"+Date.now()+"_"+idx+"_"+Math.random().toString(36).slice(2,5);
+    const newEx={id,name,sub:"Упражнение · 10–12 повторений",warmup:true,sets:2,restSec:90,custom:true,tech:""};
+    s.exercises.push(newEx);
+    s.data[id]={wW:"",wR:"",sets:[{w:"",r:""},{w:"",r:""}],feel:"Нормально",pain:"Нет",painNote:""};
+    fetchExerciseGuide(name,id);
+  });
+  saveState(false);closeModal("addListModal");renderExercises();
 }
 function deleteExercise(exId){
   const s=getActiveSession();if(!s)return;
@@ -841,6 +908,46 @@ function importBackup(event){
     finally{event.target.value=""}
   };
   reader.readAsText(file);
+}
+function openArchiveModal(){
+  const container=document.getElementById("exercisesContainer");
+  const finished=state.sessions.filter(s=>s.finished);
+  if(finished.length===0){alert("Прошедших тренировок пока нет. Отметь тренировку как завершённую — и она появится здесь.");return}
+  const list=finished.map((s,i)=>`${i+1}. ${s.title}${s.date?" · "+s.date:""}`).join("\n");
+  const pick=prompt("Выберите номер прошедшей тренировки:\n"+list);
+  if(!pick)return;
+  const idx=parseInt(pick,10)-1;
+  if(idx>=0&&idx<finished.length){switchSession(finished[idx].id)}
+}
+function finishSession(){
+  const s=getActiveSession();if(!s)return;
+  if(!confirm("Завершить тренировку? Она уйдёт в архив прошедших."))return;
+  s.finished=true;
+  const next=state.sessions.find(x=>!x.finished);
+  if(next){state.activeSessionId=next.id;}
+  else{
+    const s2={id:makeSessionId(),title:"Тренировка",type:"A",date:"",sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:DEFAULT_WORKOUTS.A.map(e=>({...e})),data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false};
+    state.sessions.push(s2);state.activeSessionId=s2.id;
+  }
+  saveState(false);renderAll();
+}
+function fetchExerciseGuide(name,exId){
+  const lower=(name||"").toLowerCase().trim();
+  const query=EXERCISE_DICT[lower]||lower;
+  fetch("https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/data/exercises.json")
+    .then(r=>r.json())
+    .then(data=>{
+      if(!Array.isArray(data)||data.length===0)return;
+      const found=data.find(e=>{const en=(e.name||"").toLowerCase();return en.includes(query)||query.includes(en)});
+      if(!found)return;
+      const ru=found.instructions&&found.instructions.ru;if(!ru)return;
+      const s=getActiveSession();if(!s)return;
+      const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;
+      ex.tech=ru;
+      saveState(false);
+      if(currentTechExId===exId)renderTechContent();
+    })
+    .catch(e=>console.warn("Не удалось подтянуть инструкцию:",e));
 }
 document.addEventListener("contextmenu",function(e){e.preventDefault()});
 document.addEventListener("selectstart",function(e){
