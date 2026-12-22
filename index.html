@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#000000">
 <title>Тренировочный дневник</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIzOCIgZmlsbD0iIzBmMTcyNCIvPjx0ZXh0IHg9Ijk2IiB5PSIxMjAiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9Ijg4IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjNThhNmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7QlDwvdGV4dD48L3N2Zz4=">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:16px 16px 130px}
@@ -249,8 +248,8 @@ a9:`<h4>Подготовка и настройка</h4><ul><li>Использу�
 a10:`<h4>Подготовка и настройка</h4><ul><li>Ляг на коврик, колени 90°, стопы на полу.</li><li>Руки у висков (не тянуть голову).</li><li>Сохраняй комфортное положение таза и поясницы; не пытайся силой прижать поясницу к полу.</li></ul><h4>Пошаговое выполнение</h4><ol><li><span class="tech-step">Выдох.</span> Скручивай верх корпуса: рёбра к тазу, отрываются только лопатки.</li><li>Пауза 1 сек вверху.</li><li><span class="tech-step">Вдох.</span> Медленно вниз.</li></ol><h4 class="tech-warn">Частые ошибки</h4><ul><li>Тянуть голову руками.</li><li>Полные подъёмы корпуса.</li><li>Резкие дёрганья.</li></ul><div class="tech-muscle"><b>Целевые мышцы:</b> прямая мышца живота.</div><div class="tech-note"><b>Отдых:</b> 60 сек.</div>`
 };
 const WARMUP_ITEMS=["5–7 минут кардио (дорожка или велотренажёр) — до лёгкого тепла и учащённого пульса","Круги плечами вперёд и назад — по 10 раз","Вращения локтями и кистями — по 10 раз","Наклоны корпуса в стороны — 8–10 раз","Вращения тазом — по 10 раз в каждую сторону","Круги коленями — 8–10 раз","Вращения стопами — по 10 раз в каждую сторону","Лёгкий разминочный подход первого упражнения (пустой гриф / минимальный вес) — 1–2 подхода по 10–12 повторений"];
-const REST_BY_ID={};for(const tab of["A","B"]){for(const ex of DEFAULT_WORKOUTS[tab])REST_BY_ID[ex.id]=ex.restSec}
-const STORAGE_KEY="fitness_diary_ru_v4";
+const REST_BY_ID={};for(const tab of["A"]){for(const ex of DEFAULT_WORKOUTS[tab])REST_BY_ID[ex.id]=ex.restSec}
+const STORAGE_KEY="fitness_diary_ru_v5";
 let state={activeSessionId:null,sessions:[],collapsedEx:{}};
 const restTimers={};let currentTechExId=null,currentTechTab="how";
 function makeSessionId(){return"s_"+Date.now()+"_"+Math.random().toString(36).slice(2,6)}
@@ -271,18 +270,6 @@ function ensureSessionShape(s){
 }
 function getSessionById(id){return state.sessions.find(s=>s.id===id)||null}
 function getActiveSession(){return getSessionById(state.activeSessionId)||state.sessions[0]||null}
-function createSession({type="custom",title="",date=""}={}){
-  const id=makeSessionId();
-  let exList;
-  if(type==="A"||type==="B"){
-    const same=state.sessions.filter(s=>s.type===type);
-    const source=same.length>0?same[same.length-1].exercises:(DEFAULT_WORKOUTS[type]||[]);
-    exList=source.map(e=>({...e}));
-  }else{exList=[]}
-  const autoTitle=type==="A"?"Тренировка 1 · 13.12":type==="B"?"Тренировка Б":"Тренировка";
-  const session={id,title:title||autoTitle,type,date:date||"",sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:exList,data:{},restLog:{},warmupDone:[]};
-  state.sessions.push(session);state.activeSessionId=id;return session;
-}
 function isExCollapsed(sessionId,exId){return!!(state.collapsedEx&&state.collapsedEx[sessionId+":"+exId])}
 function toggleEx(exId){
   const s=getActiveSession();if(!s)return;
@@ -290,14 +277,6 @@ function toggleEx(exId){
   const key=s.id+":"+exId;
   if(state.collapsedEx[key])delete state.collapsedEx[key];else state.collapsedEx[key]=true;
   persist();renderExercises();
-}
-function toggleCollapseAll(){
-  const s=getActiveSession();if(!s||s.exercises.length===0)return;
-  if(!state.collapsedEx)state.collapsedEx={};
-  const exIds=s.exercises.map(e=>e.id);
-  const allCollapsed=exIds.every(id=>state.collapsedEx[s.id+":"+id]);
-  if(allCollapsed){exIds.forEach(id=>delete state.collapsedEx[s.id+":"+id])}else{exIds.forEach(id=>{state.collapsedEx[s.id+":"+id]=true})}
-  persist();renderAll();
 }
 function toggleWarmupCollapse(){
   if(!state.collapsedEx)state.collapsedEx={};
