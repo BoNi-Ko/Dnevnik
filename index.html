@@ -16,11 +16,18 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .stab.active{background:#222;color:#fff;border-color:#444}
 .stab.add{background:#0d1f33;color:#58a6ff;border:1px dashed #2f4a6b}
 .stab.archive{background:#151515;color:#9a9a9a;border:1px dashed #3a3a3a}
-.header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.title{font-size:20px;font-weight:700;letter-spacing:-.3px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative}
+.title{font-size:20px;font-weight:700;letter-spacing:-.3px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;user-select:none}
 .header-actions{display:flex;gap:6px;flex-shrink:0}
 .icon-btn{background:#151515;color:#9a9a9a;border:1px solid #233a57;padding:6px 10px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;line-height:1;min-width:34px;min-height:30px;display:inline-flex;align-items:center;justify-content:center}
 .icon-btn.danger{color:#ff7b72;border-color:#4c1d1d;background:#2a1215}
+.session-menu{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:6px;display:none;flex-direction:column;gap:4px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.session-menu.open{display:flex}
+.session-menu button{background:transparent;color:#fff;border:none;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
+.session-menu button:active{background:#222}
+.session-menu button.danger{color:#ff7b72}
+.title-edit-wrap{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.title-edit-wrap .input{flex:1}
 .meta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .field-label{color:#cfcfcf;font-size:13px;margin-bottom:5px;display:block;line-height:1.35}
 .input{width:100%;background:#080808;border:1px solid #2e2e2e;color:#fff;font-size:16px;padding:11px 14px;border-radius:24px;outline:none}
@@ -51,7 +58,7 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .tech-btn{background:#151515;color:#4da3ff;border:1px solid #233a57;padding:6px 9px;border-radius:12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .del-btn{background:#2a1215;color:#ff7b72;border:1px solid #4c1d1d;padding:6px 9px;border-radius:12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .ex-edit-name-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:3px 7px;border-radius:9px;font-size:11px;font-weight:600;cursor:pointer;line-height:1}
-.ex-done-mark{display:inline-flex;align-items:center;justify-content:center;color:#2ea043;font-size:15px;font-weight:700;line-height:1;margin-left:auto}
+.ex-done-mark{display:inline-flex;align-items:center;justify-content:center;color:#2ea043;font-size:15px;font-weight:700;line-height:1}
 .ex-bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
 .ex-bottom-actions .btns{display:flex;gap:6px}
 .ex-collapse-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:7px 11px;border-radius:13px;font-size:12.5px;font-weight:600;cursor:pointer}
@@ -151,11 +158,15 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 <div class="wrap">
   <div class="session-tabs" id="sessionTabs"></div>
   <div class="header">
-    <div class="title" id="sessionTitle">Тренировка</div>
+    <div class="title" id="sessionTitle" onclick="toggleSessionMenu(event)">Тренировка</div>
     <div class="header-actions">
       <button class="icon-btn" title="Свернуть всё" onclick="toggleCollapseAll()">▾</button>
       <button class="icon-btn" title="Копировать тренировку" onclick="duplicateSession()">⧉</button>
       <button class="icon-btn danger" title="Удалить тренировку" onclick="deleteCurrentSession()">🗑</button>
+    </div>
+    <div class="session-menu" id="sessionMenu">
+      <button onclick="menuFinishSession()">Завершено</button>
+      <button onclick="menuRenameSession()">Изменить название</button>
     </div>
   </div>
   <div class="meta-row">
@@ -259,6 +270,27 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     <div class="modal-actions"><button class="btn-sec" onclick="closeModal('addListModal')">Отмена</button><button class="btn-primary" onclick="saveExercisesList()">Добавить</button></div>
   </div>
 </div>
+<div class="modal" id="renameSessionModal">
+  <div class="modal-box">
+    <div class="modal-title">Изменить название тренировки</div>
+    <div class="form-group"><label>Название и дата через дефис</label><input class="input" id="renameSessionInput" type="text" placeholder="Тренировка 1-13-12"></div>
+    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('renameSessionModal')">Отмена</button><button class="btn-primary" onclick="saveRenameSession()">Сохранить</button></div>
+  </div>
+</div>
+<div class="modal" id="renameExModal">
+  <div class="modal-box">
+    <div class="modal-title">Изменить название упражнения</div>
+    <div class="form-group"><label>Название</label><input class="input" id="renameExInput" type="text" placeholder="Новое название"></div>
+    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('renameExModal')">Отмена</button><button class="btn-primary" onclick="saveRenameEx()">Сохранить</button></div>
+  </div>
+</div>
+<div class="modal" id="newSessionModal">
+  <div class="modal-box">
+    <div class="modal-title">Новая тренировка</div>
+    <div class="form-group"><label>Название и дата через дефис</label><input class="input" id="newSessionInput" type="text" placeholder="Тренировка 2-15-12"></div>
+    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('newSessionModal')">Отмена</button><button class="btn-primary" onclick="saveNewSession()">Создать</button></div>
+  </div>
+</div>
 <div class="modal" id="archiveModal">
   <div class="modal-box scrollable">
     <div class="modal-title">Прошедшие тренировки</div>
@@ -301,6 +333,7 @@ const REST_BY_ID={};for(const ex of DEFAULT_WORKOUTS.A)REST_BY_ID[ex.id]=ex.rest
 const STORAGE_KEY="fitness_diary_ru_v6";
 let state={activeSessionId:null,sessions:[],collapsedEx:{}};
 const restTimers={};let currentTechExId=null,currentTechTab="how";
+let currentRenameExId=null;
 function makeSessionId(){return"s_"+Date.now()+"_"+Math.random().toString(36).slice(2,6)}
 function ensureSessionShape(s){
   if(!s||typeof s!=="object")return;
@@ -554,10 +587,7 @@ function renderSessionTabs(){
     tab.className="stab"+(s.id===state.activeSessionId?" active":"");
     const label=`${s.title}${s.date?" · "+s.date:""}`;
     tab.textContent=label;tab.title=label;
-    tab.onclick=(ev)=>{
-      if(s.id===state.activeSessionId){openSessionMenu(s.id,ev)}
-      else{switchSession(s.id)}
-    };
+    tab.onclick=()=>switchSession(s.id);
     container.appendChild(tab);
   });
   const add=document.createElement("button");
@@ -567,49 +597,61 @@ function renderSessionTabs(){
   arch.className="stab archive";arch.textContent="Прошедшие";arch.onclick=openArchiveModal;
   container.appendChild(arch);
 }
-function openSessionMenu(id,ev){
-  const s=getSessionById(id);if(!s)return;
-  const action=prompt("Тренировка «"+s.title+(s.date?" · "+s.date:"")+"»\n\n1 — Изменить название\n2 — Завершено (в прошедшие)\n\nВведи цифру:","1");
-  if(action===null)return;
-  const a=action.trim();
-  if(a==="1"){renameSession();}
-  else if(a==="2"){finishSession();}
+function toggleSessionMenu(ev){
+  if(ev)ev.stopPropagation();
+  const m=document.getElementById("sessionMenu");
+  if(!m)return;
+  m.classList.toggle("open");
+  if(m.classList.contains("open")){
+    setTimeout(()=>{document.addEventListener("click",closeSessionMenuOnce)},10);
+  }
+}
+function closeSessionMenuOnce(){
+  const m=document.getElementById("sessionMenu");
+  if(m)m.classList.remove("open");
+  document.removeEventListener("click",closeSessionMenuOnce);
+}
+function menuFinishSession(){
+  document.getElementById("sessionMenu").classList.remove("open");
+  finishSession();
+}
+function menuRenameSession(){
+  document.getElementById("sessionMenu").classList.remove("open");
+  const s=getActiveSession();if(!s)return;
+  const cur=s.title+(s.date?"-"+s.date:"");
+  document.getElementById("renameSessionInput").value=cur;
+  document.getElementById("renameSessionModal").classList.add("open");
+  setTimeout(()=>{try{document.getElementById("renameSessionInput").focus();document.getElementById("renameSessionInput").select()}catch(e){}},100);
+}
+function saveRenameSession(){
+  const s=getActiveSession();if(!s)return;
+  const raw=document.getElementById("renameSessionInput").value.trim();
+  if(!raw){alert("Введи название.");return}
+  const parts=raw.split("-");
+  let title=raw,date="";
+  if(parts.length>=2){const dp=parts.pop();date=dp.trim();title=parts.join("-").trim()||"Тренировка"}
+  s.title=title;s.date=date;
+  saveState(false);closeModal("renameSessionModal");renderAll();
 }
 function switchSession(id){
   if(!getSessionById(id))return;
   saveStateFieldsOnly();state.activeSessionId=id;persist();renderAll();
 }
 function openNewSessionModal(){
-  const input=prompt("Введите название и дату через дефис (напр. Тренировка 2-15.12):","Тренировка "+(state.sessions.filter(s=>!s.finished).length+1)+"-"+new Date().toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"}));
-  if(input===null)return;
-  const raw=input.trim();
-  if(!raw)return;
+  const def="Тренировка "+(state.sessions.filter(s=>!s.finished).length+1)+"-"+new Date().toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"});
+  document.getElementById("newSessionInput").value=def;
+  document.getElementById("newSessionModal").classList.add("open");
+  setTimeout(()=>{try{document.getElementById("newSessionInput").focus();document.getElementById("newSessionInput").select()}catch(e){}},100);
+}
+function saveNewSession(){
+  const raw=document.getElementById("newSessionInput").value.trim();
+  if(!raw){alert("Введи название.");return}
   const parts=raw.split("-");
   let title=raw,date="";
-  if(parts.length>=2){
-    const datePart=parts.pop();
-    date=datePart.trim();
-    title=parts.join("-").trim()||"Тренировка";
-  }
+  if(parts.length>=2){const dp=parts.pop();date=dp.trim();title=parts.join("-").trim()||"Тренировка"}
   const s={id:makeSessionId(),title:title,type:"A",date:date,sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:[],data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false};
   state.sessions.push(s);state.activeSessionId=s.id;
-  persist();renderAll();
-}
-function renameSession(){
-  const s=getActiveSession();if(!s)return;
-  const current=s.title+(s.date?"-"+s.date:"");
-  const input=prompt("Название и дата через дефис:",current);
-  if(input===null)return;
-  const raw=input.trim();if(!raw)return;
-  const parts=raw.split("-");
-  let title=raw,date="";
-  if(parts.length>=2){
-    const datePart=parts.pop();
-    date=datePart.trim();
-    title=parts.join("-").trim()||"Тренировка";
-  }
-  s.title=title;s.date=date;
-  saveState(false);renderAll();
+  persist();closeModal("newSessionModal");renderAll();
 }
 function duplicateSession(){
   saveStateFieldsOnly();
@@ -712,7 +754,7 @@ function renderExercises(){
     const filled=isExerciseFilled(exState,ex);
     let html=`<div class="ex${isCollapsed?" collapsed":""}" data-ex="${esc(ex.id)}">`;
     html+=`<div class="ex-head">`;
-    html+=`<div class="ex-head-text" onclick="toggleEx('${esc(ex.id)}')"><div class="ex-title">${esc(ex.name)}${filled?'<span class="ex-done-mark">✓</span>':''}<span class="ex-edit-name-btn" onclick="event.stopPropagation(); renameExercise('${esc(ex.id)}')">✎</span></div><div class="ex-sub">${esc(ex.sub||"")}</div></div>`;
+    html+=`<div class="ex-head-text" onclick="toggleEx('${esc(ex.id)}')"><div class="ex-title">${esc(ex.name)}${filled?'<span class="ex-done-mark">✓</span>':''}<span class="ex-edit-name-btn" onclick="event.stopPropagation(); openRenameEx('${esc(ex.id)}')">✎</span></div><div class="ex-sub">${esc(ex.sub||"")}</div></div>`;
     if(!isCollapsed){html+=`<div class="ex-actions"><button class="tech-btn" onclick="event.stopPropagation(); openTech('${esc(ex.id)}')">📖 Как делать?</button><button class="del-btn" onclick="event.stopPropagation(); deleteExercise('${esc(ex.id)}')">🗑 Удалить</button></div>`}
     html+=`</div>`;
     if(!isCollapsed){
@@ -760,7 +802,7 @@ function updateWarmup(exId,field,val){
   const s=getActiveSession();if(!s)return;
   const st=getExState(s.id,exId,2);if(!st)return;
   st[field]=val;saveStateDebounced();
-  if((field==="wW"||field==="wR")&&val!==""){}
+  if(field==="wR"&&val&&Number(val)>0){const key=restKey(s.id,exId,"w");if(!restTimers[key]){startNewRest(s.id,exId,"w")}}
 }
 function updateSet(exId,idx,field,val){
   if(!validNumericInput(field,val))return;
@@ -794,13 +836,20 @@ function copyExercise(exId){
   s.data[id]={wW:"",wR:"",sets:setsArr,feel:"Нормально",pain:"Нет",painNote:""};
   saveState(false);renderExercises();
 }
-function renameExercise(exId){
+function openRenameEx(exId){
   const s=getActiveSession();if(!s)return;
   const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;
-  const newName=prompt("Новое название упражнения:",ex.name);
-  if(newName===null)return;
-  const t=newName.trim();if(!t)return;
-  ex.name=t;saveState(false);renderExercises();
+  currentRenameExId=exId;
+  document.getElementById("renameExInput").value=ex.name;
+  document.getElementById("renameExModal").classList.add("open");
+  setTimeout(()=>{try{document.getElementById("renameExInput").focus();document.getElementById("renameExInput").select()}catch(e){}},100);
+}
+function saveRenameEx(){
+  const s=getActiveSession();if(!s)return;
+  const ex=s.exercises.find(e=>e.id===currentRenameExId);if(!ex)return;
+  const t=document.getElementById("renameExInput").value.trim();if(!t)return;
+  ex.name=t;
+  saveState(false);closeModal("renameExModal");renderExercises();
 }
 function openAddExModal(){
   document.getElementById("newExName").value="";
@@ -981,10 +1030,18 @@ function importBackup(event){
   reader.onload=()=>{
     try{
       const imported=JSON.parse(reader.result);
-      if(!imported||typeof imported!=="object"||!Array.isArray(imported.sessions))throw new Error("Неверный формат");
-      if(!confirm("Импорт заменит текущие данные дневника. Продолжить?"))return;
-      localStorage.setItem(STORAGE_KEY,JSON.stringify(imported));location.reload();
-    }catch(e){alert("Не удалось импортировать файл.")}
+      if(!imported||typeof imported!=="object")throw new Error("Не JSON-объект");
+      let sessions=null;
+      if(Array.isArray(imported.sessions))sessions=imported.sessions;
+      else if(imported.state&&Array.isArray(imported.state.sessions))sessions=imported.state.sessions;
+      if(!sessions||sessions.length===0)throw new Error("В файле нет массива sessions");
+      sessions.forEach(ensureSessionShape);
+      const newState={activeSessionId:imported.activeSessionId||sessions[0].id,sessions:sessions,collapsedEx:imported.collapsedEx||{}};
+      if(!newState.sessions.find(s=>s.id===newState.activeSessionId))newState.activeSessionId=newState.sessions[0].id;
+      if(!confirm("Импорт заменит текущие данные дневника ("+sessions.length+" тренировок). Продолжить?"))return;
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(newState));
+      location.reload();
+    }catch(e){alert("Не удалось импортировать файл: "+e.message)}
     finally{event.target.value=""}
   };
   reader.readAsText(file);
