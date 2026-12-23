@@ -38,12 +38,12 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .warmup-text{font-size:12.5px;line-height:1.4;color:#d0d7de;flex:1}
 .warmup-item.done .warmup-text{color:#a7e8b6;text-decoration:line-through}
 .warmup-block.collapsed .warmup-sub,.warmup-block.collapsed .warmup-item{display:none}
-.warmup-edit-btn{background:#151515;color:#4da3ff;border:1px solid #233a57;padding:4px 8px;border-radius:10px;font-size:11px;font-weight:600;cursor:pointer;margin-left:6px}
+.warmup-edit-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:4px 8px;border-radius:10px;font-size:11px;font-weight:600;cursor:pointer;margin-left:6px}
 .ex{margin-bottom:20px}
 .ex.collapsed{margin-bottom:10px}
 .ex-head{display:flex;align-items:flex-start;gap:6px}
 .ex-head-text{flex:1;min-width:0;cursor:pointer;padding:4px 0;user-select:none}
-.ex-title{font-size:19px;font-weight:700;margin-bottom:3px;line-height:1.25;word-break:break-word;display:flex;align-items:center;gap:6px}
+.ex-title{font-size:19px;font-weight:700;margin-bottom:3px;line-height:1.25;word-break:break-word;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ex-sub{color:#999;font-size:13px;margin-bottom:10px}
 .ex.collapsed .ex-title{margin-bottom:0}
 .ex.collapsed .ex-sub{margin-bottom:0}
@@ -51,7 +51,7 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .tech-btn{background:#151515;color:#4da3ff;border:1px solid #233a57;padding:6px 9px;border-radius:12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .del-btn{background:#2a1215;color:#ff7b72;border:1px solid #4c1d1d;padding:6px 9px;border-radius:12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .ex-edit-name-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:3px 7px;border-radius:9px;font-size:11px;font-weight:600;cursor:pointer;line-height:1}
-.ex-done-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2ea043;color:#fff;font-size:11px;font-weight:800;flex-shrink:0}
+.ex-done-mark{display:inline-flex;align-items:center;justify-content:center;color:#2ea043;font-size:15px;font-weight:700;line-height:1;margin-left:auto}
 .ex-bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
 .ex-bottom-actions .btns{display:flex;gap:6px}
 .ex-collapse-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:7px 11px;border-radius:13px;font-size:12.5px;font-weight:600;cursor:pointer}
@@ -72,7 +72,7 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .add-set-btn{background:#151515;color:#4da3ff;border:1px dashed #2f4a6b;padding:8px 12px;border-radius:17px;font-size:12.5px;font-weight:600;margin-top:2px;cursor:pointer}
 .pain-note{margin-top:8px;display:none}
 .pain-note.show{display:block}
-.rest-widget{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:16px;margin:9px 0 4px;border:1px solid #2e2e2e;background:#0b0f14;font-size:14px;font-weight:600;cursor:pointer;user-select:none;position:relative;overflow:hidden;transition:background .2s,border-color .2s,color .2s}
+.rest-widget{display:flex;align-items:center;gap:10px;height:44px;padding:0 13px;border-radius:16px;margin:9px 0 4px;border:1px solid #2e2e2e;background:#0b0f14;font-size:14px;font-weight:600;cursor:pointer;user-select:none;position:relative;overflow:hidden;transition:background .2s,border-color .2s,color .2s}
 .rest-widget.idle{color:#8b949e}
 .rest-widget.ok{color:#7ee787;background:#0c2414;border-color:#1e4d2b}
 .rest-widget.over{color:#ff7b72;background:#2a1215;border-color:#4c1d1d}
@@ -81,7 +81,7 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .rest-widget.ok .rest-dot{background:#2ea043;box-shadow:0 0 8px #2ea043}
 .rest-widget.over .rest-dot{background:#ff3b4e;box-shadow:0 0 8px #ff3b4e;animation:pulse-red 1s infinite}
 @keyframes pulse-red{0%,100%{opacity:1}50%{opacity:.35}}
-.rest-text{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1;height:18px}
+.rest-text{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:44px;height:44px}
 .rest-reset{background:rgba(255,255,255,.15);color:#fff;width:26px;height:26px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;line-height:1}
 .rest-widget.running .rest-reset,.rest-widget.paused .rest-reset{display:inline-flex}
 hr{border:none;border-top:1px solid #1c1c1c;margin:18px 0}
@@ -90,9 +90,9 @@ hr{border:none;border-top:1px solid #1c1c1c;margin:18px 0}
 .btn-main{width:100%;background:#1f6feb;color:#fff;border:none;padding:15px;border-radius:26px;font-size:15.5px;font-weight:700;cursor:pointer}
 .saved-hint{text-align:center;color:#4caf50;font-size:11.5px;margin-top:5px;height:14px;opacity:0;transition:opacity .3s}
 .saved-hint.show{opacity:1}
-.tiny-links{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:nowrap;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.tiny-links{display:flex;justify-content:space-between;gap:6px;margin-top:12px;flex-wrap:nowrap;overflow-x:auto;padding:4px 0;scrollbar-width:none}
 .tiny-links::-webkit-scrollbar{display:none}
-.tiny-links button{background:none;border:none;color:#666;font-size:12px;text-decoration:underline;cursor:pointer;padding:4px;white-space:nowrap;flex-shrink:0}
+.tiny-links button{background:none;border:none;color:#666;font-size:11.5px;text-decoration:underline;cursor:pointer;padding:2px;white-space:nowrap;flex:1;text-align:center}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:10px;z-index:50}
 .modal.open{display:flex}
 .modal-box{background:#0d1117;border:1px solid #21262d;border-radius:20px;width:100%;max-width:520px;padding:14px;max-height:92vh;display:flex;flex-direction:column}
@@ -151,7 +151,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 <div class="wrap">
   <div class="session-tabs" id="sessionTabs"></div>
   <div class="header">
-    <div class="title" id="sessionTitle">Тренировка 1 · 13.12</div>
+    <div class="title" id="sessionTitle">Тренировка</div>
     <div class="header-actions">
       <button class="icon-btn" title="Свернуть всё" onclick="toggleCollapseAll()">▾</button>
       <button class="icon-btn" title="Копировать тренировку" onclick="duplicateSession()">⧉</button>
@@ -188,9 +188,9 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   <label class="field-label">Заметки / что не получилось</label>
   <input class="input" id="notesInput" type="text" placeholder="Техника, самочувствие, вопросы..." oninput="saveStateDebounced()">
   <div class="tiny-links">
-    <button onclick="exportBackup()">Экспорт копии</button>
-    <button onclick="document.getElementById('importFile').click()">Импорт копии</button>
-    <button onclick="clearCurrentSessionData()">Очистить значения</button>
+    <button onclick="exportBackup()">Экспорт</button>
+    <button onclick="document.getElementById('importFile').click()">Импорт</button>
+    <button onclick="clearCurrentSessionData()">Очистить</button>
     <button onclick="restoreDefaultExercises()">Вернуть стандарт</button>
     <input id="importFile" type="file" accept="application/json,.json" hidden onchange="importBackup(event)">
   </div>
@@ -259,6 +259,15 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     <div class="modal-actions"><button class="btn-sec" onclick="closeModal('addListModal')">Отмена</button><button class="btn-primary" onclick="saveExercisesList()">Добавить</button></div>
   </div>
 </div>
+<div class="modal" id="archiveModal">
+  <div class="modal-box scrollable">
+    <div class="modal-title">Прошедшие тренировки</div>
+    <div id="archiveList" style="display:flex;flex-direction:column;gap:6px"></div>
+    <div class="modal-actions" style="grid-template-columns:1fr;margin-top:12px">
+      <button class="btn-sec" onclick="closeModal('archiveModal')">Закрыть</button>
+    </div>
+  </div>
+</div>
 <script>
 const DEFAULT_WORKOUTS={
 A:[
@@ -289,8 +298,8 @@ a9:`<h4>Подготовка и настройка</h4><ul><li>Использу�
 a10:`<h4>Подготовка и настройка</h4><ul><li>Ляг на коврик, колени 90°, стопы на полу.</li><li>Руки у висков (не тянуть голову).</li><li>Сохраняй комфортное положение таза и поясницы; не пытайся силой прижать поясницу к полу.</li></ul><h4>Пошаговое выполнение</h4><ol><li><span class="tech-step">Выдох.</span> Скручивай верх корпуса: рёбра к тазу, отрываются только лопатки.</li><li>Пауза 1 сек вверху.</li><li><span class="tech-step">Вдох.</span> Медленно вниз.</li></ol><h4 class="tech-warn">Частые ошибки</h4><ul><li>Тянуть голову руками.</li><li>Полные подъёмы корпуса.</li><li>Резкие дёрганья.</li></ul><div class="tech-muscle"><b>Целевые мышцы:</b> прямая мышца живота.</div><div class="tech-note"><b>Отдых:</b> 60 сек.</div>`
 };
 const REST_BY_ID={};for(const ex of DEFAULT_WORKOUTS.A)REST_BY_ID[ex.id]=ex.restSec;
-const STORAGE_KEY="fitness_diary_ru_v5";
-let state={activeSessionId:null,sessions:[],collapsedEx:{},templates:[]};
+const STORAGE_KEY="fitness_diary_ru_v6";
+let state={activeSessionId:null,sessions:[],collapsedEx:{}};
 const restTimers={};let currentTechExId=null,currentTechTab="how";
 function makeSessionId(){return"s_"+Date.now()+"_"+Math.random().toString(36).slice(2,6)}
 function ensureSessionShape(s){
@@ -313,7 +322,7 @@ function ensureSessionShape(s){
 function getSessionById(id){return state.sessions.find(s=>s.id===id)||null}
 function getActiveSession(){return getSessionById(state.activeSessionId)||state.sessions[0]||null}
 function seedOneSession(){
-  const s1={id:"s_draft",title:"Тренировка 1",type:"A",date:"13-12",sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:DEFAULT_WORKOUTS.A.map(e=>({...e})),data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false};
+  const s1={id:"s_draft",title:"Тренировка",type:"A",date:"",sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:[],data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false};
   state.sessions=[s1];state.activeSessionId=s1.id;
 }
 function loadState(){
@@ -324,14 +333,13 @@ function loadState(){
       if(parsed&&Array.isArray(parsed.sessions)&&parsed.sessions.length>0){
         state=parsed;
         state.sessions.forEach(ensureSessionShape);
-        if(!Array.isArray(state.templates))state.templates=[];
         if(!state.collapsedEx||typeof state.collapsedEx!=="object")state.collapsedEx={};
         if(!state.activeSessionId||!state.sessions.find(s=>s.id===state.activeSessionId))state.activeSessionId=state.sessions[0].id;
         return;
       }
     }
   }catch(e){console.error("Ошибка чтения:",e)}
-  state={activeSessionId:null,sessions:[],collapsedEx:{},templates:[]};
+  state={activeSessionId:null,sessions:[],collapsedEx:{}};
   seedOneSession();persist();
 }
 function persist(){
@@ -546,15 +554,26 @@ function renderSessionTabs(){
     tab.className="stab"+(s.id===state.activeSessionId?" active":"");
     const label=`${s.title}${s.date?" · "+s.date:""}`;
     tab.textContent=label;tab.title=label;
-    tab.onclick=()=>switchSession(s.id);
+    tab.onclick=(ev)=>{
+      if(s.id===state.activeSessionId){openSessionMenu(s.id,ev)}
+      else{switchSession(s.id)}
+    };
     container.appendChild(tab);
   });
   const add=document.createElement("button");
   add.className="stab add";add.textContent="+ Создать";add.onclick=openNewSessionModal;
   container.appendChild(add);
   const arch=document.createElement("button");
-  arch.className="stab archive";arch.textContent="📁 Прошедшие";arch.onclick=openArchiveModal;
+  arch.className="stab archive";arch.textContent="Прошедшие";arch.onclick=openArchiveModal;
   container.appendChild(arch);
+}
+function openSessionMenu(id,ev){
+  const s=getSessionById(id);if(!s)return;
+  const action=prompt("Тренировка «"+s.title+(s.date?" · "+s.date:"")+"»\n\n1 — Изменить название\n2 — Завершено (в прошедшие)\n\nВведи цифру:","1");
+  if(action===null)return;
+  const a=action.trim();
+  if(a==="1"){renameSession();}
+  else if(a==="2"){finishSession();}
 }
 function switchSession(id){
   if(!getSessionById(id))return;
@@ -572,9 +591,25 @@ function openNewSessionModal(){
     date=datePart.trim();
     title=parts.join("-").trim()||"Тренировка";
   }
-  const s={id:makeSessionId(),title:title,type:"A",date:date,sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:DEFAULT_WORKOUTS.A.map(e=>({...e})),data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false};
+  const s={id:makeSessionId(),title:title,type:"A",date:date,sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:[],data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false};
   state.sessions.push(s);state.activeSessionId=s.id;
   persist();renderAll();
+}
+function renameSession(){
+  const s=getActiveSession();if(!s)return;
+  const current=s.title+(s.date?"-"+s.date:"");
+  const input=prompt("Название и дата через дефис:",current);
+  if(input===null)return;
+  const raw=input.trim();if(!raw)return;
+  const parts=raw.split("-");
+  let title=raw,date="";
+  if(parts.length>=2){
+    const datePart=parts.pop();
+    date=datePart.trim();
+    title=parts.join("-").trim()||"Тренировка";
+  }
+  s.title=title;s.date=date;
+  saveState(false);renderAll();
 }
 function duplicateSession(){
   saveStateFieldsOnly();
@@ -596,6 +631,50 @@ function deleteCurrentSession(){
   state.sessions.splice(idx,1);
   if(state.activeSessionId===s.id)state.activeSessionId=state.sessions[Math.min(idx,state.sessions.length-1)].id;
   saveState(false);renderAll();
+}
+function finishSession(){
+  const s=getActiveSession();if(!s)return;
+  if(!confirm("Завершить тренировку? Она уйдёт в прошедшие."))return;
+  s.finished=true;
+  const next=state.sessions.find(x=>!x.finished);
+  if(next){state.activeSessionId=next.id;}
+  else{
+    const s2={id:makeSessionId(),title:"Тренировка",type:"A",date:"",sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:[],data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false};
+    state.sessions.push(s2);state.activeSessionId=s2.id;
+  }
+  saveState(false);renderAll();
+}
+function openArchiveModal(){
+  const listEl=document.getElementById("archiveList");if(!listEl)return;
+  listEl.innerHTML="";
+  const finished=state.sessions.filter(s=>s.finished);
+  if(finished.length===0){
+    listEl.innerHTML=`<div style="color:#8b949e;font-size:13.5px;text-align:center;padding:12px">Прошедших тренировок пока нет.</div>`;
+  }else{
+    finished.forEach(s=>{
+      const row=document.createElement("div");
+      row.style.cssText="background:#0b0f14;border:1px solid #1f2937;border-radius:12px;padding:10px 12px;cursor:pointer;user-select:none";
+      row.textContent=s.title+(s.date?" · "+s.date:"");
+      let pressTimer=null;
+      row.addEventListener("touchstart",()=>{pressTimer=setTimeout(()=>{resumeSession(s.id)},500)});
+      row.addEventListener("touchend",()=>{if(pressTimer)clearTimeout(pressTimer)});
+      row.addEventListener("touchmove",()=>{if(pressTimer)clearTimeout(pressTimer)});
+      row.addEventListener("mousedown",()=>{pressTimer=setTimeout(()=>{resumeSession(s.id)},500)});
+      row.addEventListener("mouseup",()=>{if(pressTimer)clearTimeout(pressTimer)});
+      row.onclick=()=>{switchSession(s.id);closeModal("archiveModal");};
+      listEl.appendChild(row);
+    });
+  }
+  document.getElementById("archiveModal").classList.add("open");
+}
+function resumeSession(id){
+  const s=getSessionById(id);if(!s)return;
+  if(!confirm("Возобновить тренировку «"+s.title+"»?"))return;
+  s.finished=false;
+  state.activeSessionId=s.id;
+  saveState(false);
+  closeModal("archiveModal");
+  renderAll();
 }
 function renderAll(){
   const s=getActiveSession();
@@ -633,7 +712,7 @@ function renderExercises(){
     const filled=isExerciseFilled(exState,ex);
     let html=`<div class="ex${isCollapsed?" collapsed":""}" data-ex="${esc(ex.id)}">`;
     html+=`<div class="ex-head">`;
-    html+=`<div class="ex-head-text" onclick="toggleEx('${esc(ex.id)}')"><div class="ex-title">${filled?'<span class="ex-done-mark">✓</span>':''}${esc(ex.name)}<span class="ex-edit-name-btn" onclick="event.stopPropagation(); renameExercise('${esc(ex.id)}')">✎</span></div><div class="ex-sub">${esc(ex.sub||"")}</div></div>`;
+    html+=`<div class="ex-head-text" onclick="toggleEx('${esc(ex.id)}')"><div class="ex-title">${esc(ex.name)}${filled?'<span class="ex-done-mark">✓</span>':''}<span class="ex-edit-name-btn" onclick="event.stopPropagation(); renameExercise('${esc(ex.id)}')">✎</span></div><div class="ex-sub">${esc(ex.sub||"")}</div></div>`;
     if(!isCollapsed){html+=`<div class="ex-actions"><button class="tech-btn" onclick="event.stopPropagation(); openTech('${esc(ex.id)}')">📖 Как делать?</button><button class="del-btn" onclick="event.stopPropagation(); deleteExercise('${esc(ex.id)}')">🗑 Удалить</button></div>`}
     html+=`</div>`;
     if(!isCollapsed){
@@ -666,7 +745,7 @@ function renderExercises(){
     html+=`</div>`;
     container.insertAdjacentHTML("beforeend",html);
   });
-  container.insertAdjacentHTML("beforeend",`<div class="add-ex-row"><button class="add-ex-btn" onclick="openAddExModal()">+ Добавить 1 упражнение</button><button class="add-list-btn" onclick="openAddListModal()">📋 Добавить список упражнений</button></div>`);
+  container.insertAdjacentHTML("beforeend",`<div class="add-ex-row"><button class="add-ex-btn" onclick="openAddExModal()">+ Добавить упражнение</button><button class="add-list-btn" onclick="openAddListModal()">+ Добавить список</button></div>`);
 }
 function validNumericInput(field,val){
   if(val==="")return true;
@@ -681,6 +760,7 @@ function updateWarmup(exId,field,val){
   const s=getActiveSession();if(!s)return;
   const st=getExState(s.id,exId,2);if(!st)return;
   st[field]=val;saveStateDebounced();
+  if((field==="wW"||field==="wR")&&val!==""){}
 }
 function updateSet(exId,idx,field,val){
   if(!validNumericInput(field,val))return;
@@ -688,7 +768,7 @@ function updateSet(exId,idx,field,val){
   const st=getExState(s.id,exId,2);if(!st)return;
   if(!st.sets[idx])st.sets[idx]={w:"",r:""};
   st.sets[idx][field]=val;saveStateDebounced();
-  if(field==="r"&&val&&Number(val)>0){const ex=s.exercises.find(e=>e.id===exId);if(ex){const key=restKey(s.id,exId,"s"+idx);if(!restTimers[key]){startNewRest(s.id,exId,"s"+idx)}}}
+  if(field==="r"&&val&&Number(val)>0){const key=restKey(s.id,exId,"s"+idx);if(!restTimers[key]){startNewRest(s.id,exId,"s"+idx)}}
 }
 function addSet(exId){
   const s=getActiveSession();if(!s)return;
@@ -908,28 +988,6 @@ function importBackup(event){
     finally{event.target.value=""}
   };
   reader.readAsText(file);
-}
-function openArchiveModal(){
-  const container=document.getElementById("exercisesContainer");
-  const finished=state.sessions.filter(s=>s.finished);
-  if(finished.length===0){alert("Прошедших тренировок пока нет. Отметь тренировку как завершённую — и она появится здесь.");return}
-  const list=finished.map((s,i)=>`${i+1}. ${s.title}${s.date?" · "+s.date:""}`).join("\n");
-  const pick=prompt("Выберите номер прошедшей тренировки:\n"+list);
-  if(!pick)return;
-  const idx=parseInt(pick,10)-1;
-  if(idx>=0&&idx<finished.length){switchSession(finished[idx].id)}
-}
-function finishSession(){
-  const s=getActiveSession();if(!s)return;
-  if(!confirm("Завершить тренировку? Она уйдёт в архив прошедших."))return;
-  s.finished=true;
-  const next=state.sessions.find(x=>!x.finished);
-  if(next){state.activeSessionId=next.id;}
-  else{
-    const s2={id:makeSessionId(),title:"Тренировка",type:"A",date:"",sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:DEFAULT_WORKOUTS.A.map(e=>({...e})),data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false};
-    state.sessions.push(s2);state.activeSessionId=s2.id;
-  }
-  saveState(false);renderAll();
 }
 function fetchExerciseGuide(name,exId){
   const lower=(name||"").toLowerCase().trim();
