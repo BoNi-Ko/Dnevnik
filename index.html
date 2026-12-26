@@ -58,9 +58,14 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .ex-mini-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:3px 7px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;line-height:1}
 .tech-btn{background:#151515;color:#4da3ff;border:1px solid #233a57;padding:5px 8px;border-radius:11px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .del-btn{background:#2a1215;color:#ff7b72;border:1px solid #4c1d1d;padding:5px 8px;border-radius:11px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
-.ex-bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
-.ex-bottom-actions .btns{display:flex;gap:5px;flex-wrap:wrap}
-.ex-collapse-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:6px 10px;border-radius:12px;font-size:11.5px;font-weight:600;cursor:pointer}
+.hist-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:5px 8px;border-radius:11px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ex-bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:5px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.ex-bottom-actions::-webkit-scrollbar{display:none}
+.ex-bottom-actions .btns{display:flex;gap:5px;flex-wrap:nowrap;flex-shrink:0}
+.ex-collapse-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:6px 10px;border-radius:12px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.add-set-btn,.rem-set-btn{background:#151515;color:#4da3ff;border:1px dashed #2f4a6b;padding:7px 11px;border-radius:16px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.rem-set-btn{color:#ff7b72;border-color:#4c1d1d}
+.rem-set-btn:disabled{opacity:.35;cursor:not-allowed}
 .add-ex-row{display:flex;gap:7px;margin:2px 0 7px}
 .add-ex-btn{flex:1;background:#0d1f33;color:#58a6ff;border:1px dashed #2f4a6b;padding:10px;border-radius:14px;font-size:13px;font-weight:700;cursor:pointer}
 .add-list-btn{flex:1;background:#0d1f33;color:#58a6ff;border:1px dashed #2f4a6b;padding:10px;border-radius:14px;font-size:13px;font-weight:700;cursor:pointer}
@@ -74,7 +79,6 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSyste
 .radio-item input[type="radio"]{appearance:none;-webkit-appearance:none;width:19px;height:19px;border-radius:50%;border:2px solid #3a3a3a;background:transparent;margin:0;position:relative;flex-shrink:0;cursor:pointer}
 .radio-item input[type="radio"]:checked{background:#fff;border-color:#fff}
 .radio-item input[type="radio"]:checked::after{content:"";position:absolute;width:8px;height:8px;background:#000;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
-.add-set-btn{background:#151515;color:#4da3ff;border:1px dashed #2f4a6b;padding:7px 11px;border-radius:16px;font-size:11.5px;font-weight:600;margin-top:2px;cursor:pointer}
 .pain-note{margin-top:7px;display:none}
 .pain-note.show{display:block}
 .rest-widget{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px;border-radius:14px;margin:8px 0 3px;border:1px solid #2e2e2e;background:#0b0f14;font-size:13px;font-weight:600;cursor:pointer;user-select:none;position:relative;overflow:hidden;transition:background .2s,border-color .2s,color .2s}
@@ -135,6 +139,12 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .set-block .row{margin-bottom:6px}
 .set-block .rest-widget{margin-top:3px}
 .archive-row{background:#0b0f14;border:1px solid #1f2937;border-radius:11px;padding:9px 11px;cursor:pointer;user-select:none;font-size:13.5px}
+/* Модалки в стиле выпадающего меню (чёрный фон) */
+.dropdown-modal .modal-box{background:#000;border:1px solid #2e2e2e;border-radius:14px;padding:5px;max-width:260px;width:auto;min-width:190px;box-shadow:0 6px 20px rgba(0,0,0,.85)}
+.dropdown-modal .dd-item{background:transparent;color:#fff;border:none;padding:11px 14px;border-radius:10px;font-size:14px;font-weight:600;text-align:left;cursor:pointer;width:100%}
+.dropdown-modal .dd-item:active{background:#1a1a1a}
+.dropdown-modal .dd-item.danger{color:#ff7b72}
+.dropdown-modal .dd-title{color:#8b949e;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding:6px 12px 4px}
 </style>
 </head>
 <body>
@@ -216,7 +226,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     <div class="modal-title">Твой отчёт — отправь в чат</div>
     <textarea class="report-text" id="reportText" readonly></textarea>
     <div class="modal-actions">
-      <button class="btn-share" onclick="shareReport()">Поделиться / Отправить в ChatGPT</button>
+      <button class="btn-share" onclick="shareReport()">Поделиться / Отправить</button>
       <button class="btn-sec" onclick="closeModal('reportModal')">Закрыть</button>
       <button class="btn-primary" onclick="copyReport()">Скопировать</button>
     </div>
@@ -225,13 +235,18 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 <div class="modal" id="techModal">
   <div class="modal-box">
     <div class="modal-title" id="techTitle">Как делать</div>
-    <div class="tech-tabs">
-      <button class="tech-tab active" data-tab="how" onclick="switchTechTab('how')">📖 Как делать</button>
-      <button class="tech-tab" data-tab="history" onclick="switchTechTab('history')">📊 История</button>
-    </div>
     <div class="tech-scroll" id="techBody"></div>
     <div class="modal-actions" style="grid-template-columns:1fr">
       <button class="btn-primary" onclick="closeModal('techModal')">Понятно, закрыть</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="historyModal">
+  <div class="modal-box scrollable">
+    <div class="modal-title" id="historyTitle">История</div>
+    <div class="tech-scroll" id="historyBody" style="max-height:60vh"></div>
+    <div class="modal-actions" style="grid-template-columns:1fr">
+      <button class="btn-primary" onclick="closeModal('historyModal')">Закрыть</button>
     </div>
   </div>
 </div>
@@ -277,11 +292,12 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     <div class="modal-actions"><button class="btn-sec" onclick="closeModal('renameExModal')">Отмена</button><button class="btn-primary" onclick="saveRenameEx()">Сохранить</button></div>
   </div>
 </div>
-<div class="modal" id="newSessionModal">
+<div class="modal dropdown-modal" id="newSessionModal">
   <div class="modal-box">
-    <div class="modal-title">Новая тренировка</div>
-    <div class="form-group"><label>Название</label><input class="input" id="newSessionInput" type="text" placeholder="Тренировка 1"></div>
-    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('newSessionModal')">Отмена</button><button class="btn-primary" onclick="saveNewSession()">Создать</button></div>
+    <div class="dd-title">Новая тренировка</div>
+    <div class="form-group" style="padding:0 8px 8px"><input class="input" id="newSessionInput" type="text" placeholder="Тренировка 1"></div>
+    <button class="dd-item" onclick="saveNewSession()">Создать</button>
+    <button class="dd-item" onclick="closeModal('newSessionModal')">Отмена</button>
   </div>
 </div>
 <div class="modal" id="deleteSessionModal">
@@ -291,35 +307,36 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     <div class="modal-actions"><button class="btn-sec" onclick="closeModal('deleteSessionModal')">Отмена</button><button class="btn-primary" style="background:#c93c37" onclick="confirmDeleteSession()">Удалить</button></div>
   </div>
 </div>
-<div class="modal" id="archiveModal">
-  <div class="modal-box scrollable">
-    <div class="modal-title">Прошедшие тренировки</div>
-    <div id="archiveList" style="display:flex;flex-direction:column;gap:6px"></div>
-    <div class="modal-actions" style="grid-template-columns:1fr;margin-top:10px">
-      <button class="btn-sec" onclick="closeModal('archiveModal')">Закрыть</button>
-    </div>
+<div class="modal dropdown-modal" id="archiveModal">
+  <div class="modal-box" style="max-width:340px">
+    <div class="dd-title">Прошедшие тренировки</div>
+    <div id="archiveList" style="display:flex;flex-direction:column;gap:3px;max-height:60vh;overflow-y:auto"></div>
+    <button class="dd-item" onclick="closeModal('archiveModal')">Закрыть</button>
   </div>
 </div>
-<div class="modal" id="archiveActionModal">
+<div class="modal dropdown-modal" id="archiveActionModal">
   <div class="modal-box">
-    <div class="modal-title" id="archiveActionTitle">Тренировка</div>
-    <div class="modal-actions" style="grid-template-columns:1fr;gap:8px">
-      <button class="btn-primary" onclick="archiveAction('view')">Посмотреть</button>
-      <button class="btn-sec" onclick="archiveAction('resume')">Возобновить</button>
-      <button class="btn-sec" onclick="archiveAction('copy')">Копировать</button>
-      <button class="btn-sec" onclick="closeModal('archiveActionModal')">Отмена</button>
-    </div>
+    <div class="dd-title" id="archiveActionTitle">Тренировка</div>
+    <button class="dd-item" onclick="archiveAction('view')">Посмотреть</button>
+    <button class="dd-item" onclick="archiveAction('resume')">Возобновить</button>
+    <button class="dd-item" onclick="archiveAction('copy')">Копировать</button>
+    <button class="dd-item" onclick="closeModal('archiveActionModal')">Отмена</button>
   </div>
 </div>
-<div class="modal" id="copyExModal">
+<div class="modal dropdown-modal" id="copyExModal">
   <div class="modal-box">
-    <div class="modal-title">Копировать упражнение</div>
-    <div style="color:#b6c2cf;font-size:13px;margin-bottom:10px" id="copyExText">Выберите, куда копировать.</div>
-    <div class="modal-actions" style="grid-template-columns:1fr;gap:8px">
-      <button class="btn-primary" id="copyExToExistingBtn" onclick="copyExToExisting()">В существующую тренировку</button>
-      <button class="btn-sec" onclick="copyExToNew()">Создать новую тренировку</button>
-      <button class="btn-sec" onclick="closeModal('copyExModal')">Отмена</button>
-    </div>
+    <div class="dd-title" id="copyExText">Копировать упражнение</div>
+    <button class="dd-item" id="copyExToExistingBtn" onclick="copyExToExisting()">В существующую тренировку</button>
+    <button class="dd-item" onclick="copyExToNew()">Создать новую тренировку</button>
+    <button class="dd-item" onclick="closeModal('copyExModal')">Отмена</button>
+  </div>
+</div>
+<div class="modal dropdown-modal" id="copyWarmupModal">
+  <div class="modal-box">
+    <div class="dd-title" id="copyWarmupText">Копировать разминку</div>
+    <button class="dd-item" id="copyWarmupToExistingBtn" onclick="copyWarmupToExisting()">В существующую тренировку</button>
+    <button class="dd-item" onclick="copyWarmupToNew()">Создать новую тренировку</button>
+    <button class="dd-item" onclick="closeModal('copyWarmupModal')">Отмена</button>
   </div>
 </div>
 <script>
@@ -354,9 +371,10 @@ a10:`<h4>Подготовка и настройка</h4><ul><li>Ляг на ко
 const REST_BY_ID={};for(const ex of DEFAULT_WORKOUTS.A)REST_BY_ID[ex.id]=ex.restSec;
 const STORAGE_KEY="fitness_diary_ru_v6";
 let state={activeSessionId:null,sessions:[],collapsedEx:{}};
-const restTimers={};let currentTechExId=null,currentTechTab="how";
+const restTimers={};let currentTechExId=null;
 let currentRenameExId=null;
 let pendingCopyExId=null;
+let pendingCopyWarmup=false;
 let archiveSelectedId=null;
 let pendingDeleteId=null;
 function makeSessionId(){return"s_"+Date.now()+"_"+Math.random().toString(36).slice(2,6)}
@@ -457,6 +475,7 @@ function toggleWarmupCollapse(){
   else state.collapsedEx["warmup"]=true;
   persist();renderWarmupBlock(getActiveSession());
 }
+/* === РАЗМИНКА В СТИЛЕ УПРАЖНЕНИЙ === */
 function renderWarmupBlock(session){
   const container=document.getElementById("warmupBlock");if(!container)return;
   if(!session){container.innerHTML="";return}
@@ -464,14 +483,23 @@ function renderWarmupBlock(session){
   if(!Array.isArray(session.warmupItems))session.warmupItems=DEFAULT_WARMUP.slice();
   const items=session.warmupItems;
   const doneCount=items.filter((_,i)=>session.warmupDone[i]).length;
+  const allDone=items.length>0&&doneCount===items.length;
   const collapsed=!!(state.collapsedEx&&state.collapsedEx["warmup"]);
-  let html=`<div class="warmup-block${collapsed?" collapsed":""}">`;
-  html+=`<div class="warmup-head" onclick="toggleWarmupCollapse()"><span class="warmup-title">Разминка перед тренировкой<span class="warmup-edit-btn" onclick="event.stopPropagation(); openWarmupEdit()">✎</span></span><span class="warmup-count">${doneCount}/${items.length}</span></div>`;
-  html+=`<div class="warmup-sub">5–7 минут — до лёгкого тепла и учащённого пульса.</div>`;
-  items.forEach((text,idx)=>{
-    const done=!!session.warmupDone[idx];
-    html+=`<div class="warmup-item${done?" done":""}" onclick="toggleWarmupItem(${idx})"><div class="warmup-check"></div><div class="warmup-text">${esc(text)}</div></div>`;
-  });
+  let html=`<div class="ex warmup-block${collapsed?" collapsed":""}">`;
+  html+=`<div class="ex-head">`;
+  html+=`<div class="ex-head-main" onclick="toggleWarmupCollapse()"><div class="ex-title">Разминка перед тренировкой</div></div>`;
+  html+=`<div class="ex-head-right">`;
+  if(allDone)html+=`<span class="ex-done-mark">✓</span>`;
+  html+=`<button class="ex-mini-btn" onclick="event.stopPropagation(); openWarmupEdit()">✎</button>`;
+  html+=`<button class="ex-mini-btn" onclick="event.stopPropagation(); copyWarmup()">❐</button>`;
+  html+=`</div>`;
+  html+=`</div>`;
+  if(!collapsed){
+    items.forEach((text,idx)=>{
+      const done=!!session.warmupDone[idx];
+      html+=`<div class="warmup-item${done?" done":""}" onclick="toggleWarmupItem(${idx})"><div class="warmup-check"></div><div class="warmup-text">${esc(text)}</div></div>`;
+    });
+  }
   html+=`</div>`;
   container.innerHTML=html;
 }
@@ -496,6 +524,38 @@ function saveWarmupEdit(){
   s.warmupDone=s.warmupDone.slice(0,arr.length);
   saveState(false);closeModal("editWarmupModal");renderWarmupBlock(s);
 }
+function copyWarmup(){
+  pendingCopyWarmup=true;
+  const s=getActiveSession();if(!s)return;
+  const target=findTargetSessionForCopy();
+  const textEl=document.getElementById("copyWarmupText");
+  const btn=document.getElementById("copyWarmupToExistingBtn");
+  if(target){
+    if(textEl)textEl.textContent="Копировать разминку в «"+target.title+"» или создать новую?";
+    if(btn){btn.style.display="block";btn.textContent="В «"+target.title+"»";}
+  }else{
+    if(textEl)textEl.textContent="Другой активной тренировки нет. Создать новую?";
+    if(btn){btn.style.display="none";}
+  }
+  document.getElementById("copyWarmupModal").classList.add("open");
+}
+function copyWarmupToExisting(){
+  const s=getActiveSession();if(!s||!pendingCopyWarmup)return;
+  const target=findTargetSessionForCopy();
+  if(!target){copyWarmupToNew();return;}
+  target.warmupItems=s.warmupItems.slice();
+  target.warmupDone=[];
+  pendingCopyWarmup=false;
+  saveState(false);closeModal("copyWarmupModal");renderAll();
+}
+function copyWarmupToNew(){
+  const s=getActiveSession();if(!s||!pendingCopyWarmup)return;
+  const newS={id:makeSessionId(),title:"Тренировка "+(state.sessions.filter(x=>!x.finished).length+1),type:"A",date:"",sleep:"",energyAfter:"",protein:"Да",notes:"",exercises:[],data:{},restLog:{},warmupDone:[],warmupItems:s.warmupItems.slice(),finished:false};
+  state.sessions.push(newS);state.activeSessionId=newS.id;
+  pendingCopyWarmup=false;
+  saveState(false);closeModal("copyWarmupModal");renderAll();
+}
+/* === ТАЙМЕРЫ ОТДЫХА === */
 function restKey(sessionId,exId,target){return sessionId+":"+exId+":"+(target||"x")}
 function safeIdPart(v){return String(v||"").replace(/[^a-zA-Z0-9_]/g,"_")}
 function fmtSec(sec){sec=Math.max(0,Math.floor(sec));const m=Math.floor(sec/60);const s=sec%60;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
@@ -607,6 +667,9 @@ function numberedName(ex,idx){
   const raw=String(ex.name||"").replace(/^\s*\d+\.\s*/,"");
   return (idx+1)+". "+raw;
 }
+function cleanExName(name){
+  return String(name||"").replace(/^\s*\d+\.\s*/,"").replace(/\s*\(копия\)\s*$/i,"").trim();
+}
 function renderSessionTabs(){
   const container=document.getElementById("sessionTabs");if(!container)return;
   container.innerHTML="";
@@ -717,15 +780,15 @@ function openArchiveModal(){
     listEl.innerHTML=`<div style="color:#8b949e;font-size:13px;text-align:center;padding:12px">Прошедших тренировок пока нет.</div>`;
   }else{
     finished.forEach(s=>{
-      const row=document.createElement("div");
-      row.className="archive-row";
-      row.textContent=s.title+(s.date?" · "+s.date:"");
-      row.onclick=()=>{
+      const btn=document.createElement("button");
+      btn.className="dd-item";
+      btn.textContent=s.title+(s.date?" · "+s.date:"");
+      btn.onclick=()=>{
         archiveSelectedId=s.id;
         closeModal("archiveModal");
         openArchiveActionModal(s);
       };
-      listEl.appendChild(row);
+      listEl.appendChild(btn);
     });
   }
   document.getElementById("archiveModal").classList.add("open");
@@ -787,13 +850,14 @@ function renderExercises(){
     const safeEx=safeIdPart(ex.id);
     const filled=isExerciseFilled(exState,ex);
     const titleNum=numberedName(ex,exIdx);
+    const setsCount=exState.sets.length;
     let html=`<div class="ex${isCollapsed?" collapsed":""}" data-ex="${esc(ex.id)}">`;
     html+=`<div class="ex-head">`;
     html+=`<div class="ex-head-main" onclick="toggleEx('${esc(ex.id)}')"><div class="ex-title">${esc(titleNum)}</div><div class="ex-sub">${esc(ex.sub||"")}</div></div>`;
     html+=`<div class="ex-head-right">`;
     if(filled)html+=`<span class="ex-done-mark">✓</span>`;
     html+=`<button class="ex-mini-btn" onclick="event.stopPropagation(); openRenameEx('${esc(ex.id)}')">✎</button>`;
-    html+=`<button class="ex-mini-btn" onclick="event.stopPropagation(); copyExercise('${esc(ex.id)}')">⧉</button>`;
+    html+=`<button class="ex-mini-btn" onclick="event.stopPropagation(); copyExercise('${esc(ex.id)}')">❐</button>`;
     html+=`</div>`;
     html+=`</div>`;
     if(!isCollapsed){
@@ -810,11 +874,11 @@ function renderExercises(){
       });
       html+=`<div class="ex-bottom-actions">
         <button class="add-set-btn" onclick="addSet('${esc(ex.id)}')">+ подход</button>
-        <div class="btns">
-          <button class="tech-btn" onclick="openTech('${esc(ex.id)}')">📖 Как делать?</button>
-          <button class="del-btn" onclick="deleteExercise('${esc(ex.id)}')">🗑 Удалить</button>
-          <button class="ex-collapse-btn" onclick="toggleEx('${esc(ex.id)}')">Свернуть</button>
-        </div>
+        <button class="rem-set-btn" onclick="removeSet('${esc(ex.id)}')" ${setsCount<=1?"disabled":""}>− подход</button>
+        <button class="hist-btn" onclick="openHistory('${esc(ex.id)}')">История</button>
+        <button class="tech-btn" onclick="openTech('${esc(ex.id)}')">Как делать?</button>
+        <button class="del-btn" onclick="deleteExercise('${esc(ex.id)}')">Удалить</button>
+        <button class="ex-collapse-btn" onclick="toggleEx('${esc(ex.id)}')">Свернуть</button>
       </div>`;
       const feels=["Легко","Нормально","Тяжело","Предельно тяжело"];
       html+=`<div class="question">Как ощущался рабочий вес?</div><div class="radio-list">`;
@@ -858,6 +922,13 @@ function addSet(exId){
   st.sets.push({w:"",r:""});
   saveState(false);renderExercises();
 }
+function removeSet(exId){
+  const s=getActiveSession();if(!s)return;
+  const st=getExState(s.id,exId,2);if(!st)return;
+  if(st.sets.length<=1)return;
+  st.sets.pop();
+  saveState(false);renderExercises();
+}
 function updateRadio(exId,field,val){
   const s=getActiveSession();if(!s)return;
   const st=getExState(s.id,exId,2);if(!st)return;
@@ -878,7 +949,7 @@ function copyExercise(exId){
   const textEl=document.getElementById("copyExText");
   const btn=document.getElementById("copyExToExistingBtn");
   if(target){
-    if(textEl)textEl.textContent="Копировать в тренировку «"+target.title+"» или создать новую?";
+    if(textEl)textEl.textContent="Копировать в «"+target.title+"» или создать новую?";
     if(btn){btn.style.display="block";btn.textContent="В «"+target.title+"»";}
   }else{
     if(textEl)textEl.textContent="Другой активной тренировки нет. Создать новую?";
@@ -1002,37 +1073,43 @@ function clearCurrentSessionData(){
   saveState(false);renderAll();
 }
 function findExerciseById(exId){const s=getActiveSession();if(!s)return null;return s.exercises.find(e=>e.id===exId)||null}
-function updateTechTabUI(){
-  document.querySelectorAll(".tech-tab").forEach(t=>{t.classList.toggle("active",t.dataset.tab===currentTechTab)});
-  const titleEl=document.getElementById("techTitle");
-  if(titleEl){const ex=currentTechExId?findExerciseById(currentTechExId):null;titleEl.textContent=ex?ex.name:"Техника"}
-}
 function openTech(exId){
-  currentTechExId=exId;currentTechTab="how";
-  updateTechTabUI();renderTechContent();
+  currentTechExId=exId;
+  renderTechHowContent();
   document.getElementById("techModal").classList.add("open");
 }
-function switchTechTab(tab){currentTechTab=tab;updateTechTabUI();renderTechContent()}
-function renderTechContent(){
+function renderTechHowContent(){
   const body=document.getElementById("techBody");if(!body||!currentTechExId)return;
-  if(currentTechTab==="how")body.innerHTML=renderTechHow(currentTechExId);
-  else body.innerHTML=renderTechHistory(currentTechExId);
-}
-function renderTechHow(exId){
-  const ex=findExerciseById(exId);let html="";
+  const ex=findExerciseById(currentTechExId);
+  const titleEl=document.getElementById("techTitle");
+  if(titleEl)titleEl.textContent=ex?cleanExName(ex.name):"Как делать";
+  let html="";
   if(ex&&ex.tech){html+=`<h4>Твоя подсказка по технике</h4><div class="tech-note" style="white-space:pre-wrap">${esc(ex.tech)}</div>`}
-  if(TECH_TEXTS[exId])html+=TECH_TEXTS[exId];
+  if(TECH_TEXTS[currentTechExId])html+=TECH_TEXTS[currentTechExId];
   else if(!ex||!ex.tech)html+=`<div class="tech-note">Для этого упражнения пока нет встроенной подробной инструкции.<br>Общие правила: двигайся плавно, без рывков; спина прямая; дыши ровно; не работай через резкую боль.</div>`;
-  return html;
+  body.innerHTML=html;
+}
+function openHistory(exId){
+  const ex=findExerciseById(exId);if(!ex)return;
+  const body=document.getElementById("historyBody");
+  const titleEl=document.getElementById("historyTitle");
+  if(titleEl)titleEl.textContent="История: "+cleanExName(ex.name);
+  if(body)body.innerHTML=renderTechHistory(exId);
+  document.getElementById("historyModal").classList.add("open");
 }
 function renderTechHistory(exId){
+  const ex=findExerciseById(exId);
+  if(!ex)return`<div class="hist-empty">Упражнение не найдено.</div>`;
+  const targetName=cleanExName(ex.name).toLowerCase();
   const items=[];
   state.sessions.forEach(s=>{
-    const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;
-    const st=s.data[exId];if(!st)return;
-    const hasData=(st.wW||st.wR)||(st.sets&&st.sets.some(x=>x.w||x.r));
-    if(!hasData)return;
-    items.push({session:s,ex,st});
+    s.exercises.forEach(e=>{
+      if(cleanExName(e.name).toLowerCase()!==targetName)return;
+      const st=s.data[e.id];if(!st)return;
+      const hasData=(st.wW||st.wR)||(st.sets&&st.sets.some(x=>x.w||x.r));
+      if(!hasData)return;
+      items.push({session:s,ex:e,st});
+    });
   });
   if(items.length===0)return`<div class="hist-empty">Пока нет истории по этому упражнению.<br>Заполни подходы — и они появятся здесь.</div>`;
   items.reverse();
@@ -1050,7 +1127,7 @@ function renderTechHistory(exId){
 }
 function closeModal(id){
   document.getElementById(id).classList.remove("open");
-  if(id==="techModal"){currentTechExId=null;currentTechTab="how"}
+  if(id==="techModal"){currentTechExId=null}
 }
 function buildReport(){
   const s=getActiveSession();if(!s)return"Нет активной тренировки.";
@@ -1136,7 +1213,7 @@ function fetchExerciseGuide(name,exId){
       const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;
       ex.tech=ru;
       saveState(false);
-      if(currentTechExId===exId)renderTechContent();
+      if(currentTechExId===exId)renderTechHowContent();
     })
     .catch(e=>console.warn("Не удалось подтянуть инструкцию:",e));
 }
