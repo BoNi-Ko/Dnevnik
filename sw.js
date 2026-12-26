@@ -1,4 +1,4 @@
-const CACHE_NAME = "dnevnik-v13";
+const CACHE_NAME = "dnevnik-v14";
 const ASSETS = [
   "./",
   "./index.html",
