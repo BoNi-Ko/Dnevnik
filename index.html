@@ -1,3 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>Тренировочный дневник</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:14px 14px 118px;font-size:15px}
+.wrap{max-width:500px;margin:0 auto}
+.session-tabs{display:flex;gap:5px;margin-bottom:10px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.session-tabs::-webkit-scrollbar{display:none}
+.stab{flex-shrink:0;background:#111;color:#888;border:1px solid #222;border-radius:11px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.stab.active{background:#222;color:#fff;border-color:#444}
+.stab.add{background:#0d1f33;color:#58a6ff;border:1px dashed #2f4a6b}
+.stab.archive{background:#151515;color:#9a9a9a;border:1px dashed #3a3a3a}
+.header{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative}
+.title{font-size:18px;font-weight:700;letter-spacing:-.2px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;user-select:none}
+.header-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.timer-wrap{display:flex;align-items:center;gap:3px;background:#151515;border:1px solid #2a2a2a;border-radius:11px;padding:4px 7px;min-height:28px}
+.timer-wrap.running{background:#0c2414;border-color:#1e4d2b}
+.timer-wrap.paused{background:#0d1f33;border-color:#2f4a6b}
+.timer-badge{font-size:12px;font-weight:700;color:#9a9a9a;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;cursor:pointer;user-select:none}
+.timer-wrap.running .timer-badge{color:#7ee787}
+.timer-wrap.paused .timer-badge{color:#58a6ff}
+.timer-reset{background:transparent;border:none;color:#666;font-size:12px;font-weight:700;cursor:pointer;line-height:1;padding:0 2px;display:none}
+.timer-wrap.running .timer-reset,.timer-wrap.paused .timer-reset{display:inline-block}
+.header-actions{display:flex;gap:5px;flex-shrink:0;position:relative}
+.icon-btn{background:#151515;color:#9a9a9a;border:1px solid #233a57;padding:5px 9px;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer;line-height:1;min-width:32px;min-height:28px;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn.danger{color:#ff7b72;border-color:#4c1d1d;background:#2a1215}
+.session-menu-dropdown{position:absolute;top:34px;right:0;width:52vw;min-width:165px;max-width:230px;background:#000;border:1px solid #2e2e2e;border-radius:12px;padding:4px;display:none;flex-direction:column;gap:3px;z-index:80;box-shadow:0 6px 20px rgba(0,0,0,.85)}
+.session-menu-dropdown.open{display:flex}
+.session-menu-dropdown button{background:transparent;color:#fff;border:none;padding:9px 11px;border-radius:9px;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
+.session-menu-dropdown button:active{background:#1a1a1a}
+.session-menu-dropdown button.danger{color:#ff7b72}
+.meta-row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.field-label{color:#cfcfcf;font-size:11.5px;margin-bottom:4px;display:block;line-height:1.2}
+.input{width:100%;background:#080808;border:1px solid #2e2e2e;color:#fff;font-size:14px;padding:9px 11px;border-radius:20px;outline:none}
+.input:focus{border-color:#4da3ff}
+.warmup-block{background:transparent;border:none;padding:0;margin-bottom:12px}
+.warmup-item{display:flex;gap:9px;align-items:flex-start;padding:4px 0;cursor:pointer;user-select:none}
+.warmup-check{width:18px;height:18px;border-radius:5px;border:2px solid #3a3a3a;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.warmup-item.done .warmup-check{background:#2ea043;border-color:#2ea043}
+.warmup-check::after{content:"✓";color:#fff;font-size:11px;font-weight:800;line-height:1;opacity:0}
+.warmup-item.done .warmup-check::after{opacity:1}
+.warmup-text{font-size:11.5px;line-height:1.35;color:#d0d7de;flex:1}
+.warmup-item.done .warmup-text{color:#a7e8b6;text-decoration:line-through}
+.warmup-block.collapsed .warmup-item{display:none}
+.ex{margin-bottom:16px}
+.ex.collapsed{margin-bottom:8px}
+.ex.dragging{opacity:.45}
+.ex-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.ex-head-main{flex:1;min-width:0;cursor:pointer;padding:3px 0;user-select:none;touch-action:pan-y}
+.ex-title{font-size:17px;font-weight:700;margin-bottom:2px;line-height:1.25;word-break:break-word}
+.ex-sub{color:#999;font-size:12px;margin-bottom:8px}
+.ex.collapsed .ex-title{margin-bottom:0}
+.ex.collapsed .ex-sub{margin-bottom:0}
+.ex-head-right{display:flex;align-items:center;gap:7px;flex-shrink:0;padding-top:2px}
+.ex-done-mark{display:inline-flex;align-items:center;justify-content:center;color:#2ea043;font-size:20px;font-weight:800;line-height:1}
+.ex-mini-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:4px 8px;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;line-height:1}
+.tech-btn{background:#151515;color:#4da3ff;border:1px solid #233a57;padding:4px 5px;border-radius:9px;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+.del-btn{background:#2a1215;color:#ff7b72;border:1px solid #4c1d1d;padding:4px 5px;border-radius:9px;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+.hist-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:4px 5px;border-radius:9px;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ex-bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:3px;margin-top:6px;flex-wrap:nowrap;overflow:hidden}
+.ex-collapse-btn{background:#151515;color:#9a9a9a;border:1px solid #2a2a2a;padding:4px 5px;border-radius:9px;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+.add-set-btn,.rem-set-btn{background:#151515;color:#4da3ff;border:1px dashed #2f4a6b;padding:4px 5px;border-radius:9px;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.rem-set-btn{color:#ff7b72;border-color:#4c1d1d}
+.rem-set-btn:disabled{opacity:.35;cursor:not-allowed}
+.add-ex-row{display:flex;gap:7px;margin:2px 0 7px}
+.add-ex-btn{flex:1;background:#0d1f33;color:#58a6ff;border:1px dashed #2f4a6b;padding:10px;border-radius:14px;font-size:13px;font-weight:700;cursor:pointer}
+.add-list-btn{flex:1;background:#0d1f33;color:#58a6ff;border:1px dashed #2f4a6b;padding:10px;border-radius:14px;font-size:13px;font-weight:700;cursor:pointer}
+.empty-list{color:#8b949e;text-align:center;padding:15px 9px;border:1px dashed #2e2e2e;border-radius:14px;margin-bottom:9px;font-size:12.5px}
+.section-title{font-size:13.5px;font-weight:700;margin:10px 0 7px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.row.four{grid-template-columns:1fr 1fr 1fr 1fr;gap:5px}
+.question{font-size:13px;font-weight:700;margin:10px 0 6px}
+.radio-list{display:flex;flex-direction:column;gap:7px}
+.radio-inline{display:flex;gap:20px;align-items:center;margin-top:5px}
+.radio-item{display:flex;align-items:center;gap:9px;font-size:13px;color:#f0f0f0;cursor:pointer;user-select:none}
+.radio-item input[type="radio"]{appearance:none;-webkit-appearance:none;width:19px;height:19px;border-radius:50%;border:2px solid #3a3a3a;background:transparent;margin:0;position:relative;flex-shrink:0;cursor:pointer}
+.radio-item input[type="radio"]:checked{background:#fff;border-color:#fff}
+.radio-item input[type="radio"]:checked::after{content:"";position:absolute;width:8px;height:8px;background:#000;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.pain-note{margin-top:7px;display:none}
+.pain-note.show{display:block}
+.rest-widget{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px;border-radius:14px;margin:8px 0 3px;border:1px solid #2e2e2e;background:#0b0f14;font-size:13px;font-weight:600;cursor:pointer;user-select:none;position:relative;overflow:hidden;transition:background .2s,border-color .2s,color .2s}
+.rest-widget.idle{color:#8b949e}
+.rest-widget.ok{color:#7ee787;background:#0c2414;border-color:#1e4d2b}
+.rest-widget.over{color:#ff7b72;background:#2a1215;border-color:#4c1d1d}
+.rest-widget.paused{border-style:dashed}
+.rest-dot{width:10px;height:10px;border-radius:50%;background:#444;flex-shrink:0}
+.rest-widget.ok .rest-dot{background:#2ea043;box-shadow:0 0 8px #2ea043}
+.rest-widget.over .rest-dot{background:#ff3b4e;box-shadow:0 0 8px #ff3b4e;animation:pulse-red 1s infinite}
+@keyframes pulse-red{0%,100%{opacity:1}50%{opacity:.35}}
+.rest-text{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:40px;height:40px}
+.rest-reset{background:rgba(255,255,255,.15);color:#fff;width:24px;height:24px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;line-height:1}
+.rest-widget.running .rest-reset,.rest-widget.paused .rest-reset{display:inline-flex}
+hr{border:none;border-top:1px solid #1c1c1c;margin:16px 0}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,#000 80%,rgba(0,0,0,0));padding:10px 14px 18px;z-index:10}
+.bottom-inner{max-width:500px;margin:0 auto}
+.btn-main{width:100%;background:#1f6feb;color:#fff;border:none;padding:13px;border-radius:24px;font-size:14.5px;font-weight:700;cursor:pointer}
+.saved-hint{text-align:center;color:#4caf50;font-size:11px;margin-top:4px;height:13px;opacity:0;transition:opacity .3s}
+.saved-hint.show{opacity:1}
+.tiny-links{display:flex;justify-content:space-between;gap:5px;margin-top:10px;flex-wrap:nowrap;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.tiny-links::-webkit-scrollbar{display:none}
+.tiny-links button{background:none;border:none;color:#666;font-size:11px;text-decoration:underline;cursor:pointer;padding:2px;white-space:nowrap;flex:1;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:10px;z-index:50}
+.modal.open{display:flex}
+.modal-box{background:#000;border:1px solid #2e2e2e;border-radius:18px;width:100%;max-width:500px;padding:13px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 6px 24px rgba(0,0,0,.9)}
+.modal-box.scrollable{overflow-y:auto}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:7px;color:#f0f6fc}
+.report-text{width:100%;flex:1;min-height:220px;background:#050505;color:#eaeaea;border:1px solid #2e2e2e;border-radius:12px;padding:11px;font-size:12px;line-height:1.4;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.btn-sec{background:#21262d;color:#fff;border:none;padding:11px;border-radius:20px;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn-primary{background:#1f6feb;color:#fff;border:none;padding:11px;border-radius:20px;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn-share{grid-column:1 / -1;background:#0f7b3f;color:#fff;border:none;padding:12px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+.tech-scroll{overflow-y:auto;flex:1;padding-right:4px;font-size:13px;line-height:1.45;color:#d0d7de}
+.tech-scroll h4{margin:12px 0 5px;font-size:12px;color:#58a6ff;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #1f2937;padding-bottom:3px}
+.tech-scroll h4:first-child{margin-top:0}
+.tech-scroll p{margin:4px 0}
+.tech-scroll ul,.tech-scroll ol{margin:4px 0 7px;padding-left:17px}
+.tech-scroll li{margin-bottom:5px}
+.tech-step{color:#e6edf3;font-weight:600}
+.tech-warn{color:#ff7b72}
+.tech-note{background:#0b1622;border-left:3px solid #1f6feb;padding:5px 8px;margin:7px 0;font-size:12px;color:#b6c2cf}
+.tech-danger{background:#1f0f10;border-left:3px solid #ff3b4e;padding:5px 8px;margin:7px 0;font-size:12px;color:#ffb3b8}
+.tech-muscle{background:#0c1f14;border-left:3px solid #2ea043;padding:5px 8px;margin:7px 0;font-size:12px;color:#a7e8b6}
+.hist-block{background:#0b0f14;border:1px solid #1f2937;border-radius:12px;padding:9px 11px;margin-bottom:9px}
+.hist-head{font-size:12.5px;font-weight:700;color:#58a6ff;margin-bottom:5px}
+.hist-row{font-size:12.5px;color:#d0d7de;margin-bottom:2px}
+.hist-tag{display:inline-block;min-width:70px;color:#8b949e;font-size:11px}
+.hist-empty{color:#8b949e;text-align:center;padding:18px 9px;border:1px dashed #2e2e2e;border-radius:12px;font-size:12.5px}
+.form-group{margin-bottom:9px}
+.form-group label{display:block;color:#cfcfcf;font-size:11.5px;margin-bottom:4px}
+.textarea{width:100%;background:#080808;border:1px solid #2e2e2e;color:#fff;font-size:13px;padding:9px 11px;border-radius:12px;outline:none;font-family:inherit;resize:vertical;min-height:64px}
+select.input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.set-block{margin-bottom:10px}
+.set-block .row{margin-bottom:6px}
+.set-block .rest-widget{margin-top:3px}
+.archive-row{background:#0b0f14;border:1px solid #1f2937;border-radius:11px;padding:9px 11px;cursor:pointer;user-select:none;font-size:13.5px}
+.menu-modal .modal-box{background:#000;border:1px solid #2e2e2e;border-radius:14px;padding:13px;max-width:340px;width:100%}
+.menu-modal .dd-title{color:#8b949e;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding:0 2px 6px}
+.menu-modal .dd-item{background:transparent;color:#fff;border:none;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:600;text-align:left;cursor:pointer;width:100%}
+.menu-modal .dd-item:active{background:#1a1a1a}
+.menu-modal .dd-item.danger{color:#ff7b72}
+.muted-prev{font-size:10.5px;color:#6e7681;text-align:center;margin-top:-2px}
+</style>
+</head>
 <body>
 <script>
 (function(){
@@ -220,7 +370,6 @@ A:[
 ]
 };
 const DEFAULT_WARMUP=["5–7 минут кардио (дорожка или велотренажёр) — до лёгкого тепла и учащённого пульса","Круги плечами вперёд и назад — по 10 раз","Вращения локтями и кистями — по 10 раз","Наклоны корпуса в стороны — 8–10 раз","Вращения тазом — по 10 раз в каждую сторону","Круги коленями — 8–10 раз","Вращения стопами — по 10 раз в каждую сторону","Лёгкий разминочный подход первого упражнения (пустой гриф / минимальный вес) — 1–2 подхода по 10–12 повторений"];
-const EXERCISE_DICT={"жим лёжа":"barbell bench press","жим лежа":"barbell bench press","приседания":"barbell squat","присед":"barbell squat","становая":"barbell deadlift","румынская тяга":"romanian deadlift","жим ногами":"leg press","тяга верхнего блока":"lat pulldown","тяга блока":"lat pulldown","жим гантелей":"dumbbell bench press","разведение гантелей":"dumbbell fly","сгибание рук":"barbell curl","разгибание рук":"triceps pushdown","подъём на носки":"calf raise","скручивания":"crunch","планка":"plank"};
 const TECH_TEXTS={
 a1:`<h4>Подготовка и настройка</h4><ul><li>Ляг на скамью так, чтобы глаза были под грифом.</li><li>Стопы широко упри в пол — опора.</li><li>Сведи и опусти лопатки. Грудь раскрыта, поясница с небольшим естественным прогибом.</li><li>Хват чуть шире плеч (примерно в 1,5 раза). Гриф на основании ладони, большой палец обхватывает, кисти не заваливай назад.</li></ul><h4>Пошаговое выполнение</h4><ol><li><span class="tech-step">Сними штангу со стоек</span>, выведи над грудью.</li><li><span class="tech-step">Вдох.</span> Опускай штангу 2–3 секунды к низу груди. Локти — в комфортном угле, предплечья примерно вертикальны в нижней точке.</li><li>Опускай гриф до контролируемой, безболезненной глубины; не отбивай.</li><li><span class="tech-step">Выдох.</span> Выжимай вверх по лёгкой дуге. Вверху руки почти прямые, без жёсткого замка.</li></ol><h4 class="tech-warn">Частые ошибки</h4><ul><li>Не фиксируй локти строго под одним углом; избегай положения, вызывающего боль.</li><li>Отрыв таза, сильный прогиб мостом.</li><li>Отбив штанги от груди.</li><li>Кисти завалены назад.</li></ul><div class="tech-muscle"><b>Целевые мышцы:</b> грудь, передние дельты, трицепс.</div><div class="tech-note"><b>Темп:</b> вниз 2–3 сек, вверх 1–2 сек. <b>Отдых:</b> 90–120 сек. <b>Новичку:</b> первые разы — только с лёгким весом, лучше в Смите или со страховкой.</div>`,
 a2:`<h4>Подготовка и настройка</h4><ul><li>Сядь в тренажёр; спина и таз опираются на спинку, стопы устойчивы.</li><li>Стопы на платформе на ширине плеч или чуть шире, носки наружу на 15–30°.</li><li>Пятки прижаты, вес на всю стопу.</li><li>Колени направлены по линии носков.</li></ul><h4>Пошаговое выполнение</h4><ol><li>Сними платформу с фиксаторов, ноги почти прямые (не в замок).</li><li><span class="tech-step">Вдох.</span> Опускай платформу настолько глубоко, насколько сохраняются устойчивое положение стоп и контакт таза и спины со спинкой. Угол 90° не обязателен.</li><li>Пауза 0,5 сек внизу.</li><li><span class="tech-step">Выдох.</span> Равномерно дави всей стопой, не отрывая пятки.</li><li>Вверху колени чуть согнуты.</li></ol><h4 class="tech-warn">Частые ошибки</h4><ul><li>Колени внутрь.</li><li>Отрыв пяток.</li><li>Отрыв таза от спинки внизу — опасно.</li><li>Резкое распрямление коленей.</li></ul><div class="tech-muscle"><b>Целевые мышцы:</b> квадрицепс, ягодицы.</div><div class="tech-note"><b>Отдых:</b> 90–120 сек. <b>Контроль:</b> болят только колени — уменьши глубину или проверь постановку стоп.</div>`,
@@ -325,6 +474,13 @@ function saveStateDebounced(){
 }
 function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function normRu(s){return String(s||"").toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim()}
+function cleanExName(name){
+  return String(name||"").replace(/^\s*\d+\.\s*/,"").replace(/\s*\(копия\)\s*$/i,"").trim();
+}
+function numberedName(ex,idx){
+  const raw=String(ex.name||"").replace(/^\s*\d+\.\s*/,"");
+  return (idx+1)+". "+raw;
+}
 function getExState(sessionId,exId,defaultSets){
   const s=getSessionById(sessionId);if(!s)return null;
   if(!s.data[exId]){const sets=[];for(let i=0;i<defaultSets;i++)sets.push({w:"",r:""});s.data[exId]={wW:"",wR:"",sets,feel:"Нормально",pain:"Нет",painNote:""}}
@@ -541,7 +697,6 @@ function stopRestTimersForSession(sessionId){
   }
   saveRestState();
 }
-/* Таймер тренировки */
 function tapSessionTimer(){
   const s=getActiveSession();if(!s||s.finished)return;
   if(s.timerStatus==="idle"){
@@ -584,7 +739,6 @@ function startTimerLoop(){
   updateTimerDisplay();
   timerInterval=setInterval(updateTimerDisplay,1000);
 }
-/* Автоподстановка прошлого веса по похожему названию */
 function findLastExerciseData(session,exName){
   const target=normRu(cleanExName(exName));
   let best=null;
@@ -612,7 +766,6 @@ function renderPrevHintHTML(prev){
   if(!parts.length)return"";
   return `<div class="muted-prev">${esc(parts.join(" · "))}</div>`;
 }
-/* Долгое нажатие для перетаскивания */
 function initLongPressDrag(){
   const container=document.getElementById("exercisesContainer");if(!container)return;
   let pressTimer=null,startY=0,activeEl=null,dragging=false;
@@ -677,13 +830,6 @@ function reorderExercises(newOrder){
   Object.keys(map).forEach(id=>next.push(map[id]));
   s.exercises=next;
   saveState(false);
-        }
-  function numberedName(ex,idx){
-  const raw=String(ex.name||"").replace(/^\s*\d+\.\s*/,"");
-  return (idx+1)+". "+raw;
-}
-function cleanExName(name){
-  return String(name||"").replace(/^\s*\d+\.\s*/,"").replace(/\s*\(копия\)\s*$/i,"").trim();
 }
 function focusField(id,selectAll){
   setTimeout(()=>{try{const el=document.getElementById(id);if(!el)return;el.focus();if(selectAll&&el.select)el.select();}catch(e){}},90);
@@ -862,6 +1008,8 @@ function isExerciseFilled(exState,ex){
   const hasFeel=!!exState.feel;
   return !!(hasWarm&&hasSets&&hasFeel);
 }
+function applyPrevField(exId,field,val){if(val!==""){const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st)return;st[field]=val;saveState(false);renderExercises();}}
+function applyPrevSet(exId,idx,field,val){if(val!==""){const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st||!st.sets[idx])return;st.sets[idx][field]=val;saveState(false);renderExercises();}}
 function renderExercises(){
   const s=getActiveSession();
   const container=document.getElementById("exercisesContainer");container.innerHTML="";
@@ -920,8 +1068,6 @@ function renderExercises(){
   container.insertAdjacentHTML("beforeend",`<div class="add-ex-row"><button class="add-ex-btn" onclick="openAddExModal()">+ Добавить упражнение</button><button class="add-list-btn" onclick="openAddListModal()">+ Добавить список</button></div>`);
   initLongPressDrag();
 }
-function applyPrevField(exId,field,val){if(val!==""){const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st)return;st[field]=val;saveState(false);renderExercises();}}
-function applyPrevSet(exId,idx,field,val){if(val!==""){const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st||!st.sets[idx])return;st.sets[idx][field]=val;saveState(false);renderExercises();}}
 function validNumericInput(field,val){
   if(val==="")return true;
   const n=Number(val);
