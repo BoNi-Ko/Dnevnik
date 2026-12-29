@@ -140,11 +140,6 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .set-block .row{margin-bottom:6px}
 .set-block .rest-widget{margin-top:3px}
 .archive-row{background:#0b0f14;border:1px solid #1f2937;border-radius:11px;padding:9px 11px;cursor:pointer;user-select:none;font-size:13.5px}
-.menu-modal .modal-box{background:#000;border:1px solid #2e2e2e;border-radius:14px;padding:13px;max-width:340px;width:100%}
-.menu-modal .dd-title{color:#8b949e;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding:0 2px 6px}
-.menu-modal .dd-item{background:transparent;color:#fff;border:none;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:600;text-align:left;cursor:pointer;width:100%}
-.menu-modal .dd-item:active{background:#1a1a1a}
-.menu-modal .dd-item.danger{color:#ff7b72}
 .muted-prev{font-size:10.5px;color:#6e7681;text-align:center;margin-top:-2px}
 </style>
 </head>
@@ -230,130 +225,21 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     <div class="saved-hint" id="savedHint">Сохранено ✓</div>
   </div>
 </div>
-<div class="modal" id="reportModal">
-  <div class="modal-box">
-    <div class="modal-title">Твой отчёт — отправь в чат</div>
-    <textarea class="report-text" id="reportText" readonly></textarea>
-    <div class="modal-actions">
-      <button class="btn-share" onclick="shareReport()">Поделиться / Отправить</button>
-      <button class="btn-sec" onclick="closeModal('reportModal')">Закрыть</button>
-      <button class="btn-primary" onclick="copyReport()">Скопировать</button>
-    </div>
-  </div>
-</div>
-<div class="modal" id="techModal">
-  <div class="modal-box">
-    <div class="modal-title" id="techTitle">Как делать</div>
-    <div class="tech-scroll" id="techBody"></div>
-    <div class="modal-actions" style="grid-template-columns:1fr">
-      <button class="btn-primary" onclick="closeModal('techModal')">Понятно, закрыть</button>
-    </div>
-  </div>
-</div>
-<div class="modal" id="historyModal">
-  <div class="modal-box scrollable">
-    <div class="modal-title" id="historyTitle">История</div>
-    <div class="tech-scroll" id="historyBody" style="max-height:60vh"></div>
-    <div class="modal-actions" style="grid-template-columns:1fr">
-      <button class="btn-primary" onclick="closeModal('historyModal')">Закрыть</button>
-    </div>
-  </div>
-</div>
-<div class="modal" id="addExModal">
-  <div class="modal-box scrollable">
-    <div class="modal-title">Добавить упражнение</div>
-    <div class="form-group"><label>Название упражнения *</label><input class="input" id="newExName" type="text" placeholder="напр. Пуловер с гантелью"></div>
-    <div class="form-group"><label>Группа мышц · повторения</label><input class="input" id="newExSub" type="text" placeholder="напр. Грудь · 10–12 повторений"></div>
-    <div class="meta-row" style="margin-bottom:10px;grid-template-columns:1fr 1fr">
-      <div><label class="field-label">Разминочный подход</label><select class="input" id="newExWarmup"><option value="1">Да</option><option value="0">Нет</option></select></div>
-      <div><label class="field-label">Рабочих подходов</label><input class="input" id="newExSets" type="number" inputmode="numeric" value="2" min="1" max="8"></div>
-    </div>
-    <div class="form-group"><label>Отдых между подходами, сек</label><input class="input" id="newExRest" type="number" inputmode="numeric" value="90" min="15" max="600"></div>
-    <div class="form-group"><label>Подсказка по технике (необязательно)</label><textarea class="textarea" id="newExTech" placeholder="Коротко: как делать и на что смотреть..."></textarea></div>
-    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('addExModal')">Отмена</button><button class="btn-primary" onclick="confirmAddExercise()">Добавить</button></div>
-  </div>
-</div>
-<div class="modal" id="editWarmupModal">
-  <div class="modal-box scrollable">
-    <div class="modal-title">Редактировать разминку</div>
-    <div class="form-group"><label>Список пунктов (каждый с новой строки)</label><textarea class="textarea" id="warmupTextarea" style="min-height:190px"></textarea></div>
-    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('editWarmupModal')">Отмена</button><button class="btn-primary" onclick="saveWarmupEdit()">Сохранить</button></div>
-  </div>
-</div>
-<div class="modal" id="addListModal">
-  <div class="modal-box scrollable">
-    <div class="modal-title">Добавить список упражнений</div>
-    <div class="form-group"><label>Внеси список, каждое упражнение с новой строки</label><textarea class="textarea" id="exListTextarea" style="min-height:200px" placeholder="Жим лёжа&#10;Жим ногами&#10;Тяга блока"></textarea></div>
-    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('addListModal')">Отмена</button><button class="btn-primary" onclick="saveExercisesList()">Добавить</button></div>
-  </div>
-</div>
-<div class="modal" id="renameSessionModal">
-  <div class="modal-box">
-    <div class="modal-title">Изменить название тренировки</div>
-    <div class="form-group"><label>Название</label><input class="input" id="renameSessionInput" type="text" placeholder="Тренировка"></div>
-    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('renameSessionModal')">Отмена</button><button class="btn-primary" onclick="saveRenameSession()">Сохранить</button></div>
-  </div>
-</div>
-<div class="modal" id="renameExModal">
-  <div class="modal-box">
-    <div class="modal-title">Изменить название упражнения</div>
-    <div class="form-group"><label>Название</label><input class="input" id="renameExInput" type="text" placeholder="Новое название"></div>
-    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('renameExModal')">Отмена</button><button class="btn-primary" onclick="saveRenameEx()">Сохранить</button></div>
-  </div>
-</div>
-<div class="modal" id="newSessionModal">
-  <div class="modal-box">
-    <div class="modal-title">Новая тренировка</div>
-    <div class="form-group"><label>Название</label><input class="input" id="newSessionInput" type="text" placeholder="Тренировка 1"></div>
-    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('newSessionModal')">Отмена</button><button class="btn-primary" onclick="saveNewSession()">Создать</button></div>
-  </div>
-</div>
-<div class="modal" id="deleteSessionModal">
-  <div class="modal-box">
-    <div class="modal-title">Удалить тренировку?</div>
-    <div style="color:#b6c2cf;font-size:13px;margin-bottom:10px" id="deleteSessionText">Данные будут потеряны.</div>
-    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('deleteSessionModal')">Отмена</button><button class="btn-primary" style="background:#c93c37" onclick="confirmDeleteSession()">Удалить</button></div>
-  </div>
-</div>
-<div class="modal" id="finishSessionModal">
-  <div class="modal-box">
-    <div class="modal-title">Завершить тренировку?</div>
-    <div style="color:#b6c2cf;font-size:13px;margin-bottom:10px">Она уйдёт в прошедшие.</div>
-    <div class="modal-actions"><button class="btn-sec" onclick="closeModal('finishSessionModal')">Отмена</button><button class="btn-primary" onclick="confirmFinishSession()">Завершить</button></div>
-  </div>
-</div>
-<div class="modal menu-modal" id="archiveModal">
-  <div class="modal-box">
-    <div class="dd-title">Прошедшие тренировки</div>
-    <div id="archiveList" style="display:flex;flex-direction:column;gap:3px;max-height:60vh;overflow-y:auto"></div>
-    <button class="dd-item" onclick="closeModal('archiveModal')">Закрыть</button>
-  </div>
-</div>
-<div class="modal menu-modal" id="archiveActionModal">
-  <div class="modal-box">
-    <div class="dd-title" id="archiveActionTitle">Тренировка</div>
-    <button class="dd-item" onclick="archiveAction('view')">Посмотреть</button>
-    <button class="dd-item" onclick="archiveAction('resume')">Возобновить</button>
-    <button class="dd-item" onclick="archiveAction('copy')">Копировать</button>
-    <button class="dd-item" onclick="closeModal('archiveActionModal')">Отмена</button>
-  </div>
-</div>
-<div class="modal menu-modal" id="copyExModal">
-  <div class="modal-box">
-    <div class="dd-title" id="copyExText">Копировать упражнение</div>
-    <button class="dd-item" id="copyExToExistingBtn" onclick="copyExToExisting()">В существующую тренировку</button>
-    <button class="dd-item" onclick="copyExToNew()">Создать новую тренировку</button>
-    <button class="dd-item" onclick="closeModal('copyExModal')">Отмена</button>
-  </div>
-</div>
-<div class="modal menu-modal" id="copyWarmupModal">
-  <div class="modal-box">
-    <div class="dd-title" id="copyWarmupText">Копировать разминку</div>
-    <button class="dd-item" id="copyWarmupToExistingBtn" onclick="copyWarmupToExisting()">В существующую тренировку</button>
-    <button class="dd-item" onclick="copyWarmupToNew()">Создать новую тренировку</button>
-    <button class="dd-item" onclick="closeModal('copyWarmupModal')">Отмена</button>
-  </div>
-</div>
+<div class="modal" id="reportModal"><div class="modal-box"><div class="modal-title">Твой отчёт — отправь в чат</div><textarea class="report-text" id="reportText" readonly></textarea><div class="modal-actions"><button class="btn-share" onclick="shareReport()">Поделиться / Отправить</button><button class="btn-sec" onclick="closeModal('reportModal')">Закрыть</button><button class="btn-primary" onclick="copyReport()">Скопировать</button></div></div></div>
+<div class="modal" id="techModal"><div class="modal-box"><div class="modal-title" id="techTitle">Как делать</div><div class="tech-scroll" id="techBody"></div><div class="modal-actions" style="grid-template-columns:1fr"><button class="btn-primary" onclick="closeModal('techModal')">Понятно, закрыть</button></div></div></div>
+<div class="modal" id="historyModal"><div class="modal-box scrollable"><div class="modal-title" id="historyTitle">История</div><div class="tech-scroll" id="historyBody" style="max-height:60vh"></div><div class="modal-actions" style="grid-template-columns:1fr"><button class="btn-primary" onclick="closeModal('historyModal')">Закрыть</button></div></div></div>
+<div class="modal" id="addExModal"><div class="modal-box scrollable"><div class="modal-title">Добавить упражнение</div><div class="form-group"><label>Название упражнения *</label><input class="input" id="newExName" type="text" placeholder="напр. Пуловер с гантелью"></div><div class="form-group"><label>Группа мышц · повторения</label><input class="input" id="newExSub" type="text" placeholder="напр. Грудь · 10–12 повторений"></div><div class="meta-row" style="margin-bottom:10px;grid-template-columns:1fr 1fr"><div><label class="field-label">Разминочный подход</label><select class="input" id="newExWarmup"><option value="1">Да</option><option value="0">Нет</option></select></div><div><label class="field-label">Рабочих подходов</label><input class="input" id="newExSets" type="number" inputmode="numeric" value="2" min="1" max="8"></div></div><div class="form-group"><label>Отдых между подходами, сек</label><input class="input" id="newExRest" type="number" inputmode="numeric" value="90" min="15" max="600"></div><div class="form-group"><label>Подсказка по технике (необязательно)</label><textarea class="textarea" id="newExTech" placeholder="Коротко: как делать и на что смотреть..."></textarea></div><div class="modal-actions"><button class="btn-sec" onclick="closeModal('addExModal')">Отмена</button><button class="btn-primary" onclick="confirmAddExercise()">Добавить</button></div></div></div>
+<div class="modal" id="editWarmupModal"><div class="modal-box scrollable"><div class="modal-title">Редактировать разминку</div><div class="form-group"><label>Список пунктов (каждый с новой строки)</label><textarea class="textarea" id="warmupTextarea" style="min-height:190px"></textarea></div><div class="modal-actions"><button class="btn-sec" onclick="closeModal('editWarmupModal')">Отмена</button><button class="btn-primary" onclick="saveWarmupEdit()">Сохранить</button></div></div></div>
+<div class="modal" id="addListModal"><div class="modal-box scrollable"><div class="modal-title">Добавить список упражнений</div><div class="form-group"><label>Внеси список, каждое упражнение с новой строки</label><textarea class="textarea" id="exListTextarea" style="min-height:200px" placeholder="Жим лёжа&#10;Жим ногами&#10;Тяга блока"></textarea></div><div class="modal-actions"><button class="btn-sec" onclick="closeModal('addListModal')">Отмена</button><button class="btn-primary" onclick="saveExercisesList()">Добавить</button></div></div></div>
+<div class="modal" id="renameSessionModal"><div class="modal-box"><div class="modal-title">Изменить название тренировки</div><div class="form-group"><label>Название</label><input class="input" id="renameSessionInput" type="text" placeholder="Тренировка"></div><div class="modal-actions"><button class="btn-sec" onclick="closeModal('renameSessionModal')">Отмена</button><button class="btn-primary" onclick="saveRenameSession()">Сохранить</button></div></div></div>
+<div class="modal" id="renameExModal"><div class="modal-box"><div class="modal-title">Изменить название упражнения</div><div class="form-group"><label>Название</label><input class="input" id="renameExInput" type="text" placeholder="Новое название"></div><div class="modal-actions"><button class="btn-sec" onclick="closeModal('renameExModal')">Отмена</button><button class="btn-primary" onclick="saveRenameEx()">Сохранить</button></div></div></div>
+<div class="modal" id="newSessionModal"><div class="modal-box"><div class="modal-title">Новая тренировка</div><div class="form-group"><label>Название</label><input class="input" id="newSessionInput" type="text" placeholder="Тренировка 1"></div><div class="modal-actions"><button class="btn-sec" onclick="closeModal('newSessionModal')">Отмена</button><button class="btn-primary" onclick="saveNewSession()">Создать</button></div></div></div>
+<div class="modal" id="deleteSessionModal"><div class="modal-box"><div class="modal-title">Удалить тренировку?</div><div style="color:#b6c2cf;font-size:13px;margin-bottom:10px" id="deleteSessionText">Данные будут потеряны.</div><div class="modal-actions"><button class="btn-sec" onclick="closeModal('deleteSessionModal')">Отмена</button><button class="btn-primary" style="background:#c93c37" onclick="confirmDeleteSession()">Удалить</button></div></div></div>
+<div class="modal" id="finishSessionModal"><div class="modal-box"><div class="modal-title">Завершить тренировку?</div><div style="color:#b6c2cf;font-size:13px;margin-bottom:10px">Она уйдёт в прошедшие.</div><div class="modal-actions"><button class="btn-sec" onclick="closeModal('finishSessionModal')">Отмена</button><button class="btn-primary" onclick="confirmFinishSession()">Завершить</button></div></div></div>
+<div class="modal" id="archiveModal"><div class="modal-box"><div class="modal-title">Прошедшие тренировки</div><div id="archiveList" style="display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow-y:auto"></div><div class="modal-actions" style="grid-template-columns:1fr"><button class="btn-sec" onclick="closeModal('archiveModal')">Закрыть</button></div></div></div>
+<div class="modal" id="archiveActionModal"><div class="modal-box"><div class="modal-title" id="archiveActionTitle">Тренировка</div><div class="modal-actions" style="grid-template-columns:1fr;gap:8px"><button class="btn-primary" onclick="archiveAction('view')">Посмотреть</button><button class="btn-sec" onclick="archiveAction('resume')">Возобновить</button><button class="btn-sec" onclick="archiveAction('copy')">Копировать</button><button class="btn-sec" onclick="closeModal('archiveActionModal')">Отмена</button></div></div></div>
+<div class="modal" id="copyExModal"><div class="modal-box"><div class="modal-title" id="copyExText">Копировать упражнение</div><div class="modal-actions" style="grid-template-columns:1fr;gap:8px"><button class="btn-primary" id="copyExToExistingBtn" onclick="copyExToExisting()">В существующую тренировку</button><button class="btn-sec" onclick="copyExToNew()">Создать новую тренировку</button><button class="btn-sec" onclick="closeModal('copyExModal')">Отмена</button></div></div></div>
+<div class="modal" id="copyWarmupModal"><div class="modal-box"><div class="modal-title" id="copyWarmupText">Копировать разминку</div><div class="modal-actions" style="grid-template-columns:1fr;gap:8px"><button class="btn-primary" id="copyWarmupToExistingBtn" onclick="copyWarmupToExisting()">В существующую тренировку</button><button class="btn-sec" onclick="copyWarmupToNew()">Создать новую тренировку</button><button class="btn-sec" onclick="closeModal('copyWarmupModal')">Отмена</button></div></div></div>
 <script>
 const DEFAULT_WORKOUTS={
 A:[
@@ -394,446 +280,64 @@ let archiveSelectedId=null;
 let pendingDeleteId=null;
 let timerInterval=null;
 let _guideCache=null;
+
 function makeSessionId(){return"s_"+Date.now()+"_"+Math.random().toString(36).slice(2,6)}
-function blankSession(title){
-  return {id:makeSessionId(),title:title||"Тренировка",type:"A",date:"",sleep:"",sleepAfter:"",energyAfter:"",protein:"Да",notes:"",exercises:[],data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false,startedAt:Date.now(),timerStatus:"idle",timerAccumulated:0};
-}
-function ensureSessionShape(s){
-  if(!s||typeof s!=="object")return;
-  if(typeof s.title!=="string"||!s.title)s.title="Тренировка";
-  if(typeof s.type!=="string")s.type="A";
-  if(typeof s.date!=="string")s.date="";
-  if(typeof s.sleep!=="string")s.sleep="";
-  if(typeof s.sleepAfter!=="string")s.sleepAfter="";
-  if(typeof s.energyAfter!=="string")s.energyAfter="";
-  if(typeof s.protein!=="string")s.protein="Да";
-  if(typeof s.notes!=="string")s.notes="";
-  if(!Array.isArray(s.exercises))s.exercises=[];
-  if(!s.data||typeof s.data!=="object")s.data={};
-  if(!s.restLog||typeof s.restLog!=="object")s.restLog={};
-  if(!Array.isArray(s.warmupDone))s.warmupDone=[];
-  if(!Array.isArray(s.warmupItems))s.warmupItems=DEFAULT_WARMUP.slice();
-  if(typeof s.finished!=="boolean")s.finished=false;
-  if(typeof s.startedAt!=="number")s.startedAt=Date.now();
-  if(typeof s.timerAccumulated!=="number")s.timerAccumulated=0;
-  if(typeof s.timerStatus!=="string")s.timerStatus="idle";
-  s.exercises.forEach(e=>{if(e.warmup===undefined)e.warmup=true});
-}
+function blankSession(title){return{id:makeSessionId(),title:title||"Тренировка",type:"A",date:"",sleep:"",sleepAfter:"",energyAfter:"",protein:"Да",notes:"",exercises:[],data:{},restLog:{},warmupDone:[],warmupItems:DEFAULT_WARMUP.slice(),finished:false,startedAt:Date.now(),timerStatus:"idle",timerAccumulated:0}}
+function ensureSessionShape(s){if(!s||typeof s!=="object")return;if(typeof s.title!=="string"||!s.title)s.title="Тренировка";if(typeof s.type!=="string")s.type="A";if(typeof s.date!=="string")s.date="";if(typeof s.sleep!=="string")s.sleep="";if(typeof s.sleepAfter!=="string")s.sleepAfter="";if(typeof s.energyAfter!=="string")s.energyAfter="";if(typeof s.protein!=="string")s.protein="Да";if(typeof s.notes!=="string")s.notes="";if(!Array.isArray(s.exercises))s.exercises=[];if(!s.data||typeof s.data!=="object")s.data={};if(!s.restLog||typeof s.restLog!=="object")s.restLog={};if(!Array.isArray(s.warmupDone))s.warmupDone=[];if(!Array.isArray(s.warmupItems))s.warmupItems=DEFAULT_WARMUP.slice();if(typeof s.finished!=="boolean")s.finished=false;if(typeof s.startedAt!=="number")s.startedAt=Date.now();if(typeof s.timerAccumulated!=="number")s.timerAccumulated=0;if(typeof s.timerStatus!=="string")s.timerStatus="idle";s.exercises.forEach(e=>{if(e.warmup===undefined)e.warmup=true});}
 function getSessionById(id){return state.sessions.find(s=>s.id===id)||null}
 function getActiveSession(){return getSessionById(state.activeSessionId)||state.sessions[0]||null}
-function seedOneSession(){
-  const s1=blankSession("Тренировка");s1.id="s_draft";
-  state.sessions=[s1];state.activeSessionId=s1.id;
-}
-function loadState(){
-  try{
-    const raw=localStorage.getItem(STORAGE_KEY);
-    if(raw){
-      const parsed=JSON.parse(raw);
-      if(parsed&&Array.isArray(parsed.sessions)&&parsed.sessions.length>0){
-        state=parsed;
-        state.sessions.forEach(ensureSessionShape);
-        if(!state.collapsedEx||typeof state.collapsedEx!=="object")state.collapsedEx={};
-        if(!state.activeSessionId||!state.sessions.find(s=>s.id===state.activeSessionId))state.activeSessionId=state.sessions[0].id;
-        return;
-      }
-    }
-  }catch(e){console.error("Ошибка чтения:",e)}
-  state={activeSessionId:null,sessions:[],collapsedEx:{}};
-  seedOneSession();persist();
-}
-function persist(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));return true}
-  catch(e){console.error("Ошибка сохранения:",e);return false}
-}
-function saveStateFieldsOnly(){
-  const s=getActiveSession();if(!s)return;
-  const d=document.getElementById("dateInput");if(d)s.date=d.value||"";
-  const sl=document.getElementById("sleepInput");if(sl)s.sleep=sl.value||"";
-  const sa=document.getElementById("sleepAfterInput");if(sa)s.sleepAfter=sa.value||"";
-  const en=document.getElementById("energyAfter");if(en)s.energyAfter=en.value||"";
-  const pr=document.getElementById("proteinSelect");if(pr)s.protein=pr.value||"Да";
-  const no=document.getElementById("notesInput");if(no)s.notes=no.value||"";
-}
-function showSavedHint(){
-  const h=document.getElementById("savedHint");if(!h)return;
-  h.textContent="Сохранено ✓";h.style.color="#4caf50";h.classList.add("show");
-  clearTimeout(window._hintHideTimer);
-  window._hintHideTimer=setTimeout(()=>h.classList.remove("show"),1200);
-}
+function seedOneSession(){const s1=blankSession("Тренировка");s1.id="s_draft";state.sessions=[s1];state.activeSessionId=s1.id;}
+function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.sessions)&&parsed.sessions.length>0){state=parsed;state.sessions.forEach(ensureSessionShape);if(!state.collapsedEx||typeof state.collapsedEx!=="object")state.collapsedEx={};if(!state.activeSessionId||!state.sessions.find(s=>s.id===state.activeSessionId))state.activeSessionId=state.sessions[0].id;return;}}}catch(e){console.error("Ошибка чтения:",e)}state={activeSessionId:null,sessions:[],collapsedEx:{}};seedOneSession();persist();}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));return true}catch(e){console.error("Ошибка сохранения:",e);return false}}
+function saveStateFieldsOnly(){const s=getActiveSession();if(!s)return;const d=document.getElementById("dateInput");if(d)s.date=d.value||"";const sl=document.getElementById("sleepInput");if(sl)s.sleep=sl.value||"";const sa=document.getElementById("sleepAfterInput");if(sa)s.sleepAfter=sa.value||"";const en=document.getElementById("energyAfter");if(en)s.energyAfter=en.value||"";const pr=document.getElementById("proteinSelect");if(pr)s.protein=pr.value||"Да";const no=document.getElementById("notesInput");if(no)s.notes=no.value||"";}
+function showSavedHint(){const h=document.getElementById("savedHint");if(!h)return;h.textContent="Сохранено ✓";h.style.color="#4caf50";h.classList.add("show");clearTimeout(window._hintHideTimer);window._hintHideTimer=setTimeout(()=>h.classList.remove("show"),1200);}
 let hintTimer=null,persistTimer=null;
-function saveState(showHint=true){
-  saveStateFieldsOnly();
-  const ok=persist();
-  if(ok&&showHint){clearTimeout(hintTimer);hintTimer=setTimeout(showSavedHint,200)}
-}
-function saveStateDebounced(){
-  saveStateFieldsOnly();
-  clearTimeout(persistTimer);
-  persistTimer=setTimeout(()=>{persist();clearTimeout(hintTimer);hintTimer=setTimeout(showSavedHint,250)},300);
-}
+function saveState(showHint=true){saveStateFieldsOnly();const ok=persist();if(ok&&showHint){clearTimeout(hintTimer);hintTimer=setTimeout(showSavedHint,200)}}
+function saveStateDebounced(){saveStateFieldsOnly();clearTimeout(persistTimer);persistTimer=setTimeout(()=>{persist();clearTimeout(hintTimer);hintTimer=setTimeout(showSavedHint,250)},300);}
 function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function normRu(s){return String(s||"").toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim()}
-function cleanExName(name){
-  return String(name||"").replace(/^\s*\d+\.\s*/,"").replace(/\s*\(копия\)\s*$/i,"").trim();
-}
-function numberedName(ex,idx){
-  const raw=String(ex.name||"").replace(/^\s*\d+\.\s*/,"");
-  return (idx+1)+". "+raw;
-}
-function getExState(sessionId,exId,defaultSets){
-  const s=getSessionById(sessionId);if(!s)return null;
-  if(!s.data[exId]){const sets=[];for(let i=0;i<defaultSets;i++)sets.push({w:"",r:""});s.data[exId]={wW:"",wR:"",sets,feel:"Нормально",pain:"Нет",painNote:""}}
-  return s.data[exId];
-}
+function cleanExName(name){return String(name||"").replace(/^\s*\d+\.\s*/,"").replace(/\s*\(копия\)\s*$/i,"").trim();}
+function numberedName(ex,idx){const raw=String(ex.name||"").replace(/^\s*\d+\.\s*/,"");return (idx+1)+". "+raw;}
+function getExState(sessionId,exId,defaultSets){const s=getSessionById(sessionId);if(!s)return null;if(!s.data[exId]){const sets=[];for(let i=0;i<defaultSets;i++)sets.push({w:"",r:""});s.data[exId]={wW:"",wR:"",sets,feel:"Нормально",pain:"Нет",painNote:""}}return s.data[exId];}
 function isExCollapsed(sessionId,exId){return!!(state.collapsedEx&&state.collapsedEx[sessionId+":"+exId])}
-function toggleEx(exId){
-  const s=getActiveSession();if(!s)return;
-  if(!state.collapsedEx)state.collapsedEx={};
-  const key=s.id+":"+exId;
-  if(state.collapsedEx[key])delete state.collapsedEx[key];else state.collapsedEx[key]=true;
-  persist();renderExercises();
-}
-function collapseAllExercises(){
-  const s=getActiveSession();if(!s||s.exercises.length===0)return;
-  if(!state.collapsedEx)state.collapsedEx={};
-  const exIds=s.exercises.map(e=>e.id);
-  const allCollapsed=exIds.every(id=>state.collapsedEx[s.id+":"+id]);
-  if(allCollapsed){exIds.forEach(id=>delete state.collapsedEx[s.id+":"+id])}else{exIds.forEach(id=>{state.collapsedEx[s.id+":"+id]=true})}
-  persist();renderExercises();
-}
-function toggleWarmupCollapse(){
-  if(!state.collapsedEx)state.collapsedEx={};
-  if(state.collapsedEx["warmup"])delete state.collapsedEx["warmup"];
-  else state.collapsedEx["warmup"]=true;
-  persist();renderWarmupBlock(getActiveSession());
-}
-function renderWarmupBlock(session){
-  const container=document.getElementById("warmupBlock");if(!container)return;
-  if(!session){container.innerHTML="";return}
-  if(!Array.isArray(session.warmupDone))session.warmupDone=[];
-  if(!Array.isArray(session.warmupItems))session.warmupItems=DEFAULT_WARMUP.slice();
-  const items=session.warmupItems;
-  const doneCount=items.filter((_,i)=>session.warmupDone[i]).length;
-  const allDone=items.length>0&&doneCount===items.length;
-  const collapsed=!!(state.collapsedEx&&state.collapsedEx["warmup"]);
-  let html=`<div class="ex warmup-block${collapsed?" collapsed":""}">`;
-  html+=`<div class="ex-head">`;
-  html+=`<div class="ex-head-main" onclick="toggleWarmupCollapse()"><div class="ex-title">Разминка перед тренировкой</div></div>`;
-  html+=`<div class="ex-head-right">`;
-  if(allDone)html+=`<span class="ex-done-mark">✓</span>`;
-  html+=`<button class="ex-mini-btn" onclick="event.stopPropagation(); openWarmupEdit()">✎</button>`;
-  html+=`<button class="ex-mini-btn" onclick="event.stopPropagation(); copyWarmup()">❐</button>`;
-  html+=`</div>`;
-  html+=`</div>`;
-  if(!collapsed){
-    items.forEach((text,idx)=>{
-      const done=!!session.warmupDone[idx];
-      html+=`<div class="warmup-item${done?" done":""}" onclick="toggleWarmupItem(${idx})"><div class="warmup-check"></div><div class="warmup-text">${esc(text)}</div></div>`;
-    });
-  }
-  html+=`</div>`;
-  container.innerHTML=html;
-}
-function toggleWarmupItem(idx){
-  const s=getActiveSession();if(!s)return;
-  if(!Array.isArray(s.warmupDone))s.warmupDone=[];
-  s.warmupDone[idx]=!s.warmupDone[idx];
-  saveState(false);renderWarmupBlock(s);
-}
-function openWarmupEdit(){
-  const s=getActiveSession();if(!s)return;
-  if(!Array.isArray(s.warmupItems))s.warmupItems=DEFAULT_WARMUP.slice();
-  document.getElementById("warmupTextarea").value=s.warmupItems.join("\n");
-  document.getElementById("editWarmupModal").classList.add("open");
-  focusField("warmupTextarea",false);
-}
-function saveWarmupEdit(){
-  const s=getActiveSession();if(!s)return;
-  const raw=document.getElementById("warmupTextarea").value;
-  const arr=raw.split("\n").map(x=>x.trim()).filter(x=>x.length>0);
-  if(arr.length===0){alert("Список пустой — оставь хотя бы один пункт.");return}
-  s.warmupItems=arr;
-  s.warmupDone=s.warmupDone.slice(0,arr.length);
-  saveState(false);closeModal("editWarmupModal");renderWarmupBlock(s);
-}
-function copyWarmup(){
-  pendingCopyWarmup=true;
-  const s=getActiveSession();if(!s)return;
-  const target=findTargetSessionForCopy();
-  const textEl=document.getElementById("copyWarmupText");
-  const btn=document.getElementById("copyWarmupToExistingBtn");
-  if(target){
-    if(textEl)textEl.textContent="Копировать разминку в «"+target.title+"» или создать новую?";
-    if(btn){btn.style.display="block";btn.textContent="В «"+target.title+"»";}
-  }else{
-    if(textEl)textEl.textContent="Другой активной тренировки нет. Создать новую?";
-    if(btn){btn.style.display="none";}
-  }
-  document.getElementById("copyWarmupModal").classList.add("open");
-}
-function copyWarmupToExisting(){
-  const s=getActiveSession();if(!s||!pendingCopyWarmup)return;
-  const target=findTargetSessionForCopy();
-  if(!target){copyWarmupToNew();return;}
-  target.warmupItems=s.warmupItems.slice();
-  target.warmupDone=[];
-  pendingCopyWarmup=false;
-  saveState(false);closeModal("copyWarmupModal");renderAll();
-}
-function copyWarmupToNew(){
-  const s=getActiveSession();if(!s||!pendingCopyWarmup)return;
-  const newS=blankSession("Тренировка "+(state.sessions.filter(x=>!x.finished).length+1));
-  newS.warmupItems=s.warmupItems.slice();
-  state.sessions.push(newS);state.activeSessionId=newS.id;
-  pendingCopyWarmup=false;
-  saveState(false);closeModal("copyWarmupModal");renderAll();
-}
+function toggleEx(exId){const s=getActiveSession();if(!s)return;if(!state.collapsedEx)state.collapsedEx={};const key=s.id+":"+exId;if(state.collapsedEx[key])delete state.collapsedEx[key];else state.collapsedEx[key]=true;persist();renderExercises();}
+function collapseAllExercises(){const s=getActiveSession();if(!s||s.exercises.length===0)return;if(!state.collapsedEx)state.collapsedEx={};const exIds=s.exercises.map(e=>e.id);const allCollapsed=exIds.every(id=>state.collapsedEx[s.id+":"+id]);if(allCollapsed){exIds.forEach(id=>delete state.collapsedEx[s.id+":"+id])}else{exIds.forEach(id=>{state.collapsedEx[s.id+":"+id]=true})}persist();renderExercises();}
+function toggleWarmupCollapse(){if(!state.collapsedEx)state.collapsedEx={};if(state.collapsedEx["warmup"])delete state.collapsedEx["warmup"];else state.collapsedEx["warmup"]=true;persist();renderWarmupBlock(getActiveSession());}
+function renderWarmupBlock(session){const container=document.getElementById("warmupBlock");if(!container)return;if(!session){container.innerHTML="";return}if(!Array.isArray(session.warmupDone))session.warmupDone=[];if(!Array.isArray(session.warmupItems))session.warmupItems=DEFAULT_WARMUP.slice();const items=session.warmupItems;const doneCount=items.filter((_,i)=>session.warmupDone[i]).length;const allDone=items.length>0&&doneCount===items.length;const collapsed=!!(state.collapsedEx&&state.collapsedEx["warmup"]);let html=`<div class="ex warmup-block${collapsed?" collapsed":""}">`;html+=`<div class="ex-head">`;html+=`<div class="ex-head-main" onclick="toggleWarmupCollapse()"><div class="ex-title">Разминка перед тренировкой</div></div>`;html+=`<div class="ex-head-right">`;if(allDone)html+=`<span class="ex-done-mark">✓</span>`;html+=`<button class="ex-mini-btn" onclick="event.stopPropagation(); openWarmupEdit()">✎</button>`;html+=`<button class="ex-mini-btn" onclick="event.stopPropagation(); copyWarmup()">❐</button>`;html+=`</div>`;html+=`</div>`;if(!collapsed){items.forEach((text,idx)=>{const done=!!session.warmupDone[idx];html+=`<div class="warmup-item${done?" done":""}" onclick="toggleWarmupItem(${idx})"><div class="warmup-check"></div><div class="warmup-text">${esc(text)}</div></div>`})}html+=`</div>`;container.innerHTML=html;}
+function toggleWarmupItem(idx){const s=getActiveSession();if(!s)return;if(!Array.isArray(s.warmupDone))s.warmupDone=[];s.warmupDone[idx]=!s.warmupDone[idx];saveState(false);renderWarmupBlock(s);}
+function openWarmupEdit(){const s=getActiveSession();if(!s)return;if(!Array.isArray(s.warmupItems))s.warmupItems=DEFAULT_WARMUP.slice();document.getElementById("warmupTextarea").value=s.warmupItems.join("\n");document.getElementById("editWarmupModal").classList.add("open");focusField("warmupTextarea",false);}
+function saveWarmupEdit(){const s=getActiveSession();if(!s)return;const raw=document.getElementById("warmupTextarea").value;const arr=raw.split("\n").map(x=>x.trim()).filter(x=>x.length>0);if(arr.length===0){alert("Список пустой — оставь хотя бы один пункт.");return}s.warmupItems=arr;s.warmupDone=s.warmupDone.slice(0,arr.length);saveState(false);closeModal("editWarmupModal");renderWarmupBlock(s);}
+function copyWarmup(){pendingCopyWarmup=true;const s=getActiveSession();if(!s)return;const target=findTargetSessionForCopy();const textEl=document.getElementById("copyWarmupText");const btn=document.getElementById("copyWarmupToExistingBtn");if(target){if(textEl)textEl.textContent="Копировать разминку в «"+target.title+"» или создать новую?";if(btn){btn.style.display="block";btn.textContent="В «"+target.title+"»";}}else{if(textEl)textEl.textContent="Другой активной тренировки нет. Создать новую?";if(btn){btn.style.display="none";}}document.getElementById("copyWarmupModal").classList.add("open");}
+function copyWarmupToExisting(){const s=getActiveSession();if(!s||!pendingCopyWarmup)return;const target=findTargetSessionForCopy();if(!target){copyWarmupToNew();return;}target.warmupItems=s.warmupItems.slice();target.warmupDone=[];pendingCopyWarmup=false;saveState(false);closeModal("copyWarmupModal");renderAll();}
+function copyWarmupToNew(){const s=getActiveSession();if(!s||!pendingCopyWarmup)return;const newS=blankSession("Тренировка "+(state.sessions.filter(x=>!x.finished).length+1));newS.warmupItems=s.warmupItems.slice();state.sessions.push(newS);state.activeSessionId=newS.id;pendingCopyWarmup=false;saveState(false);closeModal("copyWarmupModal");renderAll();}
 function restKey(sessionId,exId,target){return sessionId+":"+exId+":"+(target||"x")}
 function safeIdPart(v){return String(v||"").replace(/[^a-zA-Z0-9_]/g,"_")}
 function fmtSec(sec){sec=Math.max(0,Math.floor(sec));const m=Math.floor(sec/60);const s=sec%60;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
-function fmtHM(ms){const total=Math.max(0,Math.floor(ms/1000));const h=Math.floor(total/3600);const m=Math.floor((total%3600)/60);return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")}
+function fmtHMS(ms){const total=Math.max(0,Math.floor(ms/1000));const h=Math.floor(total/3600);const m=Math.floor((total%3600)/60);const s=total%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
 function getRestSecFor(ex){if(ex&&ex.restSec)return ex.restSec;if(ex&&REST_BY_ID[ex.id])return REST_BY_ID[ex.id];return 90}
 const REST_STATE_KEY="fitness_diary_rest_state_v2";
-function saveRestState(){
-  const obj={};
-  for(const key of Object.keys(restTimers)){
-    const r=restTimers[key];
-    obj[key]={sessionId:r.sessionId,exId:r.exId,target:r.target,status:r.status,startTs:r.startTs,accumulated:r.accumulated,overtimeAlerted:r.overtimeAlerted};
-  }
-  try{localStorage.setItem(REST_STATE_KEY,JSON.stringify(obj))}catch(e){}
-}
-function loadRestState(){
-  try{
-    const raw=localStorage.getItem(REST_STATE_KEY);
-    if(!raw)return;
-    const obj=JSON.parse(raw);
-    for(const key of Object.keys(obj)){
-      const r=obj[key];
-      if(!r||!r.sessionId||!r.exId)continue;
-      const s=getSessionById(r.sessionId);if(!s)continue;
-      const ex=s.exercises.find(e=>e.id===r.exId);if(!ex)continue;
-      const st={sessionId:r.sessionId,exId:r.exId,target:r.target||"x",status:r.status||"running",startTs:r.startTs||Date.now(),accumulated:r.accumulated||0,overtimeAlerted:!!r.overtimeAlerted,intervalId:null};
-      if(st.status==="running")st.intervalId=setInterval(()=>tickRest(key),250);
-      restTimers[key]=st;
-    }
-  }catch(e){}
-}
+function saveRestState(){const obj={};for(const key of Object.keys(restTimers)){const r=restTimers[key];obj[key]={sessionId:r.sessionId,exId:r.exId,target:r.target,status:r.status,startTs:r.startTs,accumulated:r.accumulated,overtimeAlerted:r.overtimeAlerted};}try{localStorage.setItem(REST_STATE_KEY,JSON.stringify(obj))}catch(e){}}
+function loadRestState(){try{const raw=localStorage.getItem(REST_STATE_KEY);if(!raw)return;const obj=JSON.parse(raw);for(const key of Object.keys(obj)){const r=obj[key];if(!r||!r.sessionId||!r.exId)continue;const s=getSessionById(r.sessionId);if(!s)continue;const ex=s.exercises.find(e=>e.id===r.exId);if(!ex)continue;const st={sessionId:r.sessionId,exId:r.exId,target:r.target||"x",status:r.status||"running",startTs:r.startTs||Date.now(),accumulated:r.accumulated||0,overtimeAlerted:!!r.overtimeAlerted,intervalId:null};if(st.status==="running")st.intervalId=setInterval(()=>tickRest(key),250);restTimers[key]=st;}}catch(e){}}
 function getRestElapsedByKey(key){const r=restTimers[key];if(!r)return 0;if(r.status==="running")return r.accumulated+(Date.now()-r.startTs)/1000;return r.accumulated}
-function startNewRest(sessionId,exId,target){
-  const key=restKey(sessionId,exId,target);
-  if(restTimers[key]&&restTimers[key].intervalId)clearInterval(restTimers[key].intervalId);
-  restTimers[key]={sessionId,exId,target,status:"running",startTs:Date.now(),accumulated:0,overtimeAlerted:false,intervalId:setInterval(()=>tickRest(key),250)};
-  saveRestState();updateRestWidget(sessionId,exId,target);
-}
-function pauseRest(sessionId,exId,target){
-  const key=restKey(sessionId,exId,target);const r=restTimers[key];
-  if(!r||r.status!=="running")return;
-  r.accumulated+=(Date.now()-r.startTs)/1000;r.startTs=null;r.status="paused";
-  if(r.intervalId){clearInterval(r.intervalId);r.intervalId=null}
-  saveRestState();updateRestWidget(sessionId,exId,target);
-}
-function resumeRest(sessionId,exId,target){
-  const key=restKey(sessionId,exId,target);const r=restTimers[key];
-  if(!r||r.status!=="paused")return;
-  r.startTs=Date.now();r.status="running";r.intervalId=setInterval(()=>tickRest(key),250);
-  saveRestState();updateRestWidget(sessionId,exId,target);
-}
-function resetRest(sessionId,exId,target){
-  const key=restKey(sessionId,exId,target);const r=restTimers[key];
-  if(r){
-    const elapsed=getRestElapsedByKey(key);
-    if(elapsed>=3){
-      const s=getSessionById(sessionId);const ex=s&&s.exercises.find(e=>e.id===exId);
-      const limit=ex?getRestSecFor(ex):90;
-      if(s){if(!s.restLog[exId])s.restLog[exId]=[];s.restLog[exId].push({target,elapsed,limit});saveState(false)}
-    }
-    if(r.intervalId)clearInterval(r.intervalId);
-  }
-  delete restTimers[key];saveRestState();updateRestWidget(sessionId,exId,target);
-}
-function handleRestTap(exId,target){
-  const sessionId=state.activeSessionId;if(!sessionId)return;
-  const key=restKey(sessionId,exId,target);const r=restTimers[key];
-  if(!r)startNewRest(sessionId,exId,target);
-  else if(r.status==="running")pauseRest(sessionId,exId,target);
-  else if(r.status==="paused")resumeRest(sessionId,exId,target);
-}
-function tickRest(key){
-  const r=restTimers[key];if(!r||r.status!=="running")return;
-  const{sessionId,exId,target}=r;
-  const s=getSessionById(sessionId);if(!s){clearInterval(r.intervalId);delete restTimers[key];saveRestState();return}
-  const ex=s.exercises.find(e=>e.id===exId);if(!ex){clearInterval(r.intervalId);delete restTimers[key];saveRestState();return}
-  const limit=getRestSecFor(ex);const elapsed=getRestElapsedByKey(key);
-  if(elapsed>=limit&&!r.overtimeAlerted){r.overtimeAlerted=true;if(navigator.vibrate){try{navigator.vibrate([200,100,200])}catch(e){}}}
-  if(sessionId===state.activeSessionId)updateRestWidget(sessionId,exId,target);
-}
-function restWidgetState(sessionId,ex,exId,target){
-  const limit=getRestSecFor(ex);const key=restKey(sessionId,exId,target);const r=restTimers[key];
-  if(!r)return{cls:"rest-widget idle",text:`⏱ Отдых ${limit} с`};
-  const elapsed=getRestElapsedByKey(key);const over=elapsed>limit;const isPaused=r.status==="paused";
-  const cls="rest-widget "+(over?"over":"ok")+" "+(isPaused?"paused":"running");
-  const elapsedStr=fmtSec(elapsed);const limitStr=fmtSec(limit);const overStr=over?` (+${Math.round(elapsed-limit)}с)`:"";
-  let text;
-  if(isPaused)text=(over?"Передержал: ":"Пауза: ")+`${elapsedStr} / ${limitStr}${overStr}`;
-  else text=(over?"Передержал: ":"Отдых: ")+`${elapsedStr} / ${limitStr}${overStr}`;
-  return{cls,text};
-}
-function updateRestWidget(sessionId,exId,target){
-  if(sessionId!==state.activeSessionId)return;
-  const safeEx=safeIdPart(exId);const safeT=safeIdPart(target);
-  const w=document.getElementById(`restW_${safeEx}_${safeT}`);
-  const tEl=document.getElementById(`restT_${safeEx}_${safeT}`);
-  if(!w||!tEl)return;
-  const s=getSessionById(sessionId);if(!s)return;
-  const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;
-  const st=restWidgetState(sessionId,ex,exId,target);
-  w.className=st.cls;tEl.textContent=st.text;
-}
-function stopRestTimersForSession(sessionId){
-  const prefix=sessionId+":";
-  for(const key of Object.keys(restTimers)){
-    if(key.startsWith(prefix)){if(restTimers[key].intervalId)clearInterval(restTimers[key].intervalId);delete restTimers[key]}
-  }
-  saveRestState();
-}
-function tapSessionTimer(){
-  const s=getActiveSession();if(!s||s.finished)return;
-  if(s.timerStatus==="idle"){
-    s.timerStatus="running";s.startedAt=Date.now();
-    saveState(false);updateTimerDisplay();
-  } else if(s.timerStatus==="running"){
-    s.timerAccumulated += (Date.now()-s.startedAt)/1000;
-    s.timerStatus="paused";
-    saveState(false);updateTimerDisplay();
-  } else if(s.timerStatus==="paused"){
-    s.startedAt=Date.now();s.timerStatus="running";
-    saveState(false);updateTimerDisplay();
-  }
-}
-function resetSessionTimer(){
-  const s=getActiveSession();if(!s)return;
-  s.timerStatus="idle";s.timerAccumulated=0;s.startedAt=Date.now();
-  saveState(false);updateTimerDisplay();
-}
-function getTimerSeconds(s){
-  if(!s)return 0;
-  if(s.timerStatus==="running")return (s.timerAccumulated||0)+(Date.now()-s.startedAt)/1000;
-  return s.timerAccumulated||0;
-}
-function updateTimerDisplay(){
-  const wrap=document.getElementById("timerWrap");
-  const el=document.getElementById("sessionTimer");
-  if(!wrap||!el)return;
-  const s=getActiveSession();
-  if(!s||s.finished){wrap.style.display="none";return}
-  wrap.style.display="flex";
-  wrap.classList.remove("running","paused");
-  if(s.timerStatus==="running")wrap.classList.add("running");
-  else if(s.timerStatus==="paused")wrap.classList.add("paused");
-  const sec=getTimerSeconds(s);
-  el.textContent=fmtHM(sec*1000);
-}
-function startTimerLoop(){
-  if(timerInterval)clearInterval(timerInterval);
-  updateTimerDisplay();
-  timerInterval=setInterval(updateTimerDisplay,1000);
-}
-function findLastExerciseData(session,exName){
-  const target=normRu(cleanExName(exName));
-  let best=null;
-  state.sessions.forEach(s=>{
-    if(s.id===session.id)return;
-    s.exercises.forEach(e=>{
-      const en=normRu(cleanExName(e.name));
-      if(!en)return;
-      if(en===target || en.includes(target) || target.includes(en)){
-        const st=s.data[e.id];if(!st)return;
-        const hasSets=st.sets&&st.sets.some(x=>x.w||x.r);
-        if(!hasSets)return;
-        const ts=s.startedAt||0;
-        if(!best||ts>best.ts)best={ts,st};
-      }
-    });
-  });
-  return best?best.st:null;
-}
-function renderPrevHintHTML(prev){
-  if(!prev)return"";
-  const parts=[];
-  if(prev.wW||prev.wR)parts.push(`Разм: ${prev.wW||"—"}×${prev.wR||"—"}`);
-  (prev.sets||[]).forEach((st,i)=>{if(st.w||st.r)parts.push(`П${i+1}: ${st.w||"—"}×${st.r||"—"}`)});
-  if(!parts.length)return"";
-  return `<div class="muted-prev">${esc(parts.join(" · "))}</div>`;
-}
-function initLongPressDrag(){
-  const container=document.getElementById("exercisesContainer");if(!container)return;
-  let pressTimer=null,startY=0,activeEl=null,dragging=false;
-  const LONG_PRESS_MS=450,MOVE_CANCEL=12;
-  function clearPress(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null}}
-  container.querySelectorAll("[data-longpress]").forEach(el=>{
-    el.addEventListener("touchstart",(ev)=>{
-      if(ev.touches.length!==1)return;
-      startY=ev.touches[0].clientY;
-      pressTimer=setTimeout(()=>{
-        dragging=true;
-        const card=el.closest(".ex");
-        if(card)card.classList.add("dragging");
-        activeEl=card;
-        if(navigator.vibrate){try{navigator.vibrate(30)}catch(e){}}
-      },LONG_PRESS_MS);
-    },{passive:true});
-    el.addEventListener("touchmove",(ev)=>{
-      if(!pressTimer&&!dragging)return;
-      const y=ev.touches[0].clientY;
-      if(!dragging){
-        if(Math.abs(y-startY)>MOVE_CANCEL){clearPress()}
-        return;
-      }
-      ev.preventDefault();
-      const cards=[...container.querySelectorAll(".ex")];
-      const target=cards.find(c=>{
-        const r=c.getBoundingClientRect();
-        return y>=r.top&&y<=r.bottom;
-      });
-      if(target&&activeEl&&target!==activeEl){
-        const rect=target.getBoundingClientRect();
-        const mid=rect.top+rect.height/2;
-        if(y<mid){container.insertBefore(activeEl,target)}
-        else{container.insertBefore(activeEl,target.nextSibling)}
-      }
-    },{passive:false});
-    el.addEventListener("touchend",()=>{
-      clearPress();
-      if(dragging&&activeEl){
-        activeEl.classList.remove("dragging");
-        const order=[...container.querySelectorAll(".ex")].map(c=>c.getAttribute("data-ex")).filter(Boolean);
-        reorderExercises(order);
-        dragging=false;activeEl=null;
-        renderExercises();
-      }
-    });
-    el.addEventListener("touchcancel",()=>{
-      clearPress();
-      if(activeEl)activeEl.classList.remove("dragging");
-      dragging=false;activeEl=null;
-    });
-    el.addEventListener("click",(ev)=>{
-      if(dragging){ev.preventDefault();ev.stopPropagation();}
-    },true);
-  });
-}
-function reorderExercises(newOrder){
-  const s=getActiveSession();if(!s)return;
-  const map={};s.exercises.forEach(e=>map[e.id]=e);
-  const next=[];newOrder.forEach(id=>{if(map[id]){next.push(map[id]);delete map[id]}});
-  Object.keys(map).forEach(id=>next.push(map[id]));
-  s.exercises=next;
-  saveState(false);
-}
-function focusField(id,selectAll){
-  setTimeout(()=>{try{const el=document.getElementById(id);if(!el)return;el.focus();if(selectAll&&el.select)el.select();}catch(e){}},90);
-}
+function startNewRest(sessionId,exId,target){const key=restKey(sessionId,exId,target);if(restTimers[key]&&restTimers[key].intervalId)clearInterval(restTimers[key].intervalId);restTimers[key]={sessionId,exId,target,status:"running",startTs:Date.now(),accumulated:0,overtimeAlerted:false,intervalId:setInterval(()=>tickRest(key),250)};saveRestState();updateRestWidget(sessionId,exId,target);}
+function pauseRest(sessionId,exId,target){const key=restKey(sessionId,exId,target);const r=restTimers[key];if(!r||r.status!=="running")return;r.accumulated+=(Date.now()-r.startTs)/1000;r.startTs=null;r.status="paused";if(r.intervalId){clearInterval(r.intervalId);r.intervalId=null}saveRestState();updateRestWidget(sessionId,exId,target);}
+function resumeRest(sessionId,exId,target){const key=restKey(sessionId,exId,target);const r=restTimers[key];if(!r||r.status!=="paused")return;r.startTs=Date.now();r.status="running";r.intervalId=setInterval(()=>tickRest(key),250);saveRestState();updateRestWidget(sessionId,exId,target);}
+function resetRest(sessionId,exId,target){const key=restKey(sessionId,exId,target);const r=restTimers[key];if(r){const elapsed=getRestElapsedByKey(key);if(elapsed>=3){const s=getSessionById(sessionId);const ex=s&&s.exercises.find(e=>e.id===exId);const limit=ex?getRestSecFor(ex):90;if(s){if(!s.restLog[exId])s.restLog[exId]=[];s.restLog[exId].push({target,elapsed,limit});saveState(false)}}if(r.intervalId)clearInterval(r.intervalId);}delete restTimers[key];saveRestState();updateRestWidget(sessionId,exId,target);}
+function handleRestTap(exId,target){const sessionId=state.activeSessionId;if(!sessionId)return;const key=restKey(sessionId,exId,target);const r=restTimers[key];if(!r)startNewRest(sessionId,exId,target);else if(r.status==="running")pauseRest(sessionId,exId,target);else if(r.status==="paused")resumeRest(sessionId,exId,target);}
+function tickRest(key){const r=restTimers[key];if(!r||r.status!=="running")return;const{sessionId,exId,target}=r;const s=getSessionById(sessionId);if(!s){clearInterval(r.intervalId);delete restTimers[key];saveRestState();return}const ex=s.exercises.find(e=>e.id===exId);if(!ex){clearInterval(r.intervalId);delete restTimers[key];saveRestState();return}const limit=getRestSecFor(ex);const elapsed=getRestElapsedByKey(key);if(elapsed>=limit&&!r.overtimeAlerted){r.overtimeAlerted=true;if(navigator.vibrate){try{navigator.vibrate([200,100,200])}catch(e){}}}if(sessionId===state.activeSessionId)updateRestWidget(sessionId,exId,target);}
+function restWidgetState(sessionId,ex,exId,target){const limit=getRestSecFor(ex);const key=restKey(sessionId,exId,target);const r=restTimers[key];if(!r)return{cls:"rest-widget idle",text:`⏱ Отдых ${limit} с`};const elapsed=getRestElapsedByKey(key);const over=elapsed>limit;const isPaused=r.status==="paused";const cls="rest-widget "+(over?"over":"ok")+" "+(isPaused?"paused":"running");const elapsedStr=fmtSec(elapsed);const limitStr=fmtSec(limit);const overStr=over?` (+${Math.round(elapsed-limit)}с)`:"";let text;if(isPaused)text=(over?"Передержал: ":"Пауза: ")+`${elapsedStr} / ${limitStr}${overStr}`;else text=(over?"Передержал: ":"Отдых: ")+`${elapsedStr} / ${limitStr}${overStr}`;return{cls,text};}
+function updateRestWidget(sessionId,exId,target){if(sessionId!==state.activeSessionId)return;const safeEx=safeIdPart(exId);const safeT=safeIdPart(target);const w=document.getElementById(`restW_${safeEx}_${safeT}`);const tEl=document.getElementById(`restT_${safeEx}_${safeT}`);if(!w||!tEl)return;const s=getSessionById(sessionId);if(!s)return;const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;const st=restWidgetState(sessionId,ex,exId,target);w.className=st.cls;tEl.textContent=st.text;}
+function stopRestTimersForSession(sessionId){const prefix=sessionId+":";for(const key of Object.keys(restTimers)){if(key.startsWith(prefix)){if(restTimers[key].intervalId)clearInterval(restTimers[key].intervalId);delete restTimers[key]}}saveRestState();}
+function tapSessionTimer(){const s=getActiveSession();if(!s||s.finished)return;if(s.timerStatus==="idle"){s.timerStatus="running";s.startedAt=Date.now();saveState(false);updateTimerDisplay();}else if(s.timerStatus==="running"){s.timerAccumulated+=(Date.now()-s.startedAt)/1000;s.timerStatus="paused";saveState(false);updateTimerDisplay();}else if(s.timerStatus==="paused"){s.startedAt=Date.now();s.timerStatus="running";saveState(false);updateTimerDisplay();}}
+function resetSessionTimer(){const s=getActiveSession();if(!s)return;s.timerStatus="idle";s.timerAccumulated=0;s.startedAt=Date.now();saveState(false);updateTimerDisplay();}
+function getTimerSeconds(s){if(!s)return 0;if(s.timerStatus==="running")return (s.timerAccumulated||0)+(Date.now()-s.startedAt)/1000;return s.timerAccumulated||0;}
+function updateTimerDisplay(){const wrap=document.getElementById("timerWrap");const el=document.getElementById("sessionTimer");if(!wrap||!el)return;const s=getActiveSession();if(!s||s.finished){wrap.style.display="none";return}wrap.style.display="flex";wrap.classList.remove("running","paused");if(s.timerStatus==="running")wrap.classList.add("running");else if(s.timerStatus==="paused")wrap.classList.add("paused");const sec=getTimerSeconds(s);el.textContent=fmtHMS(sec*1000);}
+function startTimerLoop(){if(timerInterval)clearInterval(timerInterval);updateTimerDisplay();timerInterval=setInterval(updateTimerDisplay,1000);}
+function findLastExerciseData(session,exName){const target=normRu(cleanExName(exName));let best=null;state.sessions.forEach(s=>{if(s.id===session.id)return;s.exercises.forEach(e=>{const en=normRu(cleanExName(e.name));if(!en)return;if(en===target||en.includes(target)||target.includes(en)){const st=s.data[e.id];if(!st)return;const hasSets=st.sets&&st.sets.some(x=>x.w||x.r);if(!hasSets)return;const ts=s.startedAt||0;if(!best||ts>best.ts)best={ts,st};}});});return best?best.st:null;}
+function renderPrevHintHTML(prev){if(!prev)return"";const parts=[];if(prev.wW||prev.wR)parts.push(`Разм: ${prev.wW||"—"}×${prev.wR||"—"}`);(prev.sets||[]).forEach((st,i)=>{if(st.w||st.r)parts.push(`П${i+1}: ${st.w||"—"}×${st.r||"—"}`)});if(!parts.length)return"";return `<div class="muted-prev">${esc(parts.join(" · "))}</div>`;}
+function initLongPressDrag(){const container=document.getElementById("exercisesContainer");if(!container)return;let pressTimer=null,startY=0,activeEl=null,dragging=false;const LONG_PRESS_MS=450,MOVE_CANCEL=12;function clearPress(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null}}container.querySelectorAll("[data-longpress]").forEach(el=>{el.addEventListener("touchstart",(ev)=>{if(ev.touches.length!==1)return;startY=ev.touches[0].clientY;pressTimer=setTimeout(()=>{dragging=true;const card=el.closest(".ex");if(card)card.classList.add("dragging");activeEl=card;if(navigator.vibrate){try{navigator.vibrate(30)}catch(e){}}},LONG_PRESS_MS);},{passive:true});el.addEventListener("touchmove",(ev)=>{if(!pressTimer&&!dragging)return;const y=ev.touches[0].clientY;if(!dragging){if(Math.abs(y-startY)>MOVE_CANCEL){clearPress()}return}ev.preventDefault();const cards=[...container.querySelectorAll(".ex")];const target=cards.find(c=>{const r=c.getBoundingClientRect();return y>=r.top&&y<=r.bottom;});if(target&&activeEl&&target!==activeEl){const rect=target.getBoundingClientRect();const mid=rect.top+rect.height/2;if(y<mid){container.insertBefore(activeEl,target)}else{container.insertBefore(activeEl,target.nextSibling)}}},{passive:false});el.addEventListener("touchend",()=>{clearPress();if(dragging&&activeEl){activeEl.classList.remove("dragging");const order=[...container.querySelectorAll(".ex")].map(c=>c.getAttribute("data-ex")).filter(Boolean);reorderExercises(order);dragging=false;activeEl=null;renderExercises();}});el.addEventListener("touchcancel",()=>{clearPress();if(activeEl)activeEl.classList.remove("dragging");dragging=false;activeEl=null;});el.addEventListener("click",(ev)=>{if(dragging){ev.preventDefault();ev.stopPropagation();}},true);});}
+function reorderExercises(newOrder){const s=getActiveSession();if(!s)return;const map={};s.exercises.forEach(e=>map[e.id]=e);const next=[];newOrder.forEach(id=>{if(map[id]){next.push(map[id]);delete map[id]}});Object.keys(map).forEach(id=>next.push(map[id]));s.exercises=next;saveState(false);}
+function focusField(id,selectAll){setTimeout(()=>{try{const el=document.getElementById(id);if(!el)return;el.focus();if(selectAll&&el.select)el.select();}catch(e){}},90);}
 function renderSessionTabs(){
   const container=document.getElementById("sessionTabs");if(!container)return;
   container.innerHTML="";
@@ -852,162 +356,25 @@ function renderSessionTabs(){
   arch.className="stab archive";arch.textContent="Прошедшие";arch.onclick=openArchiveModal;
   container.appendChild(arch);
 }
-function switchSession(id){
-  if(!getSessionById(id))return;
-  saveStateFieldsOnly();state.activeSessionId=id;persist();renderAll();
-}
-function openNewSessionModal(){
-  document.getElementById("newSessionInput").value="Тренировка "+(state.sessions.filter(s=>!s.finished).length+1);
-  document.getElementById("newSessionModal").classList.add("open");
-  focusField("newSessionInput",false);
-}
-function saveNewSession(){
-  const raw=document.getElementById("newSessionInput").value.trim();
-  if(!raw){alert("Введи название.");return}
-  const s=blankSession(raw);
-  state.sessions.push(s);state.activeSessionId=s.id;
-  persist();closeModal("newSessionModal");renderAll();
-}
-function toggleSessionDropdown(ev){
-  if(ev)ev.stopPropagation();
-  const d=document.getElementById("sessionMenuDropdown");if(!d)return;
-  d.classList.toggle("open");
-}
-function closeSessionDropdown(){
-  const d=document.getElementById("sessionMenuDropdown");if(d)d.classList.remove("open");
-}
-function sheetAction(action){
-  closeSessionDropdown();
-  if(action==="finish"){openFinishSessionModal();}
-  else if(action==="rename"){openRenameSession();}
-  else if(action==="copy"){duplicateSession();}
-  else if(action==="delete"){askDeleteSession();}
-}
-function openFinishSessionModal(){
-  document.getElementById("finishSessionModal").classList.add("open");
-}
-function confirmFinishSession(){
-  const s=getActiveSession();if(!s)return;
-  s.finished=true;
-  const next=state.sessions.find(x=>!x.finished);
-  if(next){state.activeSessionId=next.id;}
-  else{
-    const s2=blankSession("Тренировка");
-    state.sessions.push(s2);state.activeSessionId=s2.id;
-  }
-  saveState(false);closeModal("finishSessionModal");renderAll();
-}
-function openRenameSession(){
-  const s=getActiveSession();if(!s)return;
-  document.getElementById("renameSessionInput").value=s.title;
-  document.getElementById("renameSessionModal").classList.add("open");
-  focusField("renameSessionInput",false);
-}
-function saveRenameSession(){
-  const s=getActiveSession();if(!s)return;
-  const raw=document.getElementById("renameSessionInput").value.trim();
-  if(!raw){alert("Введи название.");return}
-  s.title=raw;
-  saveState(false);closeModal("renameSessionModal");renderAll();
-}
-function askDeleteSession(){
-  const s=getActiveSession();if(!s)return;
-  pendingDeleteId=s.id;
-  const txt=document.getElementById("deleteSessionText");
-  if(txt)txt.textContent="Удалить тренировку «"+s.title+"»? Данные будут потеряны.";
-  document.getElementById("deleteSessionModal").classList.add("open");
-}
-function confirmDeleteSession(){
-  const s=getSessionById(pendingDeleteId)||getActiveSession();if(!s)return;
-  if(state.sessions.length<=1){alert("Это последняя тренировка. Создай новую, прежде чем удалять эту.");closeModal("deleteSessionModal");return}
-  stopRestTimersForSession(s.id);
-  const idx=state.sessions.findIndex(x=>x.id===s.id);
-  state.sessions.splice(idx,1);
-  if(state.activeSessionId===s.id)state.activeSessionId=state.sessions[Math.min(idx,state.sessions.length-1)].id;
-  pendingDeleteId=null;
-  saveState(false);closeModal("deleteSessionModal");renderAll();
-}
-function duplicateSession(){
-  saveStateFieldsOnly();
-  const s=getActiveSession();if(!s)return;
-  const copy=JSON.parse(JSON.stringify(s));
-  copy.id=makeSessionId();
-  copy.title=s.title+" (копия)";
-  copy.date="";copy.sleep="";copy.sleepAfter="";copy.energyAfter="";copy.notes="";copy.protein="Да";copy.finished=false;
-  copy.data={};copy.restLog={};copy.warmupDone=[];
-  copy.startedAt=Date.now();copy.timerStatus="idle";copy.timerAccumulated=0;
-  state.sessions.push(copy);state.activeSessionId=copy.id;
-  persist();renderAll();
-}
-function openArchiveModal(){
-  const listEl=document.getElementById("archiveList");if(!listEl)return;
-  listEl.innerHTML="";
-  const finished=state.sessions.filter(s=>s.finished);
-  if(finished.length===0){
-    listEl.innerHTML=`<div style="color:#8b949e;font-size:13px;text-align:center;padding:12px">Прошедших тренировок пока нет.</div>`;
-  }else{
-    finished.forEach(s=>{
-      const btn=document.createElement("button");
-      btn.className="dd-item";
-      btn.textContent=s.title+(s.date?" · "+s.date:"");
-      btn.onclick=()=>{
-        archiveSelectedId=s.id;
-        closeModal("archiveModal");
-        openArchiveActionModal(s);
-      };
-      listEl.appendChild(btn);
-    });
-  }
-  document.getElementById("archiveModal").classList.add("open");
-}
-function openArchiveActionModal(s){
-  const titleEl=document.getElementById("archiveActionTitle");
-  if(titleEl)titleEl.textContent=s.title+(s.date?" · "+s.date:"");
-  document.getElementById("archiveActionModal").classList.add("open");
-}
-function archiveAction(action){
-  const s=getSessionById(archiveSelectedId);if(!s)return;
-  closeModal("archiveActionModal");
-  if(action==="view"){switchSession(s.id);}
-  else if(action==="copy"){
-    const copy=JSON.parse(JSON.stringify(s));
-    copy.id=makeSessionId();copy.title=s.title+" (копия)";copy.finished=false;
-    copy.date="";copy.sleep="";copy.sleepAfter="";copy.energyAfter="";copy.notes="";copy.protein="Да";
-    copy.data={};copy.restLog={};copy.warmupDone=[];
-    copy.startedAt=Date.now();copy.timerStatus="idle";copy.timerAccumulated=0;
-    state.sessions.push(copy);state.activeSessionId=copy.id;
-    persist();renderAll();
-  }
-  else if(action==="resume"){
-    s.finished=false;state.activeSessionId=s.id;
-    saveState(false);renderAll();
-  }
-}
-function renderAll(){
-  const s=getActiveSession();
-  renderSessionTabs();
-  if(!s){document.getElementById("sessionTitle").textContent="Нет тренировки";document.getElementById("warmupBlock").innerHTML="";document.getElementById("exercisesContainer").innerHTML="";updateTimerDisplay();return}
-  document.getElementById("sessionTitle").textContent=s.title;
-  document.getElementById("dateInput").value=s.date||"";
-  document.getElementById("sleepInput").value=s.sleep||"";
-  const sa=document.getElementById("sleepAfterInput");if(sa)sa.value=s.sleepAfter||"";
-  document.getElementById("energyAfter").value=s.energyAfter||"";
-  document.getElementById("proteinSelect").value=s.protein||"Да";
-  document.getElementById("notesInput").value=s.notes||"";
-  renderWarmupBlock(s);renderExercises();updateTimerDisplay();
-}
-function makeRestWidgetHTML(sessionId,ex,exId,target){
-  const st=restWidgetState(sessionId,ex,exId,target);
-  const safeEx=safeIdPart(exId);const safeT=safeIdPart(target);
-  return `<div class="${st.cls}" id="restW_${safeEx}_${safeT}" onclick="handleRestTap('${esc(exId)}','${esc(target)}')"><span class="rest-dot"></span><span class="rest-text" id="restT_${safeEx}_${safeT}">${st.text}</span><span class="rest-reset" onclick="event.stopPropagation(); resetRest('${esc(sessionId)}','${esc(exId)}','${esc(target)}')">✕</span></div>`;
-}
-function isExerciseFilled(exState,ex){
-  if(!exState)return false;
-  const hasWarm=!ex.warmup||(exState.wW&&exState.wR);
-  const hasSets=exState.sets&&exState.sets.length>0&&exState.sets.every(s=>s.w&&s.r);
-  const hasFeel=!!exState.feel;
-  return !!(hasWarm&&hasSets&&hasFeel);
-}
+function switchSession(id){if(!getSessionById(id))return;saveStateFieldsOnly();state.activeSessionId=id;persist();renderAll();}
+function openNewSessionModal(){document.getElementById("newSessionInput").value="Тренировка "+(state.sessions.filter(s=>!s.finished).length+1);document.getElementById("newSessionModal").classList.add("open");focusField("newSessionInput",false);}
+function saveNewSession(){const raw=document.getElementById("newSessionInput").value.trim();if(!raw){alert("Введи название.");return}const s=blankSession(raw);state.sessions.push(s);state.activeSessionId=s.id;persist();closeModal("newSessionModal");renderAll();}
+function toggleSessionDropdown(ev){if(ev)ev.stopPropagation();const d=document.getElementById("sessionMenuDropdown");if(!d)return;d.classList.toggle("open");}
+function closeSessionDropdown(){const d=document.getElementById("sessionMenuDropdown");if(d)d.classList.remove("open");}
+function sheetAction(action){closeSessionDropdown();if(action==="finish")openFinishSessionModal();else if(action==="rename")openRenameSession();else if(action==="copy")duplicateSession();else if(action==="delete")askDeleteSession();}
+function openFinishSessionModal(){document.getElementById("finishSessionModal").classList.add("open");}
+function confirmFinishSession(){const s=getActiveSession();if(!s)return;s.finished=true;const next=state.sessions.find(x=>!x.finished);if(next){state.activeSessionId=next.id;}else{const s2=blankSession("Тренировка");state.sessions.push(s2);state.activeSessionId=s2.id;}saveState(false);closeModal("finishSessionModal");renderAll();}
+function openRenameSession(){const s=getActiveSession();if(!s)return;document.getElementById("renameSessionInput").value=s.title;document.getElementById("renameSessionModal").classList.add("open");focusField("renameSessionInput",false);}
+function saveRenameSession(){const s=getActiveSession();if(!s)return;const raw=document.getElementById("renameSessionInput").value.trim();if(!raw){alert("Введи название.");return}s.title=raw;saveState(false);closeModal("renameSessionModal");renderAll();}
+function askDeleteSession(){const s=getActiveSession();if(!s)return;pendingDeleteId=s.id;const txt=document.getElementById("deleteSessionText");if(txt)txt.textContent="Удалить тренировку «"+s.title+"»? Данные будут потеряны.";document.getElementById("deleteSessionModal").classList.add("open");}
+function confirmDeleteSession(){const s=getSessionById(pendingDeleteId)||getActiveSession();if(!s)return;if(state.sessions.length<=1){alert("Это последняя тренировка. Создай новую, прежде чем удалять эту.");closeModal("deleteSessionModal");return}stopRestTimersForSession(s.id);const idx=state.sessions.findIndex(x=>x.id===s.id);state.sessions.splice(idx,1);if(state.activeSessionId===s.id)state.activeSessionId=state.sessions[Math.min(idx,state.sessions.length-1)].id;pendingDeleteId=null;saveState(false);closeModal("deleteSessionModal");renderAll();}
+function duplicateSession(){saveStateFieldsOnly();const s=getActiveSession();if(!s)return;const copy=JSON.parse(JSON.stringify(s));copy.id=makeSessionId();copy.title=s.title+" (копия)";copy.date="";copy.sleep="";copy.sleepAfter="";copy.energyAfter="";copy.notes="";copy.protein="Да";copy.finished=false;copy.data={};copy.restLog={};copy.warmupDone=[];copy.startedAt=Date.now();copy.timerStatus="idle";copy.timerAccumulated=0;state.sessions.push(copy);state.activeSessionId=copy.id;persist();renderAll();}
+function openArchiveModal(){const listEl=document.getElementById("archiveList");if(!listEl)return;listEl.innerHTML="";const finished=state.sessions.filter(s=>s.finished);if(finished.length===0){listEl.innerHTML=`<div style="color:#8b949e;font-size:13px;text-align:center;padding:12px">Прошедших тренировок пока нет.</div>`;}else{finished.forEach(s=>{const btn=document.createElement("button");btn.className="archive-row";btn.style.width="100%";btn.style.textAlign="left";btn.textContent=s.title+(s.date?" · "+s.date:"");btn.onclick=()=>{archiveSelectedId=s.id;closeModal("archiveModal");openArchiveActionModal(s);};listEl.appendChild(btn);});}document.getElementById("archiveModal").classList.add("open");}
+function openArchiveActionModal(s){const titleEl=document.getElementById("archiveActionTitle");if(titleEl)titleEl.textContent=s.title+(s.date?" · "+s.date:"");document.getElementById("archiveActionModal").classList.add("open");}
+function archiveAction(action){const s=getSessionById(archiveSelectedId);if(!s)return;closeModal("archiveActionModal");if(action==="view"){switchSession(s.id);}else if(action==="copy"){const copy=JSON.parse(JSON.stringify(s));copy.id=makeSessionId();copy.title=s.title+" (копия)";copy.finished=false;copy.date="";copy.sleep="";copy.sleepAfter="";copy.energyAfter="";copy.notes="";copy.protein="Да";copy.data={};copy.restLog={};copy.warmupDone=[];copy.startedAt=Date.now();copy.timerStatus="idle";copy.timerAccumulated=0;state.sessions.push(copy);state.activeSessionId=copy.id;persist();renderAll();}else if(action==="resume"){s.finished=false;state.activeSessionId=s.id;saveState(false);renderAll();}}
+function renderAll(){const s=getActiveSession();renderSessionTabs();if(!s){document.getElementById("sessionTitle").textContent="Нет тренировки";document.getElementById("warmupBlock").innerHTML="";document.getElementById("exercisesContainer").innerHTML="";updateTimerDisplay();return}document.getElementById("sessionTitle").textContent=s.title;document.getElementById("dateInput").value=s.date||"";document.getElementById("sleepInput").value=s.sleep||"";const sa=document.getElementById("sleepAfterInput");if(sa)sa.value=s.sleepAfter||"";document.getElementById("energyAfter").value=s.energyAfter||"";document.getElementById("proteinSelect").value=s.protein||"Да";document.getElementById("notesInput").value=s.notes||"";renderWarmupBlock(s);renderExercises();updateTimerDisplay();}
+function makeRestWidgetHTML(sessionId,ex,exId,target){const st=restWidgetState(sessionId,ex,exId,target);const safeEx=safeIdPart(exId);const safeT=safeIdPart(target);return `<div class="${st.cls}" id="restW_${safeEx}_${safeT}" onclick="handleRestTap('${esc(exId)}','${esc(target)}')"><span class="rest-dot"></span><span class="rest-text" id="restT_${safeEx}_${safeT}">${st.text}</span><span class="rest-reset" onclick="event.stopPropagation(); resetRest('${esc(sessionId)}','${esc(exId)}','${esc(target)}')">✕</span></div>`;}
+function isExerciseFilled(exState,ex){if(!exState)return false;const hasWarm=!ex.warmup||(exState.wW&&exState.wR);const hasSets=exState.sets&&exState.sets.length>0&&exState.sets.every(s=>s.w&&s.r);const hasFeel=!!exState.feel;return !!(hasWarm&&hasSets&&hasFeel);}
 function applyPrevField(exId,field,val){if(val!==""){const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st)return;st[field]=val;saveState(false);renderExercises();}}
 function applyPrevSet(exId,idx,field,val){if(val!==""){const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st||!st.sets[idx])return;st.sets[idx][field]=val;saveState(false);renderExercises();}}
 function renderExercises(){
@@ -1036,13 +403,29 @@ function renderExercises(){
       html+=`<div class="ex-body">`;
       html+=renderPrevHintHTML(prev);
       html+=`<div class="section-title">Разминочный подход</div>`;
-      html+=`<div class="set-block"><div class="row${prev&&(prev.wW||prev.wR)?" four":""}"><div><label class="field-label">Вес, кг</label><input class="input" type="number" step="any" inputmode="decimal" placeholder="Вес" value="${esc(exState.wW)}" oninput="updateWarmup('${esc(ex.id)}','wW',this.value)"></div><div><label class="field-label">Повторения</label><input class="input" type="number" step="1" inputmode="numeric" placeholder="Кол-во" value="${esc(exState.wR)}" oninput="updateWarmup('${esc(ex.id)}','wR',this.value)"></div>${prev&&(prev.wW||prev.wR)?`<div><label class="field-label">Прошлый вес</label><input class="input" type="text" value="${esc(prev.wW||"")}" readonly onclick="applyPrevField('${esc(ex.id)}','wW','${esc(prev.wW||"")}')"></div><div><label class="field-label">Прош. повт.</label><input class="input" type="text" value="${esc(prev.wR||"")}" readonly onclick="applyPrevField('${esc(ex.id)}','wR','${esc(prev.wR||"")}')"></div>`:``}</div>`;
+      const pw=prev&&(prev.wW||prev.wR);
+      html+=`<div class="set-block"><div class="row${pw?" four":""}">`;
+      if(pw){
+        html+=`<div><label class="field-label">Прошлый вес</label><input class="input" type="text" value="${esc(prev.wW||"")}" readonly onclick="applyPrevField('${esc(ex.id)}','wW','${esc(prev.wW||"")}')"></div>`;
+        html+=`<div><label class="field-label">Прош. повт.</label><input class="input" type="text" value="${esc(prev.wR||"")}" readonly onclick="applyPrevField('${esc(ex.id)}','wR','${esc(prev.wR||"")}')"></div>`;
+      }
+      html+=`<div><label class="field-label">Вес, кг</label><input class="input" type="number" step="any" inputmode="decimal" placeholder="Вес" value="${esc(exState.wW)}" oninput="updateWarmup('${esc(ex.id)}','wW',this.value)"></div>`;
+      html+=`<div><label class="field-label">Повторения</label><input class="input" type="number" step="1" inputmode="numeric" placeholder="Кол-во" value="${esc(exState.wR)}" oninput="updateWarmup('${esc(ex.id)}','wR',this.value)"></div>`;
+      html+=`</div>`;
       html+=makeRestWidgetHTML(s.id,ex,ex.id,"w");
       html+=`</div>`;
       html+=`<div class="section-title">Рабочие подходы</div>`;
       exState.sets.forEach((set,idx)=>{
         const ps=prev&&prev.sets&&prev.sets[idx];
-        html+=`<div class="set-block"><div class="row${ps&&(ps.w||ps.r)?" four":""}"><div><label class="field-label">Подход ${idx+1} · кг</label><input class="input" type="number" step="any" inputmode="decimal" placeholder="Вес" value="${esc(set.w)}" oninput="updateSet('${esc(ex.id)}',${idx},'w',this.value)"></div><div><label class="field-label">Повторения</label><input class="input" type="number" step="1" inputmode="numeric" placeholder="Кол-во" value="${esc(set.r)}" oninput="updateSet('${esc(ex.id)}',${idx},'r',this.value)"></div>${ps&&(ps.w||ps.r)?`<div><label class="field-label">Прошлый вес</label><input class="input" type="text" value="${esc(ps.w||"")}" readonly onclick="applyPrevSet('${esc(ex.id)}',${idx},'w','${esc(ps.w||"")}')"></div><div><label class="field-label">Прош. повт.</label><input class="input" type="text" value="${esc(ps.r||"")}" readonly onclick="applyPrevSet('${esc(ex.id)}',${idx},'r','${esc(ps.r||"")}')"></div>`:``}</div>`;
+        const hasPs=ps&&(ps.w||ps.r);
+        html+=`<div class="set-block"><div class="row${hasPs?" four":""}">`;
+        if(hasPs){
+          html+=`<div><label class="field-label">Прошлый вес</label><input class="input" type="text" value="${esc(ps.w||"")}" readonly onclick="applyPrevSet('${esc(ex.id)}',${idx},'w','${esc(ps.w||"")}')"></div>`;
+          html+=`<div><label class="field-label">Прош. повт.</label><input class="input" type="text" value="${esc(ps.r||"")}" readonly onclick="applyPrevSet('${esc(ex.id)}',${idx},'r','${esc(ps.r||"")}')"></div>`;
+        }
+        html+=`<div><label class="field-label">Подход ${idx+1} · кг</label><input class="input" type="number" step="any" inputmode="decimal" placeholder="Вес" value="${esc(set.w)}" oninput="updateSet('${esc(ex.id)}',${idx},'w',this.value)"></div>`;
+        html+=`<div><label class="field-label">Повторения</label><input class="input" type="number" step="1" inputmode="numeric" placeholder="Кол-во" value="${esc(set.r)}" oninput="updateSet('${esc(ex.id)}',${idx},'r',this.value)"></div>`;
+        html+=`</div>`;
         html+=makeRestWidgetHTML(s.id,ex,ex.id,"s"+idx);
         html+=`</div>`;
       });
@@ -1068,352 +451,43 @@ function renderExercises(){
   container.insertAdjacentHTML("beforeend",`<div class="add-ex-row"><button class="add-ex-btn" onclick="openAddExModal()">+ Добавить упражнение</button><button class="add-list-btn" onclick="openAddListModal()">+ Добавить список</button></div>`);
   initLongPressDrag();
 }
-function validNumericInput(field,val){
-  if(val==="")return true;
-  const n=Number(val);
-  if(!Number.isFinite(n)||n<0){alert("Введи неотрицательное число.");return false}
-  if(field==="r"||field==="wR"){if(!Number.isInteger(n)||n>500){alert("Количество повторений должно быть целым числом от 0 до 500.");return false}}
-  else if(n>2000){alert("Проверь введённый вес: значение слишком большое.");return false}
-  return true;
-}
-function updateWarmup(exId,field,val){
-  if(!validNumericInput(field,val))return;
-  const s=getActiveSession();if(!s)return;
-  const st=getExState(s.id,exId,2);if(!st)return;
-  st[field]=val;saveStateDebounced();
-  if(field==="wR"&&val&&Number(val)>0){const key=restKey(s.id,exId,"w");if(!restTimers[key]){startNewRest(s.id,exId,"w")}}
-}
-function updateSet(exId,idx,field,val){
-  if(!validNumericInput(field,val))return;
-  const s=getActiveSession();if(!s)return;
-  const st=getExState(s.id,exId,2);if(!st)return;
-  if(!st.sets[idx])st.sets[idx]={w:"",r:""};
-  st.sets[idx][field]=val;saveStateDebounced();
-  if(field==="r"&&val&&Number(val)>0){const key=restKey(s.id,exId,"s"+idx);if(!restTimers[key]){startNewRest(s.id,exId,"s"+idx)}}
-}
-function addSet(exId){
-  const s=getActiveSession();if(!s)return;
-  const st=getExState(s.id,exId,2);if(!st)return;
-  st.sets.push({w:"",r:""});
-  saveState(false);renderExercises();
-}
-function removeSet(exId){
-  const s=getActiveSession();if(!s)return;
-  const st=getExState(s.id,exId,2);if(!st)return;
-  if(st.sets.length<=1)return;
-  st.sets.pop();
-  saveState(false);renderExercises();
-}
-function updateRadio(exId,field,val){
-  const s=getActiveSession();if(!s)return;
-  const st=getExState(s.id,exId,2);if(!st)return;
-  st[field]=val;saveStateDebounced();
-  if(field==="pain"){const box=document.getElementById("painnote_"+safeIdPart(exId));if(box)box.classList.toggle("show",val==="Да")}
-  if(field==="feel"){renderExercises()}
-}
-function findTargetSessionForCopy(){
-  const s=getActiveSession();if(!s)return null;
-  const other=state.sessions.find(x=>x.id!==s.id&&!x.finished);
-  return other||null;
-}
-function copyExercise(exId){
-  const s=getActiveSession();if(!s)return;
-  const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;
-  pendingCopyExId=exId;
-  const target=findTargetSessionForCopy();
-  const textEl=document.getElementById("copyExText");
-  const btn=document.getElementById("copyExToExistingBtn");
-  if(target){
-    if(textEl)textEl.textContent="Копировать в «"+target.title+"» или создать новую?";
-    if(btn){btn.style.display="block";btn.textContent="В «"+target.title+"»";}
-  }else{
-    if(textEl)textEl.textContent="Другой активной тренировки нет. Создать новую?";
-    if(btn){btn.style.display="none";}
-  }
-  document.getElementById("copyExModal").classList.add("open");
-}
-function copyExToExisting(){
-  const s=getActiveSession();if(!s||!pendingCopyExId)return;
-  const orig=s.exercises.find(e=>e.id===pendingCopyExId);if(!orig)return;
-  const target=findTargetSessionForCopy();
-  if(!target){copyExToNew();return;}
-  const newEx=JSON.parse(JSON.stringify(orig));
-  newEx.id="copy_"+Date.now()+"_"+Math.random().toString(36).slice(2,5);
-  target.exercises.push(newEx);
-  const cnt=newEx.sets||2;const setsArr=[];for(let i=0;i<cnt;i++)setsArr.push({w:"",r:""});
-  target.data[newEx.id]={wW:"",wR:"",sets:setsArr,feel:"Нормально",pain:"Нет",painNote:""};
-  pendingCopyExId=null;
-  saveState(false);closeModal("copyExModal");renderAll();
-}
-function copyExToNew(){
-  const s=getActiveSession();if(!s||!pendingCopyExId)return;
-  const orig=s.exercises.find(e=>e.id===pendingCopyExId);if(!orig)return;
-  const newS=blankSession("Тренировка "+(state.sessions.filter(x=>!x.finished).length+1));
-  const newEx=JSON.parse(JSON.stringify(orig));
-  newEx.id="copy_"+Date.now()+"_"+Math.random().toString(36).slice(2,5);
-  newS.exercises.push(newEx);
-  const cnt=newEx.sets||2;const setsArr=[];for(let i=0;i<cnt;i++)setsArr.push({w:"",r:""});
-  newS.data[newEx.id]={wW:"",wR:"",sets:setsArr,feel:"Нормально",pain:"Нет",painNote:""};
-  state.sessions.push(newS);state.activeSessionId=newS.id;
-  pendingCopyExId=null;
-  saveState(false);closeModal("copyExModal");renderAll();
-}
-function openRenameEx(exId){
-  const s=getActiveSession();if(!s)return;
-  const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;
-  currentRenameExId=exId;
-  document.getElementById("renameExInput").value=ex.name;
-  document.getElementById("renameExModal").classList.add("open");
-  focusField("renameExInput",false);
-}
-function saveRenameEx(){
-  const s=getActiveSession();if(!s)return;
-  const ex=s.exercises.find(e=>e.id===currentRenameExId);if(!ex)return;
-  const t=document.getElementById("renameExInput").value.trim();if(!t)return;
-  ex.name=t;
-  saveState(false);closeModal("renameExModal");renderExercises();
-}
-function openAddExModal(){
-  document.getElementById("newExName").value="";
-  document.getElementById("newExSub").value="";
-  document.getElementById("newExWarmup").value="1";
-  document.getElementById("newExSets").value="2";
-  document.getElementById("newExRest").value="90";
-  document.getElementById("newExTech").value="";
-  document.getElementById("addExModal").classList.add("open");
-  focusField("newExName",false);
-}
-function confirmAddExercise(){
-  const s=getActiveSession();if(!s)return;
-  const name=document.getElementById("newExName").value.trim();
-  if(!name){alert("Введи название упражнения.");return}
-  const sub=document.getElementById("newExSub").value.trim()||"Упражнение · 10–12 повторений";
-  const warmup=document.getElementById("newExWarmup").value==="1";
-  let setsCount=parseInt(document.getElementById("newExSets").value,10);
-  if(isNaN(setsCount)||setsCount<1)setsCount=1;if(setsCount>8)setsCount=8;
-  let restSec=parseInt(document.getElementById("newExRest").value,10);
-  if(isNaN(restSec)||restSec<15)restSec=90;if(restSec>600)restSec=600;
-  const tech=document.getElementById("newExTech").value.trim();
-  const id="custom_"+Date.now()+"_"+Math.random().toString(36).slice(2,5);
-  const newEx={id,name,sub,warmup,sets:setsCount,restSec,custom:true,tech:tech||""};
-  s.exercises.push(newEx);
-  const setsArr=[];for(let i=0;i<setsCount;i++)setsArr.push({w:"",r:""});
-  s.data[id]={wW:"",wR:"",sets:setsArr,feel:"Нормально",pain:"Нет",painNote:""};
-  saveState(false);closeModal("addExModal");renderExercises();
-  if(!tech)fetchExerciseGuide(name,id);
-}
-function openAddListModal(){
-  document.getElementById("exListTextarea").value="";
-  document.getElementById("addListModal").classList.add("open");
-  focusField("exListTextarea",false);
-}
-function saveExercisesList(){
-  const s=getActiveSession();if(!s)return;
-  const raw=document.getElementById("exListTextarea").value;
-  const lines=raw.split("\n").map(x=>x.trim()).filter(x=>x.length>0);
-  if(lines.length===0){alert("Список пустой.");return}
-  lines.forEach((name,idx)=>{
-    const id="list_"+Date.now()+"_"+idx+"_"+Math.random().toString(36).slice(2,5);
-    const newEx={id,name,sub:"Упражнение · 10–12 повторений",warmup:true,sets:2,restSec:90,custom:true,tech:""};
-    s.exercises.push(newEx);
-    s.data[id]={wW:"",wR:"",sets:[{w:"",r:""},{w:"",r:""}],feel:"Нормально",pain:"Нет",painNote:""};
-    fetchExerciseGuide(name,id);
-  });
-  saveState(false);closeModal("addListModal");renderExercises();
-}
-function deleteExercise(exId){
-  const s=getActiveSession();if(!s)return;
-  const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;
-  if(!confirm(`Удалить упражнение «${ex.name}» из этой тренировки?`))return;
-  s.exercises=s.exercises.filter(e=>e.id!==exId);
-  delete s.data[exId];delete s.restLog[exId];
-  if(state.collapsedEx)delete state.collapsedEx[s.id+":"+exId];
-  const prefix=s.id+":"+exId+":";
-  for(const key of Object.keys(restTimers)){if(key.startsWith(prefix)){if(restTimers[key].intervalId)clearInterval(restTimers[key].intervalId);delete restTimers[key]}}
-  saveState(false);renderAll();
-}
-function restoreDefaultExercises(){
-  const s=getActiveSession();if(!s)return;
-  if(!confirm("Вернуть стандартный список упражнений? Текущие упражнения и данные будут заменены."))return;
-  stopRestTimersForSession(s.id);
-  s.exercises=JSON.parse(JSON.stringify(DEFAULT_WORKOUTS.A));
-  s.data={};s.restLog={};
-  if(state.collapsedEx){s.exercises.forEach(e=>delete state.collapsedEx[s.id+":"+e.id])}
-  saveState(false);renderAll();
-}
-function clearCurrentSessionData(){
-  const s=getActiveSession();if(!s)return;
-  if(!confirm("Очистить введённые веса/повторения и отдыхи?"))return;
-  stopRestTimersForSession(s.id);
-  s.data={};s.restLog={};s.date="";s.sleep="";s.sleepAfter="";s.energyAfter="";s.protein="Да";s.notes="";s.warmupDone=[];
-  saveState(false);renderAll();
-}
+function validNumericInput(field,val){if(val==="")return true;const n=Number(val);if(!Number.isFinite(n)||n<0){alert("Введи неотрицательное число.");return false}if(field==="r"||field==="wR"){if(!Number.isInteger(n)||n>500){alert("Количество повторений должно быть целым числом от 0 до 500.");return false}}else if(n>2000){alert("Проверь введённый вес: значение слишком большое.");return false}return true;}
+function updateWarmup(exId,field,val){if(!validNumericInput(field,val))return;const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st)return;st[field]=val;saveStateDebounced();if(field==="wR"&&val&&Number(val)>0){const key=restKey(s.id,exId,"w");if(!restTimers[key]){startNewRest(s.id,exId,"w")}}}
+function updateSet(exId,idx,field,val){if(!validNumericInput(field,val))return;const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st)return;if(!st.sets[idx])st.sets[idx]={w:"",r:""};st.sets[idx][field]=val;saveStateDebounced();if(field==="r"&&val&&Number(val)>0){const key=restKey(s.id,exId,"s"+idx);if(!restTimers[key]){startNewRest(s.id,exId,"s"+idx)}}}
+function addSet(exId){const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st)return;st.sets.push({w:"",r:""});saveState(false);renderExercises();}
+function removeSet(exId){const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st)return;if(st.sets.length<=1)return;st.sets.pop();saveState(false);renderExercises();}
+function updateRadio(exId,field,val){const s=getActiveSession();if(!s)return;const st=getExState(s.id,exId,2);if(!st)return;st[field]=val;saveStateDebounced();if(field==="pain"){const box=document.getElementById("painnote_"+safeIdPart(exId));if(box)box.classList.toggle("show",val==="Да")}if(field==="feel"){renderExercises()}}
+function findTargetSessionForCopy(){const s=getActiveSession();if(!s)return null;const other=state.sessions.find(x=>x.id!==s.id&&!x.finished);return other||null;}
+function copyExercise(exId){const s=getActiveSession();if(!s)return;const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;pendingCopyExId=exId;const target=findTargetSessionForCopy();const textEl=document.getElementById("copyExText");const btn=document.getElementById("copyExToExistingBtn");if(target){if(textEl)textEl.textContent="Копировать в «"+target.title+"» или создать новую?";if(btn){btn.style.display="block";btn.textContent="В «"+target.title+"»";}}else{if(textEl)textEl.textContent="Другой активной тренировки нет. Создать новую?";if(btn){btn.style.display="none";}}document.getElementById("copyExModal").classList.add("open");}
+function copyExToExisting(){const s=getActiveSession();if(!s||!pendingCopyExId)return;const orig=s.exercises.find(e=>e.id===pendingCopyExId);if(!orig)return;const target=findTargetSessionForCopy();if(!target){copyExToNew();return;}const newEx=JSON.parse(JSON.stringify(orig));newEx.id="copy_"+Date.now()+"_"+Math.random().toString(36).slice(2,5);target.exercises.push(newEx);const cnt=newEx.sets||2;const setsArr=[];for(let i=0;i<cnt;i++)setsArr.push({w:"",r:""});target.data[newEx.id]={wW:"",wR:"",sets:setsArr,feel:"Нормально",pain:"Нет",painNote:""};pendingCopyExId=null;saveState(false);closeModal("copyExModal");renderAll();}
+function copyExToNew(){const s=getActiveSession();if(!s||!pendingCopyExId)return;const orig=s.exercises.find(e=>e.id===pendingCopyExId);if(!orig)return;const newS=blankSession("Тренировка "+(state.sessions.filter(x=>!x.finished).length+1));const newEx=JSON.parse(JSON.stringify(orig));newEx.id="copy_"+Date.now()+"_"+Math.random().toString(36).slice(2,5);newS.exercises.push(newEx);const cnt=newEx.sets||2;const setsArr=[];for(let i=0;i<cnt;i++)setsArr.push({w:"",r:""});newS.data[newEx.id]={wW:"",wR:"",sets:setsArr,feel:"Нормально",pain:"Нет",painNote:""};state.sessions.push(newS);state.activeSessionId=newS.id;pendingCopyExId=null;saveState(false);closeModal("copyExModal");renderAll();}
+function openRenameEx(exId){const s=getActiveSession();if(!s)return;const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;currentRenameExId=exId;document.getElementById("renameExInput").value=ex.name;document.getElementById("renameExModal").classList.add("open");focusField("renameExInput",false);}
+function saveRenameEx(){const s=getActiveSession();if(!s)return;const ex=s.exercises.find(e=>e.id===currentRenameExId);if(!ex)return;const t=document.getElementById("renameExInput").value.trim();if(!t)return;ex.name=t;saveState(false);closeModal("renameExModal");renderExercises();}
+function openAddExModal(){document.getElementById("newExName").value="";document.getElementById("newExSub").value="";document.getElementById("newExWarmup").value="1";document.getElementById("newExSets").value="2";document.getElementById("newExRest").value="90";document.getElementById("newExTech").value="";document.getElementById("addExModal").classList.add("open");focusField("newExName",false);}
+function confirmAddExercise(){const s=getActiveSession();if(!s)return;const name=document.getElementById("newExName").value.trim();if(!name){alert("Введи название упражнения.");return}const sub=document.getElementById("newExSub").value.trim()||"Упражнение · 10–12 повторений";const warmup=document.getElementById("newExWarmup").value==="1";let setsCount=parseInt(document.getElementById("newExSets").value,10);if(isNaN(setsCount)||setsCount<1)setsCount=1;if(setsCount>8)setsCount=8;let restSec=parseInt(document.getElementById("newExRest").value,10);if(isNaN(restSec)||restSec<15)restSec=90;if(restSec>600)restSec=600;const tech=document.getElementById("newExTech").value.trim();const id="custom_"+Date.now()+"_"+Math.random().toString(36).slice(2,5);const newEx={id,name,sub,warmup,sets:setsCount,restSec,custom:true,tech:tech||""};s.exercises.push(newEx);const setsArr=[];for(let i=0;i<setsCount;i++)setsArr.push({w:"",r:""});s.data[id]={wW:"",wR:"",sets:setsArr,feel:"Нормально",pain:"Нет",painNote:""};saveState(false);closeModal("addExModal");renderExercises();if(!tech)fetchExerciseGuide(name,id);}
+function openAddListModal(){document.getElementById("exListTextarea").value="";document.getElementById("addListModal").classList.add("open");focusField("exListTextarea",false);}
+function saveExercisesList(){const s=getActiveSession();if(!s)return;const raw=document.getElementById("exListTextarea").value;const lines=raw.split("\n").map(x=>x.trim()).filter(x=>x.length>0);if(lines.length===0){alert("Список пустой.");return}lines.forEach((name,idx)=>{const id="list_"+Date.now()+"_"+idx+"_"+Math.random().toString(36).slice(2,5);const newEx={id,name,sub:"Упражнение · 10–12 повторений",warmup:true,sets:2,restSec:90,custom:true,tech:""};s.exercises.push(newEx);s.data[id]={wW:"",wR:"",sets:[{w:"",r:""},{w:"",r:""}],feel:"Нормально",pain:"Нет",painNote:""};fetchExerciseGuide(name,id);});saveState(false);closeModal("addListModal");renderExercises();}
+function deleteExercise(exId){const s=getActiveSession();if(!s)return;const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;if(!confirm(`Удалить упражнение «${ex.name}» из этой тренировки?`))return;s.exercises=s.exercises.filter(e=>e.id!==exId);delete s.data[exId];delete s.restLog[exId];if(state.collapsedEx)delete state.collapsedEx[s.id+":"+exId];const prefix=s.id+":"+exId+":";for(const key of Object.keys(restTimers)){if(key.startsWith(prefix)){if(restTimers[key].intervalId)clearInterval(restTimers[key].intervalId);delete restTimers[key]}}saveState(false);renderAll();}
+function restoreDefaultExercises(){const s=getActiveSession();if(!s)return;if(!confirm("Вернуть стандартный список упражнений? Текущие упражнения и данные будут заменены."))return;stopRestTimersForSession(s.id);s.exercises=JSON.parse(JSON.stringify(DEFAULT_WORKOUTS.A));s.data={};s.restLog={};if(state.collapsedEx){s.exercises.forEach(e=>delete state.collapsedEx[s.id+":"+e.id])}saveState(false);renderAll();}
+function clearCurrentSessionData(){const s=getActiveSession();if(!s)return;if(!confirm("Очистить введённые веса/повторения и отдыхи?"))return;stopRestTimersForSession(s.id);s.data={};s.restLog={};s.date="";s.sleep="";s.sleepAfter="";s.energyAfter="";s.protein="Да";s.notes="";s.warmupDone=[];saveState(false);renderAll();}
 function findExerciseById(exId){const s=getActiveSession();if(!s)return null;return s.exercises.find(e=>e.id===exId)||null}
-function openTech(exId){
-  currentTechExId=exId;
-  renderTechHowContent();
-  document.getElementById("techModal").classList.add("open");
-}
-function renderTechHowContent(){
-  const body=document.getElementById("techBody");if(!body||!currentTechExId)return;
-  const ex=findExerciseById(currentTechExId);
-  const titleEl=document.getElementById("techTitle");
-  if(titleEl)titleEl.textContent=ex?cleanExName(ex.name):"Как делать";
-  let html="";
-  if(ex&&ex.tech){html+=`<h4>Твоя подсказка по технике</h4><div class="tech-note" style="white-space:pre-wrap">${esc(ex.tech)}</div>`}
-  if(TECH_TEXTS[currentTechExId])html+=TECH_TEXTS[currentTechExId];
-  else if(!ex||!ex.tech)html+=`<div class="tech-note">Для этого упражнения пока нет встроенной подробной инструкции.<br>Общие правила: двигайся плавно, без рывков; спина прямая; дыши ровно; не работай через резкую боль.</div>`;
-  body.innerHTML=html;
-}
-function openHistory(exId){
-  const ex=findExerciseById(exId);if(!ex)return;
-  const body=document.getElementById("historyBody");
-  const titleEl=document.getElementById("historyTitle");
-  if(titleEl)titleEl.textContent="История: "+cleanExName(ex.name);
-  if(body)body.innerHTML=renderTechHistory(exId);
-  document.getElementById("historyModal").classList.add("open");
-}
-function renderTechHistory(exId){
-  const ex=findExerciseById(exId);
-  if(!ex)return`<div class="hist-empty">Упражнение не найдено.</div>`;
-  const targetName=cleanExName(ex.name).toLowerCase();
-  const items=[];
-  state.sessions.forEach(s=>{
-    s.exercises.forEach(e=>{
-      if(cleanExName(e.name).toLowerCase()!==targetName)return;
-      const st=s.data[e.id];if(!st)return;
-      const hasData=(st.wW||st.wR)||(st.sets&&st.sets.some(x=>x.w||x.r));
-      if(!hasData)return;
-      items.push({session:s,ex:e,st});
-    });
-  });
-  if(items.length===0)return`<div class="hist-empty">Пока нет истории по этому упражнению.<br>Заполни подходы — и они появятся здесь.</div>`;
-  items.reverse();
-  let html=`<h4>История по упражнению</h4>`;
-  items.forEach(({session,ex,st})=>{
-    const label=`${session.title}${session.date?" · "+session.date:""}`;
-    html+=`<div class="hist-block"><div class="hist-head">${esc(label)}</div>`;
-    if(ex.warmup&&(st.wW||st.wR))html+=`<div class="hist-row"><span class="hist-tag">Разминка</span>${esc(st.wW||"—")} кг × ${esc(st.wR||"—")}</div>`;
-    (st.sets||[]).forEach((set,idx)=>{if(!set.w&&!set.r)return;html+=`<div class="hist-row"><span class="hist-tag">Подход ${idx+1}</span>${esc(set.w||"—")} кг × ${esc(set.r||"—")}</div>`});
-    if(st.feel)html+=`<div class="hist-row"><span class="hist-tag">Ощущение</span>${esc(st.feel)}</div>`;
-    if(st.pain==="Да"&&st.painNote)html+=`<div class="hist-row"><span class="hist-tag">Дискомфорт</span>${esc(st.painNote)}</div>`;
-    html+=`</div>`;
-  });
-  return html;
-}
-function closeModal(id){
-  document.getElementById(id).classList.remove("open");
-  if(id==="techModal"){currentTechExId=null}
-}
-function buildReport(){
-  const s=getActiveSession();if(!s)return"Нет активной тренировки.";
-  let out=`📋 ТРЕНИРОВОЧНЫЙ ДНЕВНИК\n${s.title}${s.date?" · "+s.date:""}\n`;
-  out+=`Дата: ${s.date||"—"} | Сон до: ${s.sleep||"—"} ч | Сон после: ${s.sleepAfter||"—"} ч\n\n`;
-  s.exercises.forEach((ex,exIdx)=>{
-    const exState=getExState(s.id,ex.id,ex.sets||2);
-    out+=`${numberedName(ex,exIdx)}\n`;
-    if(ex.warmup)out+=`Разминка: ${exState.wW||"—"} кг × ${exState.wR||"—"}\n`;
-    exState.sets.forEach((set,i)=>{out+=`Подход ${i+1}: ${set.w||"—"} кг × ${set.r||"—"}\n`});
-    out+=`Ощущение веса: ${exState.feel}\nБоль/дискомфорт: ${exState.pain}`;
-    if(exState.pain==="Да"&&exState.painNote)out+=` (${exState.painNote})`;
-    out+=`\n`;
-    const rests=(s.restLog&&s.restLog[ex.id])||[];
-    if(rests.length>0){
-      const parts=rests.map(r=>{
-        const dur=fmtSec(r.elapsed);
-        const over=r.elapsed>r.limit?` (+${Math.round(r.elapsed-r.limit)}с)`:"";
-        let targetLabel="";
-        if(r.target==="w")targetLabel="разм. ";
-        else if(r.target&&r.target.startsWith("s"))targetLabel="подх."+(Number(r.target.slice(1))+1)+" ";
-        return targetLabel+dur+over;
-      });
-      out+=`⏱ Отдых: ${parts.join(", ")}\n`;
-    }
-    out+=`\n`;
-  });
-  out+=`⚡ Энергия после: ${s.energyAfter||"—"}/10\n`;
-  out+=`🥤 Протеин: ${s.protein}\n`;
-  out+=`📝 Заметки: ${s.notes||"—"}\n`;
-  return out;
-}
+function openTech(exId){currentTechExId=exId;renderTechHowContent();document.getElementById("techModal").classList.add("open");}
+function renderTechHowContent(){const body=document.getElementById("techBody");if(!body||!currentTechExId)return;const ex=findExerciseById(currentTechExId);const titleEl=document.getElementById("techTitle");if(titleEl)titleEl.textContent=ex?cleanExName(ex.name):"Как делать";let html="";if(ex&&ex.tech){html+=`<h4>Твоя подсказка по технике</h4><div class="tech-note" style="white-space:pre-wrap">${esc(ex.tech)}</div>`}if(TECH_TEXTS[currentTechExId])html+=TECH_TEXTS[currentTechExId];else if(!ex||!ex.tech)html+=`<div class="tech-note">Для этого упражнения пока нет встроенной подробной инструкции.<br>Общие правила: двигайся плавно, без рывков; спина прямая; дыши ровно; не работай через резкую боль.</div>`;body.innerHTML=html;}
+function openHistory(exId){const ex=findExerciseById(exId);if(!ex)return;const body=document.getElementById("historyBody");const titleEl=document.getElementById("historyTitle");if(titleEl)titleEl.textContent="История: "+cleanExName(ex.name);if(body)body.innerHTML=renderTechHistory(exId);document.getElementById("historyModal").classList.add("open");}
+function renderTechHistory(exId){const ex=findExerciseById(exId);if(!ex)return`<div class="hist-empty">Упражнение не найдено.</div>`;const targetName=cleanExName(ex.name).toLowerCase();const items=[];state.sessions.forEach(s=>{s.exercises.forEach(e=>{if(cleanExName(e.name).toLowerCase()!==targetName)return;const st=s.data[e.id];if(!st)return;const hasData=(st.wW||st.wR)||(st.sets&&st.sets.some(x=>x.w||x.r));if(!hasData)return;items.push({session:s,ex:e,st});});});if(items.length===0)return`<div class="hist-empty">Пока нет истории по этому упражнению.<br>Заполни подходы — и они появятся здесь.</div>`;items.reverse();let html=`<h4>История по упражнению</h4>`;items.forEach(({session,ex,st})=>{const label=`${session.title}${session.date?" · "+session.date:""}`;html+=`<div class="hist-block"><div class="hist-head">${esc(label)}</div>`;if(ex.warmup&&(st.wW||st.wR))html+=`<div class="hist-row"><span class="hist-tag">Разминка</span>${esc(st.wW||"—")} кг × ${esc(st.wR||"—")}</div>`;(st.sets||[]).forEach((set,idx)=>{if(!set.w&&!set.r)return;html+=`<div class="hist-row"><span class="hist-tag">Подход ${idx+1}</span>${esc(set.w||"—")} кг × ${esc(set.r||"—")}</div>`});if(st.feel)html+=`<div class="hist-row"><span class="hist-tag">Ощущение</span>${esc(st.feel)}</div>`;if(st.pain==="Да"&&st.painNote)html+=`<div class="hist-row"><span class="hist-tag">Дискомфорт</span>${esc(st.painNote)}</div>`;html+=`</div>`;});return html;}
+function closeModal(id){document.getElementById(id).classList.remove("open");if(id==="techModal"){currentTechExId=null}}
+function buildReport(){const s=getActiveSession();if(!s)return"Нет активной тренировки.";let out=`📋 ТРЕНИРОВОЧНЫЙ ДНЕВНИК\n${s.title}${s.date?" · "+s.date:""}\n`;out+=`Дата: ${s.date||"—"} | Сон до: ${s.sleep||"—"} ч | Сон после: ${s.sleepAfter||"—"} ч\n\n`;s.exercises.forEach((ex,exIdx)=>{const exState=getExState(s.id,ex.id,ex.sets||2);out+=`${numberedName(ex,exIdx)}\n`;if(ex.warmup)out+=`Разминка: ${exState.wW||"—"} кг × ${exState.wR||"—"}\n`;exState.sets.forEach((set,i)=>{out+=`Подход ${i+1}: ${set.w||"—"} кг × ${set.r||"—"}\n`});out+=`Ощущение веса: ${exState.feel}\nБоль/дискомфорт: ${exState.pain}`;if(exState.pain==="Да"&&exState.painNote)out+=` (${exState.painNote})`;out+=`\n`;const rests=(s.restLog&&s.restLog[ex.id])||[];if(rests.length>0){const parts=rests.map(r=>{const dur=fmtSec(r.elapsed);const over=r.elapsed>r.limit?` (+${Math.round(r.elapsed-r.limit)}с)`:"";let targetLabel="";if(r.target==="w")targetLabel="разм. ";else if(r.target&&r.target.startsWith("s"))targetLabel="подх."+(Number(r.target.slice(1))+1)+" ";return targetLabel+dur+over;});out+=`⏱ Отдых: ${parts.join(", ")}\n`;}out+=`\n`;});out+=`⚡ Энергия после: ${s.energyAfter||"—"}/10\n`;out+=`🥤 Протеин: ${s.protein}\n`;out+=`📝 Заметки: ${s.notes||"—"}\n`;return out;}
 function buildAndOpenReport(){saveState(false);document.getElementById("reportText").value=buildReport();document.getElementById("reportModal").classList.add("open")}
-function copyReport(){
-  const ta=document.getElementById("reportText");ta.select();ta.setSelectionRange(0,999999);
-  try{
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ta.value).then(()=>alert("Скопировано! Вставь в чат.")).catch(()=>fallbackCopy(ta));return}
-    if(document.execCommand("copy"))alert("Скопировано! Вставь в чат.");else fallbackCopy(ta);
-  }catch(e){fallbackCopy(ta)}
-}
+function copyReport(){const ta=document.getElementById("reportText");ta.select();ta.setSelectionRange(0,999999);try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ta.value).then(()=>alert("Скопировано! Вставь в чат.")).catch(()=>fallbackCopy(ta));return}if(document.execCommand("copy"))alert("Скопировано! Вставь в чат.");else fallbackCopy(ta);}catch(e){fallbackCopy(ta)}}
 function fallbackCopy(ta){ta.select();ta.setSelectionRange(0,999999);try{document.execCommand("copy");alert("Скопировано! Вставь в чат.")}catch(e){alert("Не удалось скопировать — зажми текст и скопируй вручную.")}}
 async function shareReport(){const text=document.getElementById("reportText").value;if(navigator.share){try{await navigator.share({title:"Тренировочный дневник",text})}catch(e){}}else copyReport()}
-function exportBackup(){
-  saveState(false);
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");a.href=url;a.download=`trenirovochnyi-dnevnik-${new Date().toISOString().slice(0,10)}.json`;
-  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-}
-function importBackup(event){
-  const file=event.target.files&&event.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const imported=JSON.parse(reader.result);
-      if(!imported||typeof imported!=="object")throw new Error("Не JSON-объект");
-      let sessions=null;
-      if(Array.isArray(imported.sessions))sessions=imported.sessions;
-      else if(imported.state&&Array.isArray(imported.state.sessions))sessions=imported.state.sessions;
-      if(!sessions||sessions.length===0)throw new Error("В файле нет массива sessions");
-      sessions.forEach(ensureSessionShape);
-      const newState={activeSessionId:imported.activeSessionId||sessions[0].id,sessions:sessions,collapsedEx:imported.collapsedEx||{}};
-      if(!newState.sessions.find(s=>s.id===newState.activeSessionId))newState.activeSessionId=newState.sessions[0].id;
-      if(!confirm("Импорт заменит текущие данные дневника ("+sessions.length+" тренировок). Продолжить?"))return;
-      localStorage.setItem(STORAGE_KEY,JSON.stringify(newState));
-      location.reload();
-    }catch(e){alert("Не удалось импортировать файл: "+e.message)}
-    finally{event.target.value=""}
-  };
-  reader.readAsText(file);
-}
-function fetchExerciseGuide(name,exId){
-  const q=normRu(cleanExName(name));if(!q)return;
-  const apply=(data)=>{
-    if(!Array.isArray(data))return;
-    const found=data.find(e=>{
-      if(normRu(e.name_ru)===q)return true;
-      if(Array.isArray(e.aliases_ru)&&e.aliases_ru.some(a=>normRu(a)===q))return true;
-      return false;
-    });
-    if(!found)return;
-    const ru=found.instructions_ru;if(!ru||!ru.length)return;
-    const s=getActiveSession();if(!s)return;
-    const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;
-    ex.tech=Array.isArray(ru)?ru.join("\n"):String(ru);
-    saveState(false);
-    if(currentTechExId===exId)renderTechHowContent();
-  };
-  if(_guideCache){apply(_guideCache);return;}
-  fetch(GUIDE_URL).then(r=>r.json()).then(data=>{_guideCache=data;apply(data);}).catch(e=>console.warn("Гайд не загружен:",e));
-}
+function exportBackup(){saveState(false);const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`trenirovochnyi-dnevnik-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
+function importBackup(event){const file=event.target.files&&event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const imported=JSON.parse(reader.result);if(!imported||typeof imported!=="object")throw new Error("Не JSON-объект");let sessions=null;if(Array.isArray(imported.sessions))sessions=imported.sessions;else if(imported.state&&Array.isArray(imported.state.sessions))sessions=imported.state.sessions;if(!sessions||sessions.length===0)throw new Error("В файле нет массива sessions");sessions.forEach(ensureSessionShape);const newState={activeSessionId:imported.activeSessionId||sessions[0].id,sessions:sessions,collapsedEx:imported.collapsedEx||{}};if(!newState.sessions.find(s=>s.id===newState.activeSessionId))newState.activeSessionId=newState.sessions[0].id;if(!confirm("Импорт заменит текущие данные дневника ("+sessions.length+" тренировок). Продолжить?"))return;localStorage.setItem(STORAGE_KEY,JSON.stringify(newState));location.reload();}catch(e){alert("Не удалось импортировать файл: "+e.message)}finally{event.target.value=""}};reader.readAsText(file);}
+function fetchExerciseGuide(name,exId){const q=normRu(cleanExName(name));if(!q)return;const apply=(data)=>{if(!Array.isArray(data))return;const found=data.find(e=>{if(normRu(e.name_ru)===q)return true;if(Array.isArray(e.aliases_ru)&&e.aliases_ru.some(a=>normRu(a)===q))return true;return false;});if(!found)return;const ru=found.instructions_ru;if(!ru||!ru.length)return;const s=getActiveSession();if(!s)return;const ex=s.exercises.find(e=>e.id===exId);if(!ex)return;ex.tech=Array.isArray(ru)?ru.join("\n"):String(ru);saveState(false);if(currentTechExId===exId)renderTechHowContent();};if(_guideCache){apply(_guideCache);return;}fetch(GUIDE_URL).then(r=>r.json()).then(data=>{_guideCache=data;apply(data);}).catch(e=>console.warn("Гайд не загружен:",e));}
 document.addEventListener("contextmenu",function(e){e.preventDefault()});
-document.addEventListener("selectstart",function(e){
-  const t=e.target;
-  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
-  if(t&&t.closest&&t.closest(".modal-box"))return;
-  e.preventDefault();
-});
-document.addEventListener("keydown",function(e){
-  const k=(e.key||"").toLowerCase();
-  if(e.key==="F12"){e.preventDefault();return}
-  if(e.ctrlKey&&e.shiftKey&&(k==="i"||k==="j"||k==="c")){e.preventDefault();return}
-  if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s")){e.preventDefault();return}
-});
-document.addEventListener("click",function(e){
-  if(e.target&&e.target.classList&&e.target.classList.contains("modal")&&e.target.classList.contains("open")){
-    e.target.classList.remove("open");
-    if(e.target.id==="techModal")currentTechExId=null;
-  }
-});
+document.addEventListener("selectstart",function(e){const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;if(t&&t.closest&&t.closest(".modal-box"))return;e.preventDefault();});
+document.addEventListener("keydown",function(e){const k=(e.key||"").toLowerCase();if(e.key==="F12"){e.preventDefault();return}if(e.ctrlKey&&e.shiftKey&&(k==="i"||k==="j"||k==="c")){e.preventDefault();return}if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s")){e.preventDefault();return}});
+document.addEventListener("click",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("modal")&&e.target.classList.contains("open")){e.target.classList.remove("open");if(e.target.id==="techModal")currentTechExId=null;}});
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW не зарегистрирован:",e))})}
 loadState();
 loadRestState();
@@ -1421,13 +495,7 @@ renderAll();
 startTimerLoop();
 window.addEventListener("beforeunload",()=>{saveStateFieldsOnly();persist()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){saveStateFieldsOnly();persist()}else{updateTimerDisplay()}});
-document.addEventListener("click",(e)=>{
-  const d=document.getElementById("sessionMenuDropdown");
-  const btn=document.getElementById("sessionMenuBtn");
-  if(d&&d.classList.contains("open")&&!d.contains(e.target)&&e.target!==btn){
-    d.classList.remove("open");
-  }
-});
+document.addEventListener("click",(e)=>{const d=document.getElementById("sessionMenuDropdown");const btn=document.getElementById("sessionMenuBtn");if(d&&d.classList.contains("open")&&!d.contains(e.target)&&e.target!==btn){d.classList.remove("open");}});
 </script>
 </body>
 </html>
